@@ -1134,3 +1134,422 @@ function impostorGame() {
 
 connectPartyButtons();
 }
+
+
+/* ===== MYSTERY FILES - PARTY GAMES ===== */
+(() => {
+  const root = document.getElementById("partyGames");
+  if (!root) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #partyGames { text-align:center; }
+    #partyGames .party-menu {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      gap:12px; margin:22px 0;
+    }
+    #partyGames button {
+      cursor:pointer; border-radius:13px; padding:13px;
+      border:1px solid #d9ad57; background:#17263b;
+      color:white; font-weight:bold; font-size:15px;
+    }
+    #partyGames button:hover { background:#34465e; }
+    #partyGames .party-card {
+      background:#101c30; border:1px solid #bd9142;
+      border-radius:16px; padding:18px; margin:12px 0;
+    }
+    #partyGames .party-choice {
+      display:inline-block; margin:7px; min-width:120px;
+    }
+    #partyGames input {
+      display:block; width:95%; max-width:400px;
+      padding:13px; margin:12px auto; border-radius:10px;
+      background:#101c30; color:white; border:1px solid #d9ad57;
+    }
+    #partyGames .game-result { color:#edc46c; font-size:19px; margin:18px; }
+    #partyGames .board {
+      display:grid; grid-template-columns:repeat(5,1fr);
+      gap:5px; max-width:390px; margin:20px auto;
+    }
+    #partyGames .cell {
+      min-height:52px; display:flex; align-items:center;
+      justify-content:center; background:#25364b;
+      border:1px solid #bd9142; border-radius:7px;
+      font-size:14px; flex-direction:column;
+    }
+    #partyGames .cell.active { background:#a77b3c; color:#111; }
+    #partyGames .party-back { margin:20px auto; }
+  `;
+  document.head.appendChild(style);
+
+  const riddles = [
+    ["ما الشيء الذي له أسنان ولا يعض؟", "المشط"],
+    ["ما الشيء الذي كلما أخذت منه كبر؟", "الحفرة"],
+    ["ما الشيء الذي يمشي بلا قدمين؟", "الوقت"],
+    ["ما الشيء الذي له عين ولا يرى؟", "الإبرة"],
+    ["ما الشيء الذي يكتب ولا يقرأ؟", "القلم"],
+    ["ما الشيء الذي يسمع بلا أذن ويتكلم بلا لسان؟", "الصدى"]
+  ];
+
+  const guesses = [
+    ["🐘", "حيوان ضخم له خرطوم", ["الفيل", "الزرافة", "الأسد"], 0],
+    ["🍉", "فاكهة خضراء من الخارج وحمراء من الداخل", ["التفاح", "البطيخ", "البرتقال"], 1],
+    ["🦒", "حيوان طويل الرقبة", ["الزرافة", "الحصان", "الفيل"], 0],
+    ["🍕", "أكلة دائرية إيطالية مشهورة", ["البرجر", "البيتزا", "الكشري"], 1],
+    ["🐧", "طائر لا يطير ويعيش في مناطق باردة", ["البطريق", "النسر", "العصفور"], 0],
+    ["🚀", "وسيلة تنطلق إلى الفضاء", ["السفينة", "القطار", "الصاروخ"], 2]
+  ];
+
+  const choices = [
+    ["تعيشي في مصر 🇪🇬 ولا بلد تانية 🌍؟", "مصر", "بلد تانية"],
+    ["تسافري للمستقبل 🚀 ولا الماضي ⏳؟", "المستقبل", "الماضي"],
+    ["تفضلي البحر 🌊 ولا الجبل ⛰️؟", "البحر", "الجبل"],
+    ["تعيشي في قصر 🏰 ولا جزيرة 🏝️؟", "قصر", "جزيرة"],
+    ["تختاري السفر ✈️ ولا المغامرات 🎢؟", "السفر", "المغامرات"],
+    ["تفضلي الصيف ☀️ ولا الشتاء ❄️؟", "الصيف", "الشتاء"]
+  ];
+
+  let current = 0;
+  let boardPosition = 1;
+  let players = [];
+  let turn = 0;
+  let votes = {};
+  let imposter = "";
+  let secretWord = "";
+
+  function menu() {
+    root.innerHTML = `
+      <h2>🎉 سهرة الأصدقاء 🎉</h2>
+      <p>اختاروا اللعبة وابدأوا المتعة!</p>
+      <div class="party-menu">
+        <button data-game="imposter">🕵️ الإمبوستر</button>
+        <button data-game="guess">👀 خمن هو مين</button>
+        <button data-game="choice">🤔 اختار حاجة</button>
+        <button data-game="riddle">🧠 ألغاز وذكاء</button>
+        <button data-game="ludo">🎲 ليدو</button>
+        <button data-game="snake">🐍 السلم والتعبان</button>
+        <button data-game="truth">🎭 حقيقة أم تحدي</button>
+        <button data-game="likely">😂 مين الأكثر احتمالًا؟</button>
+      </div>
+      <button class="back-button party-back" id="partyHome">
+        العودة للرئيسية
+      </button>
+      <div id="partyContent"></div>
+    `;
+  }
+
+  function content(html) {
+    root.querySelector("#partyContent").innerHTML = html;
+  }
+
+  function back() {
+    menu();
+  }
+
+  function imposterStart() {
+    content(`
+      <div class="party-card">
+        <h2>🕵️ مين الإمبوستر؟</h2>
+        <p>اكتبوا أسماء اللاعبين وافصلوا بينها بفاصلة.</p>
+        <input id="playerNames" placeholder="أحمد، جنى، يوسف، ليلى">
+        <button id="startImposter">ابدأ الجولة</button>
+      </div>
+    `);
+  }
+
+  function imposterRound() {
+    players = document.getElementById("playerNames").value
+      .split(/[،,]/).map(x => x.trim()).filter(Boolean);
+
+    if (players.length < 3) {
+      alert("اكتبوا أسماء 3 لاعبين على الأقل!");
+      return;
+    }
+
+    const words = ["القاهرة", "البيتزا", "كرة القدم", "المدرسة", "البحر"];
+    secretWord = words[Math.floor(Math.random() * words.length)];
+    imposter = players[Math.floor(Math.random() * players.length)];
+
+    let index = 0;
+    content(`
+      <div class="party-card">
+        <h2>🎭 توزيع الأدوار</h2>
+        <p id="roleName"></p>
+        <button id="showRole">اكشف الدور</button>
+        <p id="roleText" class="game-result"></p>
+        <button id="nextRole" hidden>اللاعب التالي</button>
+      </div>
+    `);
+
+    function reveal() {
+      document.getElementById("roleName").textContent =
+        "الدور للاعب: " + players[index];
+      document.getElementById("roleText").textContent =
+        players[index] === imposter ? "أنت الإمبوستر 🕵️" :
+        "الكلمة السرية: " + secretWord;
+      document.getElementById("showRole").hidden = true;
+      document.getElementById("nextRole").hidden = false;
+    }
+
+    function next() {
+      index++;
+      if (index >= players.length) {
+        content(`
+          <div class="party-card">
+            <h2>🗣️ وقت النقاش!</h2>
+            <p>اسألوا بعض وحاولوا اكتشاف الإمبوستر.</p>
+            <h3>صوّتوا على الشخص المشتبه فيه:</h3>
+            ${players.map(p => `<button class="voteBtn" data-name="${p.replace(/"/g, "&quot;")}">${p}</button>`).join("")}
+            <p id="voteResult" class="game-result"></p>
+          </div>
+        `);
+        return;
+      }
+      document.getElementById("roleName").textContent =
+        "الدور للاعب: " + players[index];
+      document.getElementById("roleText").textContent = "";
+      document.getElementById("showRole").hidden = false;
+      document.getElementById("nextRole").hidden = true;
+    }
+
+    document.getElementById("showRole").onclick = reveal;
+    document.getElementById("nextRole").onclick = next;
+  }
+
+  function guessGame() {
+    current = Math.floor(Math.random() * guesses.length);
+    const q = guesses[current];
+    content(`
+      <div class="party-card">
+        <h2>👀 خمن هو مين؟</h2>
+        <div style="font-size:85px">${q[0]}</div>
+        <h3>${q[1]}</h3>
+        ${q[2].map((v,i) => `<button class="party-choice guessBtn" data-index="${i}">${v}</button>`).join("")}
+        <p id="guessResult" class="game-result"></p>
+        <button id="nextGuess">السؤال التالي</button>
+      </div>
+    `);
+  }
+
+  function choiceGame() {
+    current = Math.floor(Math.random() * choices.length);
+    const q = choices[current];
+    content(`
+      <div class="party-card">
+        <h2>🤔 اختار حاجة</h2>
+        <h3>${q[0]}</h3>
+        <button class="party-choice chooseBtn">${q[1]}</button>
+        <button class="party-choice chooseBtn">${q[2]}</button>
+        <p id="choiceResult" class="game-result"></p>
+        <button id="nextChoice">سؤال جديد</button>
+      </div>
+    `);
+  }
+
+  function riddleGame() {
+    current = Math.floor(Math.random() * riddles.length);
+    content(`
+      <div class="party-card">
+        <h2>🧠 ألغاز وذكاء</h2>
+        <h3>${riddles[current][0]}</h3>
+        <input id="riddleAnswer" placeholder="اكتب إجابتك هنا">
+        <button id="checkRiddle">تحقق من الإجابة</button>
+        <p id="riddleResult" class="game-result"></p>
+        <button id="nextRiddle">لغز جديد</button>
+      </div>
+    `);
+  }
+
+  function boardGame(type) {
+    boardPosition = 1;
+    turn = 0;
+    players = ["🔴", "🔵"];
+    const ladders = {3:11, 8:16, 20:28};
+
+    const snakes = {14:5, 24:12, 29:18};
+
+    function draw() {
+      let cells = "";
+      for (let i = 30; i >= 1; i--) {
+        let label = i;
+        if (type === "snake") {
+          if (ladders[i]) label += " 🪜";
+          if (snakes[i]) label += " 🐍";
+        }
+        if (i === boardPosition) label += " " + players[turn];
+        cells += `<div class="cell ${i === boardPosition ? "active" : ""}">${label}</div>`;
+      }
+
+      content(`
+        <div class="party-card">
+          <h2>${type === "ludo" ? "🎲 ليدو" : "🐍 السلم والتعبان"}</h2>
+          <p>اللاعب الحالي: ${players[turn]}</p>
+          <div class="board">${cells}</div>
+          <h3 id="diceResult">ارمِ النرد!</h3>
+          <button id="rollDice">🎲 ارمي النرد</button>
+          <p class="game-result" id="boardResult"></p>
+          <button id="restartBoard">إعادة اللعب</button>
+        </div>
+      `);
+    }
+
+    root.querySelector("#partyContent").onclick = e => {
+      if (e.target.id === "restartBoard") {
+        boardGame(type);
+      }
+      if (e.target.id === "rollDice") {
+        const dice = Math.floor(Math.random() * 6) + 1;
+        let next = boardPosition + dice;
+        if (next > 30) next = boardPosition;
+
+        if (type === "snake") {
+          if (ladders[next]) next = ladders[next];
+          else if (snakes[next]) next = snakes[next];
+        }
+
+        boardPosition = next;
+        if (boardPosition >= 30) {
+          content(`<h2>🏆 اللاعب ${players[turn]} فاز!</h2><button id="restartBoard">العبوا تاني</button>`);
+          return;
+        }
+        turn = 1 - turn;
+        draw();
+      }
+    };
+    draw();
+  }
+
+  root.addEventListener("click", e => {
+    const game = e.target.dataset.game;
+    if (game === "imposter") imposterStart();
+    if (game === "guess") guessGame();
+    if (game === "choice") choiceGame();
+    if (game === "riddle") riddleGame();
+    if (game === "ludo") boardGame("ludo");
+    if (game === "snake") boardGame("snake");
+
+    if (e.target.id === "startImposter") imposterRound();
+
+    if (e.target.classList.contains("guessBtn")) {
+      const correct = Number(e.target.dataset.index) === guesses[current][3];
+      document.getElementById("guessResult").textContent =
+        correct ? "🎉 إجابة صحيحة!" : "❌ حاولي مرة أخرى!";
+    }
+
+    if (e.target.classList.contains("chooseBtn")) {
+      document.getElementById("choiceResult").textContent =
+        "اختيارك: " + e.target.textContent + " ✨";
+    }
+
+    if (e.target.id === "nextGuess") guessGame();
+    if (e.target.id === "nextChoice") choiceGame();
+    if (e.target.id === "nextRiddle") riddleGame();
+
+    if (e.target.id === "checkRiddle") {
+      const answer = document.getElementById("riddleAnswer").value.trim();
+      document.getElementById("riddleResult").textContent =
+        answer === riddles[current][1] ?
+        "🎉 إجابة صحيحة!" :
+        "حاولي مرة أخرى، أو جربي إجابة مختلفة.";
+    }
+
+    if (e.target.id === "partyHome") {
+      root.hidden = true;
+      document.getElementById("home").hidden = false;
+    }
+
+    if (e.target.classList.contains("voteBtn")) {
+      const result = document.getElementById("voteResult");
+      result.textContent = "تم التصويت! الإمبوستر كان: " + imposter;
+    }
+  });
+
+  menu();
+
+function boardGame(type) {
+  let positions = [1, 1];
+  let turn = 0;
+  const ladders = {3:11, 8:16, 20:28};
+  const snakes = {14:5, 24:12, 29:18};
+
+  function draw(message = "ارموا النرد!") {
+    let cells = "";
+
+    for (let i = 30; i >= 1; i--) {
+      let tokens = "";
+      if (positions[0] === i) tokens += "🔴";
+      if (positions[1] === i) tokens += "🔵";
+
+      let extra = "";
+      if (type === "snake") {
+        if (ladders[i]) extra = "🪜";
+        if (snakes[i]) extra = "🐍";
+      }
+
+      cells += `
+        <div style="
+          background:${i % 2 ? '#ffe6a8' : '#b9e5ff'};
+          border:2px solid #76542d;
+          border-radius:9px;
+          min-height:48px;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:center;
+          font-weight:bold;
+          font-size:17px;">
+          ${i} ${extra}<br>${tokens}
+        </div>`;
+    }
+
+    content(`
+      <div class="party-card">
+        <h2>${type === "ludo" ? "🎲 ليدو" : "🐍 السلم والتعبان"}</h2>
+        <h3>دور اللاعب ${turn === 0 ? "🔴" : "🔵"}</h3>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;">
+          ${cells}
+        </div>
+        <h3 id="diceResult">${message}</h3>
+        <button id="rollDice">🎲 ارمي النرد</button>
+        <button id="restartBoard">🔄 إعادة اللعب</button>
+        <button id="partyHome">الرئيسية</button>
+      </div>
+    `);
+  }
+
+  const area = root.querySelector("#partyContent");
+
+  area.onclick = e => {
+    if (e.target.id === "restartBoard") {
+      positions = [1, 1];
+      turn = 0;
+      draw();
+    }
+
+    if (e.target.id === "rollDice") {
+      let dice = Math.floor(Math.random() * 6) + 1;
+      let next = positions[turn] + dice;
+
+      if (next > 30) next = positions[turn];
+
+      if (type === "snake") {
+        next = ladders[next] || snakes[next] || next;
+      }
+
+      positions[turn] = next;
+
+      if (next === 30) {
+        draw("🏆 اللاعب " + (turn === 0 ? "🔴" : "🔵") + " فاز!");
+        return;
+      }
+
+      let result = "🎲 النرد: " + dice;
+      turn = 1 - turn;
+      draw(result);
+    }
+  };
+
+  draw();
+}
+})();
+
