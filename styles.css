@@ -345,6 +345,74 @@ body[dir="ltr"] #evidenceArea {
     align-items: flex-start;
   }
 
+  /* PARTY GAMES DESIGN */
+#partyGames {
+  text-align: center;
+  padding: 25px 15px;
+  background: radial-gradient(circle at top, #24334d, #080d17 75%);
+  border: 1px solid #bd9142;
+  border-radius: 22px;
+  color: #fff;
+  min-height: 450px;
+}
+
+#partyGames h2 {
+  color: #e8bd63;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+#partyGames p {
+  color: #d6d9e1;
+  line-height: 1.8;
+}
+
+#partyGames button {
+  border-radius: 14px;
+  border: 1px solid #d9ad57;
+  margin: 8px 4px;
+  padding: 13px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: transform .2s, box-shadow .2s;
+}
+
+#partyGames button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px #d9ad5755;
+}
+
+#partyGames input {
+  display: block;
+  width: 90%;
+  max-width: 400px;
+  margin: 15px auto;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #d9ad57;
+  background: #101c30;
+  color: white;
+  font-size: 16px;
+}
+
+#partyContent {
+  background: #101c30;
+  border: 1px solid #bd9142;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 20px 0;
+  box-shadow: 0 10px 30px #0005;
+}
+
+#partyContent h1,
+#partyContent h2 {
+  color: #edc46c;
+}
+
+#partyContent hr {
+  border-color: #bd9142;
+}
+
   .brand h1 {
     font-size: 16px;
   }
