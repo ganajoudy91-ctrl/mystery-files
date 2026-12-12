@@ -1,4 +1,3 @@
-
 {
   "name": "MYSTERY FILES - ملفات غامضة",
   "short_name": "MYSTERY FILES",
@@ -8,5 +7,11 @@
   "background_color": "#080d17",
   "theme_color": "#080d17",
   "lang": "ar",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
