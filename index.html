@@ -10,6 +10,14 @@
     <link rel="manifest" href="manifest.json">
 </head>
 <body>
+<section id="introScreen" style="position:fixed;inset:0;z-index:9999;background:#080d17 url('icon.png') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:20px">
+  <div style="background:#080d17dd;padding:30px;border:2px solid #d6a84b;border-radius:20px">
+    <h1 style="color:#e5b84f">🎃 MYSTERY FILES 🎃</h1>
+    <h2>اللعبة من تصميم Jana</h2>
+    <p>هتستمتعوا بالسهرة جدًا!</p>
+    <button onclick="document.getElementById('introScreen').remove()" style="padding:15px 40px;background:#d6a84b;border:0;border-radius:12px;font-size:20px;cursor:pointer">ابدأ اللعبة ▶</button>
+  </div>
+</section>
 
 <header class="topbar">
   <div class="brand">
@@ -32,11 +40,28 @@
       </p>
       <button id="soloButton" class="primary-button" data-i18n="solo">اللعب الفردي</button>
       <button id="groupButton" class="secondary-button" data-i18n="group">اللعب الجماعي على نفس الجهاز</button>
+<button class="primary-button" onclick="document.getElementById('home').hidden=true;document.getElementById('partyGames').hidden=false">
+🎉 سهرة الأصدقاء
+</button>
     </div>
     <div class="hero-decoration">M</div>
   </section>
+<section id="partyGames" class="screen" hidden>
+  <h2>🎃 سهرة الأصدقاء 🎉</h2>
+  <p>اختاروا لعبتكم واستمتعوا بالسهره!</p>
 
-  <section id="cases" class="screen" hidden>
+  <button class="primary-button">👀 مين الإمبوستر؟</button>
+  <button class="primary-button">🎭 حقيقة أم تحدي</button>
+  <button class="primary-button">😂 مين الأكثر احتمالًا؟</button>
+  <button class="primary-button">🤔 تختار إيه؟</button>
+  <button class="primary-button">🧠 خمن الكلمة</button>
+
+  <button class="back-button" onclick="document.getElementById('partyGames').hidden=true;document.getElementById('home').hidden=false">
+    العودة للرئيسية
+  </button>
+</section>
+ 
+ <section id="cases" class="screen" hidden>
     <div class="section-heading">
       <p class="eyebrow">INVESTIGATION DATABASE</p>
       <h2 data-i18n="chooseCase">اختاري ملف القضية</h2>
