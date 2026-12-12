@@ -345,7 +345,12 @@ body[dir="ltr"] #evidenceArea {
     align-items: flex-start;
   }
 
-  /* PARTY GAMES DESIGN */
+  .brand h1 {
+    font-size: 16px;
+  }
+}
+
+/* PARTY GAMES DESIGN */
 #partyGames {
   text-align: center;
   padding: 25px 15px;
@@ -411,9 +416,4 @@ body[dir="ltr"] #evidenceArea {
 
 #partyContent hr {
   border-color: #bd9142;
-}
-
-  .brand h1 {
-    font-size: 16px;
-  }
 }
