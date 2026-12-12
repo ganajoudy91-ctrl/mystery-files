@@ -801,3 +801,336 @@ document.getElementById("evidenceArea").addEventListener("click", function(event
 }, true);
 
 
+// ===== MYSTERY FILES - PARTY GAMES =====
+
+const partySection = document.getElementById("partyGames");
+
+if (partySection) {
+  const originalPartyMenu = partySection.innerHTML;
+
+  function partyPage(title, content) {
+    partySection.innerHTML = `
+      <div class="section-heading">
+        <p class="eyebrow">MYSTERY FILES PARTY</p>
+        <h2>${title}</h2>
+      </div>
+      <div class="investigation-panel" id="partyContent"></div>
+      <button class="back-button" id="partyBack">العودة للألعاب</button>
+    `;
+    partySection.hidden = false;
+    document.getElementById("partyContent").innerHTML = content;
+    document.getElementById("partyBack").onclick = partyMenu;
+  }
+
+  function partyMenu() {
+    partySection.innerHTML = originalPartyMenu;
+    partySection.hidden = false;
+    connectPartyButtons();
+  }
+
+  const truth = [
+    "ما أكتر موقف مضحك حصلك؟",
+    "إيه أغرب أكلة جربتها؟",
+    "مين أكتر شخص بيضحكك؟",
+    "إيه موهبة نفسك تتعلمها؟",
+    "لو سافرت أي بلد تختار إيه؟"
+  ];
+
+  const dares = [
+    "قلّد شخصية كرتونية لمدة 20 ثانية.",
+    "احكي نكتة للجميع.",
+    "اتكلم بصوت روبوت لمدة دقيقة.",
+    "غنّي مقطع من اختيارك.",
+    "اعمل إعلان مضحك عن قلم."
+  ];
+
+  const choices = [
+    "تعيش في قصر ولا في جزيرة؟",
+    "تقدر تطير ولا تختفي؟",
+    "تسافر للماضي ولا المستقبل؟",
+    "تعيش من غير ألعاب ولا من غير أفلام؟",
+    "تكون محقق ولا مخترع؟"
+  ];
+
+  const most = [
+    "مين الأكثر احتمالًا ينسى عيد ميلاده؟",
+    "مين الأكثر احتمالًا يبقى مشهور؟",
+    "مين الأكثر احتمالًا يضحك في وقت جدي؟",
+    "مين الأكثر احتمالًا يسافر حول العالم؟",
+    "مين الأكثر احتمالًا يحل لغز بسرعة؟"
+  ];
+
+  const words = [
+    "مظلة", "قمر", "مدرسة", "بطريق",
+    "قلعة", "شوكولاتة", "محقق", "سفينة"
+  ];
+
+  function randomItem(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function connectPartyButtons() {
+    partySection.querySelectorAll("button").forEach(button => {
+      const label = button.textContent;
+
+      if (label.includes("الإمبوستر")) button.onclick = impostorGame;
+      if (label.includes("حقيقة")) button.onclick = truthGame;
+      if (label.includes("الأكثر")) button.onclick = mostGame;
+      if (label.includes("تختار")) button.onclick = choiceGame;
+      if (label.includes("خمن")) button.onclick = wordGame;
+    });
+  }
+
+  function truthGame() {
+    partyPage("🎭 حقيقة أم تحدي", `
+      <h3 id="truthQuestion">اختاروا حقيقة أو تحدي!</h3>
+      <button class="primary-button" id="truthBtn">حقيقة</button>
+      <button class="secondary-button" id="dareBtn">تحدي</button>
+      <button class="back-button" id="nextTruth">سؤال جديد</button>
+    `);
+
+    document.getElementById("truthBtn").onclick = () =>
+      document.getElementById("truthQuestion").textContent = randomItem(truth);
+
+    document.getElementById("dareBtn").onclick = () =>
+      document.getElementById("truthQuestion").textContent = randomItem(dares);
+
+    document.getElementById("nextTruth").onclick = truthGame;
+  }
+
+  function choiceGame() {
+    partyPage("🤔 تختار إيه؟", `
+      <h3 id="choiceQuestion">${randomItem(choices)}</h3>
+      <button class="primary-button" id="nextChoice">اختيار جديد</button>
+    `);
+    document.getElementById("nextChoice").onclick = choiceGame;
+  }
+
+  function mostGame() {
+    partyPage("😂 مين الأكثر احتمالًا؟", `
+      <h3 id="mostQuestion">${randomItem(most)}</h3>
+      <p>صوّتوا للشخص اللي شايفين إنه الأنسب!</p>
+      <button class="primary-button" id="nextMost">سؤال جديد</button>
+    `);
+    document.getElementById("nextMost").onclick = mostGame;
+  }
+
+  function wordGame() {
+    const word = randomItem(words);
+    let hidden = word.split("").map(() => "_").join(" ");
+
+    partyPage("🧠 خمن الكلمة", `
+      <h3>خمنوا الكلمة السرية!</h3>
+      <h2 id="secretWord">${hidden}</h2>
+      <p>تلميح: حاولوا تخمنوا الكلمة مع بعض.</p>
+      <button class="primary-button" id="showWord">إظهار الإجابة</button>
+      <button class="secondary-button" id="newWord">كلمة جديدة</button>
+    `);
+
+    document.getElementById("showWord").onclick = () =>
+      document.getElementById("secretWord").textContent = word;
+
+    document.getElementById("newWord").onclick = wordGame;
+  }
+
+
+function impostorGame() {
+  const categories = {
+    "🍕 أكلات": ["بيتزا", "كشري", "برجر", "ملوخية", "سوشي", "محشي"],
+    "⚽ لاعيبة": ["محمد صلاح", "ميسي", "رونالدو", "نيمار", "هالاند"],
+    "🚘 سيارات": ["BMW", "مرسيدس", "فيراري", "لامبورجيني", "تويوتا"],
+    "🐾 حيوانات": ["أسد", "فيل", "زرافة", "بطريق", "دولفين"],
+    "🎬 مشاهير": ["ممثل", "مغني", "لاعب", "مذيع", "مخرج"]
+  };
+
+  let category = "";
+  let players = [];
+  let secret = "";
+  let impostor = 0;
+  let current = 0;
+  let votes = [];
+
+  function escapeName(name) {
+    return name.replace(/[&<>"']/g, c =>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]
+    );
+  }
+
+  function chooseCategory() {
+    partyPage("🎃 اختاروا التصنيف", `
+      <p>اختاروا المجال اللي هتلعبوا فيه</p>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+        ${Object.keys(categories).map(c =>
+          `<button class="primary-button categoryBtn">${c}</button>`
+        ).join("")}
+      </div>
+    `);
+
+    document.querySelectorAll(".categoryBtn").forEach(btn => {
+      btn.onclick = () => {
+        category = btn.textContent;
+        players = [];
+        addPlayers();
+      };
+    });
+  }
+
+  function addPlayers() {
+    partyPage("👥 إضافة اللاعبين", `
+      <p>التصنيف المختار: ${category}</p>
+      <input id="newPlayer" placeholder="اكتب اسم اللاعب الأول">
+      <button class="secondary-button" id="addPlayer">+ إضافة لاعب</button>
+      <div id="playersList"></div>
+      <button class="primary-button" id="beginRound">ابدأ الجولة</button>
+    `);
+
+    const list = document.getElementById("playersList");
+
+    function refreshList() {
+      list.innerHTML = players.map((p, i) =>
+        `<p style="padding:10px;background:#172338;border-radius:10px">
+          ${i + 1}. ${escapeName(p)}
+          <button class="back-button removePlayer" data-i="${i}">حذف</button>
+        </p>`
+      ).join("");
+
+      list.querySelectorAll(".removePlayer").forEach(btn => {
+        btn.onclick = () => {
+          players.splice(Number(btn.dataset.i), 1);
+          refreshList();
+        };
+      });
+    }
+
+    document.getElementById("addPlayer").onclick = () => {
+      const input = document.getElementById("newPlayer");
+      const name = input.value.trim();
+
+      if (!name) return alert("اكتب اسم اللاعب الأول");
+      if (players.some(p => p.toLowerCase() === name.toLowerCase()))
+        return alert("الاسم موجود بالفعل");
+
+      players.push(name);
+      input.value = "";
+      input.placeholder = "اكتب اسم اللاعب التالي";
+      refreshList();
+    };
+
+    document.getElementById("beginRound").onclick = () => {
+      if (players.length < 3)
+        return alert("لازم 3 لاعبين على الأقل");
+
+      secret = randomItem(categories[category]);
+      impostor = Math.floor(Math.random() * players.length);
+      current = 0;
+      votes = [];
+      showRole();
+    };
+  }
+
+  function showRole() {
+    if (current >= players.length) {
+      partyPage("🕵️ انتهى توزيع الأدوار", `
+        <h3>كل لاعب عرف دوره!</h3>
+        <p>ابدأوا النقاش والتلميحات، وحاولوا اكتشاف الإمبوستر.</p>
+        <button class="primary-button" id="goVote">انتقلوا للتصويت 🗳️</button>
+      `);
+      document.getElementById("goVote").onclick = startVoting;
+      return;
+    }
+
+    partyPage("🔐 توزيع الأدوار", `
+      <h3>مرروا الجهاز إلى:</h3>
+      <h2>${escapeName(players[current])}</h2>
+      <p>اضغط لكشف دورك، وتأكّد ألا يراه أحد غيرك.</p>
+      <button class="primary-button" id="reveal">اكشف دوري 👀</button>
+    `);
+
+    document.getElementById("reveal").onclick = () => {
+      const isImpostor = current === impostor;
+
+      partyPage("🤫 دورك السري", `
+        <h2>${isImpostor ? "👀 أنت الإمبوستر!" : "الكلمة السرية هي:"}</h2>
+        <h1 style="color:#e5b84f">
+          ${isImpostor ? "حاول اكتشاف الكلمة!" : secret}
+        </h1>
+        <p>احفظ دورك ولا تخبر أحدًا.</p>
+        <button class="primary-button" id="passDevice">إخفاء وتسليم الجهاز</button>
+      `);
+
+      document.getElementById("passDevice").onclick = () => {
+        current++;
+        showRole();
+      };
+    };
+  }
+
+  function startVoting() {
+    current = 0;
+    votes = [];
+    voteNext();
+  }
+
+  function voteNext() {
+    if (current >= players.length) {
+      showResults();
+      return;
+    }
+
+    const voter = players[current];
+    const candidates = players.filter(p => p !== voter);
+
+    partyPage("🗳️ التصويت السري", `
+      <h3>دور التصويت: ${escapeName(voter)}</h3>
+      <p>مين تتوقع يكون الإمبوستر؟</p>
+      <div id="voteChoices">
+        ${candidates.map(p =>
+          `<button class="secondary-button voteChoice" data-name="${escapeName(p)}">${escapeName(p)}</button>`
+        ).join("")}
+      </div>
+    `);
+
+    document.querySelectorAll(".voteChoice").forEach(btn => {
+      btn.onclick = () => {
+        votes.push(btn.dataset.name);
+        current++;
+        voteNext();
+      };
+    });
+  }
+
+  function showResults() {
+    const counts = {};
+    votes.forEach(name => counts[name] = (counts[name] || 0) + 1);
+
+    const highest = Math.max(...Object.values(counts));
+    const winners = Object.keys(counts).filter(p => counts[p] === highest);
+
+    const tied = winners.length > 1;
+    const caught = !tied && winners[0] === players[impostor];
+
+    partyPage("🎃 النتيجة النهائية", `
+      <h2>🗳️ نتيجة التصويت</h2>
+      ${Object.entries(counts).map(([name, count]) =>
+        `<p>${escapeName(name)} : ${count} صوت</p>`
+      ).join("")}
+      <hr>
+      <h2>${tied ? "التصويت تعادل!" : "أكثر شخص حصل على أصوات: " + escapeName(winners[0])}</h2>
+      <h2 style="color:#e5b84f">
+        ${caught ? "🎉 اكتشفتم الإمبوستر!" : "😈 الإمبوستر فاز!"}
+      </h2>
+      <h3>الإمبوستر الحقيقي: ${escapeName(players[impostor])}</h3>
+      <h3>الكلمة السرية: ${secret}</h3>
+      <button class="primary-button" id="playAgain">🔄 جولة جديدة</button>
+      <button class="back-button" id="backMenu">العودة للألعاب</button>
+    `);
+
+    document.getElementById("playAgain").onclick = chooseCategory;
+    document.getElementById("backMenu").onclick = partyMenu;
+  }
+
+  chooseCategory();
+}
+
+connectPartyButtons();
+}
