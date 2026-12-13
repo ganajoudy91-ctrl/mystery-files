@@ -1630,13 +1630,14 @@ function addNewFriendsGames() {
   `;
   section.insertBefore(area, section.querySelector(".back-button"));
 
-  area.addEventListener("click", e => {
-    const btn = e.target.closest("[data-fgame]");
-    if (!btn) return;
-    playNewFriendGame(btn.dataset.fgame);
-  });
+area.querySelectorAll("[data-fgame]").forEach(btn => {
+  btn.onclick = function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    playNewFriendGame(this.dataset.fgame);
+  };
+});
 }
-
 function playNewFriendGame(type) {
   const area = document.getElementById("newFriendGameArea");
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
