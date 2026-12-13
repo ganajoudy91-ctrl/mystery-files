@@ -873,7 +873,4 @@ card.textContent=item;
 const partyButton=[...document.querySelectorAll("#home button")].find(b=>b.textContent.includes("سهرة الأصدقاء"));
 if(partyButton) partyButton.onclick=menu;
 
-menu();
-section.hidden = true;
-})();
-
+showHome();
