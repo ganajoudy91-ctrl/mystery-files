@@ -1553,6 +1553,61 @@ function boardGame(type) {
 }
 })();
 
+          ${i} ${extra}<br>${tokens}
+        </div>`;
+    }
+
+    content(`
+      <div class="party-card">
+        <h2>${type === "ludo" ? "🎲 ليدو" : "🐍 السلم والتعبان"}</h2>
+        <h3>دور اللاعب ${turn === 0 ? "🔴" : "🔵"}</h3>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;">
+          ${cells}
+        </div>
+        <h3 id="diceResult">${message}</h3>
+        <button id="rollDice">🎲 ارمي النرد</button>
+        <button id="restartBoard">🔄 إعادة اللعب</button>
+        <button id="partyHome">الرئيسية</button>
+      </div>
+    `);
+  }
+
+  const area = root.querySelector("#partyContent");
+
+  area.onclick = e => {
+    if (e.target.id === "restartBoard") {
+      positions = [1, 1];
+      turn = 0;
+      draw();
+    }
+
+    if (e.target.id === "rollDice") {
+      let dice = Math.floor(Math.random() * 6) + 1;
+      let next = positions[turn] + dice;
+
+      if (next > 30) next = positions[turn];
+
+      if (type === "snake") {
+        next = ladders[next] || snakes[next] || next;
+      }
+
+      positions[turn] = next;
+
+      if (next === 30) {
+        draw("🏆 اللاعب " + (turn === 0 ? "🔴" : "🔵") + " فاز!");
+        return;
+      }
+
+      let result = "🎲 النرد: " + dice;
+      turn = 1 - turn;
+      draw(result);
+    }
+  };
+
+  draw();
+}
+})();
+
 // ==========================================
 // 6 ألعاب جديدة - تحديات الأصدقاء
 // ==========================================
