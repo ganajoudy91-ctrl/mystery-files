@@ -1553,3 +1553,120 @@ function boardGame(type) {
 }
 })();
 
+// ==========================================
+// 6 ألعاب جديدة - تحديات الأصدقاء
+// ==========================================
+
+function addNewFriendsGames() {
+  const section = document.getElementById("partyGames");
+  if (!section || document.getElementById("newFriendsGames")) return;
+
+  const area = document.createElement("div");
+  area.id = "newFriendsGames";
+  area.innerHTML = `
+    <h2>🎉 تحديات الأصدقاء الجديدة</h2>
+    <button class="primary-button" data-fgame="secret">🕵️ مين صاحب السر؟</button>
+    <button class="primary-button" data-fgame="liar">🤥 المحقق الكذاب</button>
+    <button class="primary-button" data-fgame="words">🔗 اربط الكلمات</button>
+    <button class="primary-button" data-fgame="memory">🧠 تحدي الذاكرة</button>
+    <button class="primary-button" data-fgame="character">🎭 خمن الشخصية</button>
+    <button class="primary-button" data-fgame="forbidden">🙊 السؤال الممنوع</button>
+    <div id="newFriendGameArea"></div>
+  `;
+  section.insertBefore(area, section.querySelector(".back-button"));
+
+  area.addEventListener("click", e => {
+    const btn = e.target.closest("[data-fgame]");
+    if (!btn) return;
+    playNewFriendGame(btn.dataset.fgame);
+  });
+}
+
+function playNewFriendGame(type) {
+  const area = document.getElementById("newFriendGameArea");
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  const games = {
+    secret: ["تفاحة","بحر","سيارة","قمر","مدرسة","مفتاح"],
+    liar: ["ما أكتر أكلة بتحبها؟","ما أغرب موقف حصلك؟","إيه المكان اللي نفسك تزوره؟"],
+    words: ["شمس","بحر","كتاب","مغامرة","قهوة","سفر"],
+    character: [
+      ["بطل خارق مشهور يرتدي زي العنكبوت","سبايدرمان"],
+      ["شخصية صفراء تعيش في قاع البحر","سبونج بوب"],
+      ["محقق مشهور من القصص البوليسية","شيرلوك هولمز"],
+      ["ساحر مشهور من مدرسة هوجورتس","هاري بوتر"]
+    ],
+    forbidden: ["بتحب البيتزا؟","بتحب السهر؟","رحت البحر قبل كده؟","بتحب الألعاب؟"]
+  };
+
+  if (type === "secret") {
+    const word = pick(games.secret);
+    area.innerHTML = `<h3>مين صاحب السر؟</h3>
+      <p>مرروا الهاتف بين اللاعبين. كل لاعب يضغط ليشوف دوره.</p>
+      <button class="primary-button" id="secretTurn">اعرض دوري</button>
+      <h3 id="secretRole"></h3>`;
+    let turn = 0;
+    document.getElementById("secretTurn").onclick = () => {
+      turn++;
+      document.getElementById("secretRole").textContent =
+        turn % 3 === 0 ? "أنت صاحب السر! حاول تكتشف الكلمة." : "الكلمة السرية: " + word;
+      document.getElementById("secretTurn").textContent = "اللاعب التالي";
+    };
+  }
+
+  if (type === "liar") {
+    area.innerHTML = `<h3>🤥 المحقق الكذاب</h3>
+      <h2>${pick(games.liar)}</h2>
+      <p>لاعب يحكي إجابة، والباقي يسألوه ويحاولوا يكتشفوا هل بيقول الحقيقة!</p>
+      <button class="primary-button" onclick="playNewFriendGame('liar')">سؤال جديد</button>`;
+  }
+
+  if (type === "words") {
+    area.innerHTML = `<h3>🔗 اربط الكلمات</h3>
+      <h1>${pick(games.words)}</h1>
+      <p>كل لاعب يقول كلمة مرتبطة بها، وممنوع تكرار الكلمات!</p>
+      <button class="primary-button" onclick="playNewFriendGame('words')">كلمة جديدة</button>`;
+  }
+
+  if (type === "memory") {
+    const items = ["🍎 تفاحة","🚗 سيارة","⭐ نجمة","🐱 قطة","⚽ كرة","🌹 وردة"];
+    area.innerHTML = `<h3>🧠 تحدي الذاكرة</h3>
+      <h2 id="memoryList">${items.join(" - ")}</h2>
+      <button class="primary-button" id="hideMemory">إخفاء الكلمات</button>
+      <input id="memoryAnswer" placeholder="اكتب الكلمات اللي فاكرها">
+      <button class="primary-button" id="checkMemory">تحقق</button>
+      <h3 id="memoryResult"></h3>`;
+    document.getElementById("hideMemory").onclick = () => {
+      document.getElementById("memoryList").textContent = "اختفت الكلمات!";
+    };
+    document.getElementById("checkMemory").onclick = () => {
+      const answer = document.getElementById("memoryAnswer").value;
+      const score = items.filter(x => answer.includes(x.split(" ")[1])).length;
+      document.getElementById("memoryResult").textContent = `تذكرت ${score} من 6 ⭐`;
+    };
+  }
+
+  if (type === "character") {
+    const item = pick(games.character);
+    area.innerHTML = `<h3>🎭 خمن الشخصية</h3>
+      <p>${item[0]}</p>
+      <input id="guessCharacter" placeholder="اكتب اسم الشخصية">
+      <button class="primary-button" id="checkCharacter">تحقق</button>
+      <h3 id="characterResult"></h3>`;
+    document.getElementById("checkCharacter").onclick = () => {
+      const answer = document.getElementById("guessCharacter").value.trim();
+      document.getElementById("characterResult").textContent =
+        answer === item[1] ? "إجابة صحيحة! 🏆" : "حاول تاني!";
+    };
+  }
+
+  if (type === "forbidden") {
+    area.innerHTML = `<h3>🙊 السؤال الممنوع</h3>
+      <h2>${pick(games.forbidden)}</h2>
+      <p>جاوب من غير ما تقول أيوه أو لأ!</p>
+      <button class="primary-button" onclick="playNewFriendGame('forbidden')">سؤال جديد</button>`;
+  }
+}
+
+addNewFriendsGames();
+
