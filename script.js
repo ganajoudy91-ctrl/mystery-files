@@ -874,3 +874,4 @@ const partyButton=[...document.querySelectorAll("#home button")].find(b=>b.textC
 if(partyButton) partyButton.onclick=menu;
 
 showHome();
+  })();
