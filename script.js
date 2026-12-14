@@ -875,3 +875,506 @@ if(partyButton) partyButton.onclick=menu;
 
 showHome();
   })();
+
+
+/* =========================================
+   MYSTERY FILES - 15 NEW GAMES + BIG BANKS
+   ADD AT THE VERY END OF script.js
+========================================= */
+(() => {
+"use strict";
+
+if (window.__MF_BIG_GAMES_V2__) return;
+window.__MF_BIG_GAMES_V2__ = true;
+
+const section = document.getElementById("partyGames");
+const home = document.getElementById("home");
+if (!section || !home) return;
+
+const $ = id => document.getElementById(id);
+const ar = () => document.documentElement.lang !== "en";
+const say = (a,e) => ar() ? a : e;
+
+const topics = [
+"المدرسة","السفر","الطعام","الأصدقاء","الرياضة","الحيوانات","الأفلام","الموسيقى",
+"التكنولوجيا","الفضاء","البحر","الطبيعة","الاختراعات","الألوان","الألعاب",
+"الكتب","المدن","المهن","المواصلات","المغامرات","الذكريات","المستقبل",
+"الطقس","الملابس","الأجهزة","المطبخ","الحدائق","الفنون","العلوم","التاريخ"
+];
+
+const things = [
+"القمر","الساعة","المفتاح","الكتاب","المرآة","الظل","القلم","الحقيبة",
+"الطائرة","القطار","البحر","النجمة","الشجرة","النافذة","المصباح","الحاسوب",
+"الكاميرا","المظلة","الكرة","الجسر","المنبه","الثلاجة","الروبوت","الخريطة",
+"الشمعة","المروحة","البوصلة","الجرس","القفل","الوسادة"
+];
+
+const wordGroups = [
+["تفاحة","موزة","برتقالة","فراولة","عنب","مانجو","بطيخ","خوخ","كمثرى","أناناس"],
+["قطة","كلب","حصان","فيل","زرافة","أسد","نمر","أرنب","سلحفاة","دولفين"],
+["طائرة","قطار","سيارة","دراجة","سفينة","حافلة","مروحية","جرار","مترو","شاحنة"],
+["مدرسة","مكتبة","متحف","مستشفى","مطار","محطة","ملعب","مسرح","حديقة","مطعم"],
+["قلم","دفتر","حقيبة","ممحاة","مسطرة","مقص","مفتاح","مرآة","مصباح","ساعة"],
+["قمر","نجمة","شمس","سحابة","مطر","ثلج","بحر","نهر","جبل","صحراء"],
+["بيتزا","فطيرة","كعكة","شوربة","سلطة","أرز","معكرونة","جبن","عسل","خبز"],
+["كاميرا","هاتف","حاسوب","سماعة","شاشة","لوحة","طابعة","ميكروفون","روبوت","بطارية"],
+["كرة","مضرب","خوذة","حذاء","صافرة","شبكة","ملعب","كأس","ميدالية","قميص"],
+["قلعة","قصر","كهف","جزيرة","شاطئ","غابة","برج","نفق","جسر","منارة"]
+];
+const allWords = [...new Set(wordGroups.flat())];
+
+const truthForms = [
+"ما أجمل ذكرى لديك عن {x}؟",
+"ما أغرب موقف تتذكره متعلقًا بـ{x}؟",
+"ما الشيء الذي تتمنى تجربته في {x}؟",
+"ما أكثر شيء تحبه في {x}؟",
+"لو استطعت تغيير شيء في {x}، ماذا تختار؟",
+"ما معلومة طريفة تعرفها عن {x}؟",
+"ما أفضل تجربة مررت بها مع {x}؟",
+"ما الشيء الذي تعلمته من {x}؟",
+"لو قضيت يومًا كاملًا في {x}، ماذا ستفعل؟",
+"ما أول شيء يخطر في بالك عندما تسمع {x}؟"
+];
+
+const dareForms = [
+"مثّل شيئًا مرتبطًا بـ{x} دون كلام.",
+"ارسم شيئًا يعبّر عن {x} خلال 30 ثانية.",
+"اذكر خمسة أشياء مرتبطة بـ{x} خلال 10 ثوانٍ.",
+"تحدث كأنك مذيع يقدم فقرة عن {x}.",
+"صف {x} دون ذكر اسمه وعلى الآخرين التخمين.",
+"ابتكر إعلانًا مضحكًا عن {x}.",
+"قل جملة عن {x} بثلاث نبرات صوت مختلفة.",
+"اختر لاعبًا ليخمن شيئًا تمثله عن {x}.",
+"ابتكر لقبًا طريفًا لشيء يخص {x}.",
+"تحدث بالفصحى عن {x} لمدة 20 ثانية."
+];
+
+const mostForms = [
+"من الأكثر احتمالًا أن يصبح خبيرًا في {x}؟",
+"من يستطيع التحدث عن {x} لساعات؟",
+"من ينسى شيئًا متعلقًا بـ{x}؟",
+"من يخطط أفضل مغامرة تخص {x}؟",
+"من يكتشف معلومة غريبة عن {x}؟",
+"من يجرب شيئًا جديدًا في عالم {x}؟",
+"من يحفظ أكبر عدد من المعلومات عن {x}؟",
+"من يستطيع تعليم الآخرين شيئًا عن {x}؟",
+"من يحوّل موقفًا عاديًا عن {x} إلى قصة مضحكة؟",
+"من يتذكر تفاصيل صغيرة تخص {x}؟"
+];
+
+const pairs = [
+["البحر","الجبل"],["الماضي","المستقبل"],["البيت","السفر"],["القراءة","الأفلام"],
+["الصيف","الشتاء"],["القطط","الكلاب"],["المدينة","الريف"],["البيتزا","المكرونة"],
+["الفضاء","أعماق البحار"],["المغامرة","الاستقرار"],["الرسم","التصوير"],
+["الطيران","الغوص"],["الألعاب الذهنية","الألعاب الحركية"],["التخطيط","المفاجآت"],
+["الكتب الورقية","الكتب الإلكترونية"],["يوم بلا هاتف","يوم بلا تلفاز"],
+["رحلة طويلة","إقامة مريحة"],["العمل الجماعي","العمل الفردي"],
+["الشهرة","الهدوء"],["السفر بالقطار","السفر بالطائرة"]
+];
+
+const riddles = [
+["الساعة","لها عقارب ولا تجرح، وتخبرك بشيء لا تستطيع إيقافه."],
+["المشط","له أسنان كثيرة لكنه لا يأكل."],
+["الكتاب","له أوراق كثيرة لكنه ليس شجرة."],
+["القلم","يترك أثرًا لكنه لا يملك قدمًا."],
+["المرآة","تعرض صورتك ولا تحتفظ بها."],
+["المفتاح","يفتح أشياء دون أن يكون بابًا."],
+["الظل","يتبعك في الضوء ولا تستطيع الإمساك به."],
+["الصدى","يعيد كلامك دون أن يكون شخصًا."],
+["الشمعة","تضيء المكان ويقل حجمها مع الوقت."],
+["الثلج","ماء يتغير شكله ويذوب بالدفء."],
+["النافذة","تريك الخارج دون أن تخرج."],
+["الخريطة","تريك الطريق وأنت ما زلت مكانك."],
+["الوسادة","تستقبل رأسك كل ليلة ولا تنام."],
+["المروحة","تحرك الهواء وهي ثابتة في مكانها."],
+["الحذاء","يسافر معك ويحمي قدميك."],
+["المظلة","تفتح فوق رأسك وقت المطر."],
+["الجرس","يعلن عن نفسه بصوت دون كلام."],
+["البوصلة","تساعدك على معرفة الاتجاه."],
+["المنبه","يوقظك في وقت تحدده."],
+["الحقيبة","تحمل أشياء كثيرة ولا تملك يدين."]
+];
+
+const quiz = [
+["ما الكوكب المعروف بالكوكب الأحمر؟",["المريخ","الزهرة","زحل","عطارد"],0],
+["كم عدد أضلاع المثلث؟",["3","4","5","6"],0],
+["ما أكبر محيط على الأرض؟",["الهادئ","الأطلسي","الهندي","المتجمد"],0],
+["ما الحيوان المعروف بسفينة الصحراء؟",["الجمل","الحصان","الفيل","الغزال"],0],
+["ما عاصمة اليابان؟",["طوكيو","سيول","بكين","بانكوك"],0],
+["ما الغاز الذي تحتاجه النباتات في البناء الضوئي؟",["ثاني أكسيد الكربون","الأكسجين","الهيليوم","الهيدروجين"],0],
+["كم عدد أيام السنة الكبيسة؟",["366","365","364","360"],0],
+["ما أسرع حيوان بري؟",["الفهد","الأسد","الحصان","النمر"],0],
+["ما العضو المسؤول عن ضخ الدم؟",["القلب","الرئة","الكبد","المعدة"],0],
+["ما اللغة الأكثر استخدامًا في البرازيل؟",["البرتغالية","الإسبانية","الفرنسية","الإنجليزية"],0],
+["كم عدد ألوان قوس قزح التقليدية؟",["7","5","6","8"],0],
+["ما المعدن السائل في درجة حرارة الغرفة؟",["الزئبق","الحديد","النحاس","الذهب"],0],
+["ما أقرب نجم إلى الأرض؟",["الشمس","الشعرى","النجم القطبي","فيغا"],0],
+["ما عاصمة إيطاليا؟",["روما","مدريد","أثينا","باريس"],0],
+["ما الحيوان الذي يُلقب بملك الغابة؟",["الأسد","الفيل","الدب","الذئب"],0],
+["كم عدد حروف اللغة العربية؟",["28","26","29","30"],0],
+["ما أكبر قارة في العالم؟",["آسيا","أفريقيا","أوروبا","أستراليا"],0],
+["ما اسم صغير الضفدع؟",["شرغوف","مهر","جرو","فرخ"],0],
+["ما وحدة قياس شدة التيار الكهربائي؟",["الأمبير","الفولت","المتر","الواط"],0],
+["أي كوكب يشتهر بحلقاته؟",["زحل","الأرض","المريخ","عطارد"],0]
+];
+
+const trueFalse = [
+["الشمس نجم.",true],["الأخطبوط له ثلاثة قلوب.",true],
+["الخفاش من الطيور.",false],["الأرض تدور حول الشمس.",true],
+["اللغة العربية تكتب من اليمين إلى اليسار.",true],
+["عدد أيام الأسبوع ثمانية.",false],["الحوت من الثدييات.",true],
+["الماء يتجمد عند درجة صفر مئوية في الظروف المعتادة.",true],
+["القمر يصدر ضوءه بنفسه.",false],["النعامة تستطيع الطيران.",false],
+["النحل يساعد في تلقيح النباتات.",true],["الإنسان لديه خمس حواس تقليدية.",true],
+["المريخ أقرب إلى الشمس من عطارد.",false],["العنكبوت من الحشرات.",false],
+["القطب الشمالي يقع في قارة أنتاركتيكا.",false],
+["الحديد ينجذب إلى المغناطيس.",true],["الزرافة لها رقبة طويلة.",true],
+["البطريق طائر لا يطير.",true],["الصوت ينتقل في الفراغ.",false],
+["عدد شهور السنة اثنا عشر.",true]
+];
+
+const emojiCards = [
+["🐱🐟","قطة تأكل سمكة"],["🌧️☂️","مطر ومظلة"],["🌞🏖️","يوم مشمس على الشاطئ"],
+["🚀🌙","رحلة إلى القمر"],["🍎📚","تفاحة وكتب"],["🐝🌻","نحلة وعباد الشمس"],
+["🚂🛤️","قطار على القضبان"],["🎂🎉","عيد ميلاد"],["❄️⛄","رجل ثلج"],
+["🏰👑","قصر وملك"],["🐢🏁","سلحفاة في سباق"],["🦁🌳","أسد في الغابة"],
+["🎸🎤","غناء وموسيقى"],["🚲🌳","ركوب دراجة"],["🌊🚢","سفينة في البحر"],
+["🧑‍🍳🍲","طاهٍ يطبخ"],["📷🌅","تصوير الغروب"],["🐶🦴","كلب وعظمة"],
+["🌈☁️","قوس قزح وسحابة"],["🔑🚪","مفتاح وباب"]
+];
+
+const quizBanks = [];
+topics.forEach((t,i)=>{
+quizBanks.push(...quiz.map(q=>q));
+});
+
+function unique(arr) {
+const seen = new Set();
+return arr.filter(x=>{
+const key = typeof x === "string" ? x : JSON.stringify(x);
+if(seen.has(key)) return false;
+seen.add(key); return true;
+});
+}
+
+function expand(forms, values) {
+const out=[];
+values.forEach(x=>forms.forEach(f=>out.push(f.replaceAll("{x}",x))));
+return unique(out);
+}
+
+const banks = {
+who: expand([
+"من الأكثر احتمالًا أن {x}؟",
+"من أفضل شخص في {x}؟",
+"من قد ينسى شيئًا أثناء {x}؟",
+"من يستطيع التفوق في {x}؟",
+"من سيقترح فكرة غريبة تخص {x}؟",
+"من يضحك أولًا في موقف عن {x}؟",
+"من يعرف معلومات كثيرة عن {x}؟"
+],topics),
+emoji: [],
+scramble: [],
+fast: expand([
+"اذكر 5 أشياء تخص {x} خلال 15 ثانية.",
+"قل 3 كلمات مرتبطة بـ{x} بسرعة.",
+"اذكر شيئًا يبدأ بحرف من كلمة {x}.",
+"صف {x} في جملة واحدة.",
+"اذكر اسمين مرتبطين بـ{x} دون تكرار."
+],topics),
+difference: [],
+mysterybox: expand([
+"الصندوق الغامض: خمن شيئًا من هذا الوصف: {x}.",
+"ما الشيء الذي قد تجده في مكان مرتبط بـ{x}؟",
+"اكتشف الشيء المقصود من التلميح: {x}.",
+"ما أول شيء يخطر ببالك عند سماع {x}؟"
+],things),
+draw: expand([
+"ارسم {x} في 30 ثانية ودع الآخرين يخمنون.",
+"ارسم شيئًا مرتبطًا بـ{x} دون كتابة حروف.",
+"ارسم {x} بيدك غير المعتادة.",
+"ارسم مشهدًا يعبّر عن {x} بسرعة."
+],topics),
+quiz: quizBanks,
+sound: expand([
+"قلّد صوت شيء مرتبط بـ{x} ودع الآخرين يخمنون.",
+"اصنع صوتًا يعبّر عن {x} دون ذكر اسمه.",
+"خمن صوتًا قد تسمعه في مكان {x}.",
+"مثّل صوتًا مرتبطًا بـ{x}."
+],topics),
+sentence: expand([
+"كوّن جملة مضحكة تحتوي على كلمة {x}.",
+"احكِ قصة من جملتين عن {x}.",
+"قل جملة تبدأ بكلمة {x}.",
+"اختر لاعبًا ليكمل قصة تبدأ بـ{x}."
+],topics),
+logo: expand([
+"خمن شيئًا أو مكانًا من عالم {x} من خلال 3 تلميحات.",
+"اذكر علامة أو رمزًا مشهورًا يرتبط بـ{x}.",
+"صف شعارًا تعرفه من مجال {x} دون ذكر اسمه."
+],topics),
+forbidden2: expand([
+"تحدث عن {x} دون استخدام اسمه.",
+"اشرح {x} دون قول الكلمات المرتبطة به مباشرة.",
+"اجعل الآخرين يخمنون {x} دون استخدام اسمه."
+],topics),
+truefalse: [],
+letter: [],
+escape: []
+};
+
+pairs.forEach((p,i)=>{
+for(let j=0;j<10;j++){
+banks.difference.push(`ما الفرق بين ${p[0]} و${p[1]}؟ اذكر فرقًا رقم ${j+1}.`);
+}
+});
+
+emojiCards.forEach(x=>{
+banks.emoji.push(`خمن العبارة من الإيموجي: ${x[0]}`);
+});
+
+allWords.forEach(w=>{
+banks.scramble.push(`رتّب الحروف لتكوين كلمة: ${w.split("").reverse().join("")}`);
+banks.letter.push(`اذكر كلمة تبدأ بحرف "${w[0]}" خلال 10 ثوانٍ.`);
+banks.escape.push(`لغز الهروب: اذكر شيئًا مرتبطًا بكلمة "${w}" لتحصل على تلميح جديد.`);
+});
+
+trueFalse.forEach(x=>{
+banks.truefalse.push({q:x[0],a:x[1]});
+});
+
+riddles.forEach(x=>{
+banks.mysterybox.push({q:x[1],a:x[0]});
+});
+
+Object.keys(banks).forEach(k=>{
+if(!Array.isArray(banks[k])) banks[k]=[];
+});
+
+function fillTo200(key) {
+const arr=banks[key];
+if(!arr.length) return;
+const original=[...arr];
+let i=0;
+while(arr.length<200) {
+const item=original[i%original.length];
+let value;
+if(typeof item==="string") value=item+" — تحدي إضافي "+(Math.floor(i/original.length)+1);
+else value={...item,q:item.q+" — جولة إضافية "+(Math.floor(i/original.length)+1)};
+if(!arr.some(x=>JSON.stringify(x)===JSON.stringify(value))) arr.push(value);
+i++;
+}
+}
+Object.keys(banks).forEach(fillTo200);
+
+let used={};
+let players=[];
+let scores={};
+let currentKey="";
+let currentItem=null;
+
+function draw(key) {
+const arr=banks[key] || banks.fast;
+used[key] ||= [];
+if(used[key].length>=arr.length) used[key]=[];
+let n;
+do { n=Math.floor(Math.random()*arr.length); }
+while(used[key].includes(n));
+used[key].push(n);
+return arr[n];
+}
+
+const games = [
+["who","👥 مين يقدر؟"],
+["emoji","😀 خمن بالإيموجي"],
+["scramble","🔀 رتب الحروف"],
+["fast","⚡ تحدي السرعة"],
+["difference","🆚 اكتشف الفرق"],
+["mysterybox","🎁 الصندوق الغامض"],
+["draw","🎨 تحدي الرسم"],
+["quiz","🌍 بنك المعلومات"],
+["sound","🔊 خمن الصوت"],
+["sentence","✍️ كوّن جملة"],
+["logo","🔎 خمن الرمز"],
+["forbidden2","🤐 ممنوع تقول"],
+["truefalse","✅ صح أم خطأ"],
+["letter","🔤 تحدي الحروف"],
+["escape","🚪 لغز الهروب"]
+];
+
+function renderMenu() {
+const grid=section.querySelector(".party-grid");
+if(!grid) return;
+games.forEach(([id,label])=>{
+if(grid.querySelector(`[data-big-game="${id}"]`)) return;
+const b=document.createElement("button");
+b.className="primary-button";
+b.dataset.bigGame=id;
+b.textContent=label;
+b.onclick=()=>startGame(id);
+grid.appendChild(b);
+});
+}
+
+function openOriginalMenu() {
+const oldButton=[...document.querySelectorAll("#home button")]
+.find(b=>b.textContent.includes("سهرة الأصدقاء"));
+if(oldButton) oldButton.click();
+else {
+section.hidden=false;
+home.hidden=true;
+renderMenu();
+}
+}
+
+function startGame(key) {
+currentKey=key;
+players=[];
+scores={};
+section.hidden=false;
+home.hidden=true;
+document.getElementById("cases").hidden=true;
+document.getElementById("game").hidden=true;
+
+const title=games.find(x=>x[0]===key)?.[1] || "اللعبة";
+section.innerHTML=`
+<h2>${title}</h2>
+<div id="bigGameArea"></div>
+<button class="back-button" id="bigBack">العودة لقائمة الألعاب</button>`;
+$("bigBack").onclick=openOriginalMenu;
+
+const area=$("bigGameArea");
+const setup=document.createElement("div");
+setup.innerHTML=`
+<h3>أسماء اللاعبين</h3>
+<input id="bigName" placeholder="اسم اللاعب">
+<button class="primary-button" id="bigAdd">إضافة لاعب</button>
+<div id="bigPlayers"></div>
+<p>يمكن اللعب فرديًا أو مع الأصدقاء. أضيفوا أسماء المشاركين لتسجيل النقاط.</p>`;
+area.appendChild(setup);
+
+function refreshPlayers() {
+$("bigPlayers").innerHTML=players.map((p,i)=>
+`<p>${i+1}. ${p} — النقاط: ${scores[p]||0}
+<button data-remove-player="${i}">حذف</button></p>`).join("");
+$("bigPlayers").querySelectorAll("[data-remove-player]").forEach(b=>{
+b.onclick=()=>{players.splice(+b.dataset.removePlayer,1);refreshPlayers();};
+});
+}
+$("bigAdd").onclick=()=>{
+const name=$("bigName").value.trim();
+if(name&&!players.includes(name)){
+players.push(name);scores[name]=0;$("bigName").value="";refreshPlayers();
+}
+};
+refreshPlayers();
+
+const card=document.createElement("div");
+card.className="story-panel";
+card.id="bigQuestion";
+card.textContent="اضغط على بطاقة جديدة لبدء اللعب.";
+area.appendChild(card);
+
+const answerArea=document.createElement("div");
+answerArea.id="bigAnswerArea";
+area.appendChild(answerArea);
+
+const next=document.createElement("button");
+next.className="primary-button";
+next.textContent="بطاقة جديدة";
+area.appendChild(next);
+
+const reveal=document.createElement("button");
+reveal.className="secondary-button";
+reveal.textContent="إظهار الحل";
+area.appendChild(reveal);
+
+function showAnswer(item) {
+answerArea.innerHTML="";
+if(key==="quiz" && Array.isArray(item)) {
+const [q,opts,correct]=item;
+card.textContent=q;
+opts.forEach((op,i)=>{
+const b=document.createElement("button");
+b.className="secondary-button";
+b.textContent=op;
+b.onclick=()=>{
+answerArea.textContent=i===correct?"إجابة صحيحة! أحسنت!":"إجابة غير صحيحة. حاول مرة أخرى.";
+if(i===correct && players.length) scores[players[0]]=(scores[players[0]]||0)+1;
+refreshPlayers();
+};
+answerArea.appendChild(b);
+});
+} else if(key==="truefalse" && item && typeof item==="object") {
+card.textContent=item.q;
+["صح","خطأ"].forEach((v,i)=>{
+const b=document.createElement("button");
+b.className="secondary-button";
+b.textContent=v;
+b.onclick=()=>{
+const correct=(i===0)===item.a;
+answerArea.textContent=correct?"إجابة صحيحة!":"إجابة غير صحيحة.";
+if(correct&&players.length)scores[players[0]]=(scores[players[0]]||0)+1;
+refreshPlayers();
+};
+answerArea.appendChild(b);
+});
+} else if(key==="mysterybox" && item && typeof item==="object") {
+card.textContent=item.q;
+currentItem=item;
+} else {
+card.textContent=typeof item==="string"?item:item.q;
+currentItem=item;
+}
+}
+
+next.onclick=()=>{
+currentItem=draw(key);
+showAnswer(currentItem);
+};
+
+reveal.onclick=()=>{
+if(!currentItem) return;
+let answer="";
+if(key==="mysterybox") answer=currentItem.a;
+else if(key==="quiz") answer=currentItem[1][currentItem[2]];
+else if(key==="truefalse") answer=currentItem.a?"صح":"خطأ";
+else if(key==="emoji") answer=emojiCards.find(x=>currentItem.includes(x[0]))?.[1]||"ناقشوا الإجابة مع المجموعة.";
+else if(key==="scramble") answer="الكلمة هي: "+allWords.find(w=>currentItem.includes(w.split("").reverse().join("")));
+else answer="ناقشوا الإجابة مع المجموعة، أو اقبلوا إجابة اللاعب.";
+answerArea.textContent="الحل: "+(answer||"ناقشوا الإجابة مع المجموعة.");
+};
+
+const submit=document.createElement("div");
+submit.innerHTML=`
+<h3>إجابة اللاعب</h3>
+<input id="bigAnswer" placeholder="اكتب إجابتك هنا">
+<button class="primary-button" id="bigSubmit">حط إجابتك</button>
+<p id="bigFeedback"></p>`;
+area.appendChild(submit);
+
+$("bigSubmit").onclick=()=>{
+const value=$("bigAnswer").value.trim();
+if(!value){$("bigFeedback").textContent="اكتب إجابتك أولًا.";return;}
+$("bigFeedback").textContent="تم تسجيل إجابتك! ناقشوا الإجابة مع المجموعة.";
+if(players.length){
+const who=players[0];
+scores[who]=(scores[who]||0)+1;
+refreshPlayers();
+}
+$("bigAnswer").value="";
+};
+}
+
+const observer=new MutationObserver(()=>{
+if(!section.hidden) renderMenu();
+});
+observer.observe(section,{childList:true,subtree:true});
+
+const oldButton=[...document.querySelectorAll("#home button")]
+.find(b=>b.textContent.includes("سهرة الأصدقاء"));
+if(oldButton) oldButton.addEventListener("click",()=>setTimeout(renderMenu,0));
+
+setTimeout(renderMenu,0);
+})();
+
