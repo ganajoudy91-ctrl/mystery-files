@@ -1862,3 +1862,538 @@ new MutationObserver(addHomeButton).observe(document.body,{childList:true,subtre
 })();
 
 
+/* ==========================================
+   MYSTERY FILES — 10 EXTRA FRIEND CHALLENGES
+   نفس تصميم تحديات الأصدقاء 🎃
+========================================== */
+(() => {
+"use strict";
+
+if (window.__MF_EXTRA10_V1__) return;
+window.__MF_EXTRA10_V1__ = true;
+
+const layer = document.getElementById("mfChallengeLayer");
+if (!layer) {
+  console.warn("افتحي كود تحديات الأصدقاء الأساسي أولاً.");
+  return;
+}
+
+const games = [
+{
+ id:"wheel", name:"🎡 عجلة الجنون",
+ desc:"لفوا العجلة وشوفوا مين عليه التحدي الجاي!",
+ how:"اضغطوا لف العجلة، وهي تختار لاعبًا وتحديًا عشوائيًا.",
+ min:2,
+ bank:[
+ "قل 5 أسماء بلاد في 10 ثوانٍ.",
+ "قلد مذيع أخبار لمدة 15 ثانية.",
+ "احكي قصة قصيرة فيها كلمة موزة.",
+ "اذكر 4 أكلات تبدأ بحرف الميم.",
+ "غنّي لحنًا من غير كلمات وخليهم يخمنوا.",
+ "صف فيلمًا من غير ما تقول اسمه.",
+ "قول جملة صعبة 3 مرات بسرعة.",
+ "اذكر 5 أشياء موجودة في المطبخ.",
+ "قلد طريقة كلام شخصية كرتونية.",
+ "احكي موقفًا مضحكًا في 20 ثانية.",
+ "اذكر 4 حيوانات تبدأ بحرف السين.",
+ "اتكلم لمدة 15 ثانية من غير حرف الألف.",
+ "اعمل إعلانًا مضحكًا لقلم.",
+ "اختر لاعبًا ينافسك في حجر ورقة مقص.",
+ "اذكر 5 أشياء لونها أبيض."
+]
+},
+{
+ id:"liar", name:"🕵️ مين الكذاب؟",
+ desc:"حقيقة ولا تأليف؟ اكتشفوا مين بيضحك عليكم!",
+ how:"كل لاعب يقرأ جملة ويقول إنها حقيقة أو خيال. الباقي يصوتوا.",
+ min:3,
+ bank:[
+ ["الأخطبوط عنده ثلاثة قلوب.","حقيقة"],
+ ["الخفاش من الثدييات.","حقيقة"],
+ ["النعامة تستطيع الطيران.","كذب"],
+ ["العسل يمكن أن يظل صالحًا لفترة طويلة جدًا.","حقيقة"],
+ ["الإنسان لديه 4 رئات.","كذب"],
+ ["الدلافين من الثدييات.","حقيقة"],
+ ["الزرافة لها رقبة قصيرة.","كذب"],
+ ["القمر يضيء من نفسه.","كذب"],
+ ["البطريق طائر لكنه لا يطير.","حقيقة"],
+ ["الذهب معدن.","حقيقة"],
+ ["الحوت من الأسماك.","كذب"],
+ ["العنكبوت له 8 أرجل.","حقيقة"],
+ ["الخفاش أعمى تمامًا.","كذب"],
+ ["الموز ينمو على شجرة خشبية حقيقية.","كذب"],
+ ["الشمس نجم.","حقيقة"]
+]
+},
+{
+ id:"bomb", name:"⏳ القنبلة الموقوتة",
+ desc:"السرعة والتركيز! مرروا الدور قبل انتهاء العد التنازلي.",
+ how:"كل لاعب يقول إجابة جديدة في الفئة، ثم يمرر الدور. لا تكرروا إجابة سابقة.",
+ min:3,
+ bank:[
+ "اذكروا أسماء فواكه.",
+ "اذكروا أسماء عواصم.",
+ "اذكروا أكلات مصرية.",
+ "اذكروا حيوانات.",
+ "اذكروا أسماء أفلام.",
+ "اذكروا ألوانًا.",
+ "اذكروا أشياء في المدرسة.",
+ "اذكروا مهنًا.",
+ "اذكروا ماركات سيارات.",
+ "اذكروا أسماء رياضات.",
+ "اذكروا أشياء في البحر.",
+ "اذكروا أدوات المطبخ.",
+ "اذكروا أسماء دول عربية.",
+ "اذكروا أشياء تبدأ بحرف الباء.",
+ "اذكروا شخصيات كرتونية."
+]
+},
+{
+ id:"auction", name:"💰 مزاد الأصدقاء",
+ desc:"معاك نقاط؟ راهن بيها على معلوماتك!",
+ how:"اختاروا قيمة الرهان، جاوبوا عن السؤال، واكسبوا أو اخسروا النقاط.",
+ min:2,
+ bank:[
+ ["ما عاصمة أستراليا؟","كانبرا"],
+ ["كم ضلعًا للمربع؟","4"],
+ ["ما أكبر كوكب في المجموعة الشمسية؟","المشتري"],
+ ["ما عاصمة المغرب؟","الرباط"],
+ ["كم عدد ألوان قوس قزح؟","7"],
+ ["ما الحيوان الذي يلقب بسفينة الصحراء؟","الجمل"],
+ ["ما ناتج 15 × 3؟","45"],
+ ["ما أقرب كوكب للشمس؟","عطارد"],
+ ["ما عاصمة تركيا؟","أنقرة"],
+ ["كم دقيقة في ساعتين؟","120"],
+ ["ما اسم صغير الأسد؟","شبل"],
+ ["ما أكبر قارة؟","آسيا"],
+ ["ما عاصمة الأردن؟","عمان"],
+ ["كم عدد حروف اللغة العربية؟","28"],
+ ["ما ناتج 144 ÷ 12؟","12"]
+]
+},
+{
+ id:"secret", name:"🎭 الشخصية السرية",
+ desc:"خمن الشخصية من الأسئلة الذكية!",
+ how:"لاعب يعرف الشخصية سرًا، والباقي يسألون أسئلة إجابتها نعم أو لا.",
+ min:3,
+ bank:[
+ "سبايدرمان","باتمان","سندريلا","هاري بوتر","شرلوك هولمز",
+ "ميكي ماوس","علاء الدين","سوبرمان","توم","جيري",
+ "شريك","إلسا","مستر بين","شارلي شابلن","بينوكيو",
+ "سيمبا","دورا","سبونج بوب","كابتن ماجد","سلاحف النينجا"
+]
+},
+{
+ id:"code", name:"🔐 فك الشفرة",
+ desc:"الأرقام والكلمات مخبية السر... تقدروا تفكوها؟",
+ how:"حلوا اللغز واكتبوا الإجابة. كل حل صحيح يفتح المرحلة التالية.",
+ min:2,
+ bank:[
+ ["ما العدد التالي: 5، 10، 15، 20؟","25"],
+ ["أنا عدد زوجي بين 10 و14؟","12"],
+ ["ما العدد الناقص: 1، 4، 9، 16، ؟","25"],
+ ["إذا كان اليوم الثلاثاء، فما اليوم بعد 3 أيام؟","الجمعة"],
+ ["شيء له صفحات وليس شجرة؟","كتاب"],
+ ["ما العدد الذي إذا ضربته في 2 أصبح 18؟","9"],
+ ["ما الكلمة التي تقرأ من اليمين واليسار بنفس الشكل: توت؟","توت"],
+ ["ما العدد التالي: 2، 3، 5، 8، 12؟","17"],
+ ["كم ضلعًا لثلاثة مربعات منفصلة؟","12"],
+ ["شيء له رقبة وليس له رأس؟","زجاجة"],
+ ["ما العدد الناقص: 100، 50، 25، ؟","12.5"],
+ ["ما ناتج 7 × 8 - 6؟","50"],
+ ["شيء كلما زاد نقص؟","العمر"],
+ ["ما العدد التالي: 1، 2، 4، 8، 16؟","32"],
+ ["ما الشيء الذي نراه في الليل ثلاث مرات وفي النهار مرة؟","حرف اللام"]
+]
+},
+{
+ id:"quick", name:"⚡ اختار بسرعة",
+ desc:"قرارك في ثواني! مفيش وقت للتفكير الطويل.",
+ how:"كل لاعب يختار بين اختيارين ويشرح السبب في جملة واحدة.",
+ min:2,
+ bank:[
+ ["تعيش من غير إنترنت أسبوع ولا من غير حلويات شهر؟",["من غير إنترنت","من غير حلويات"]],
+ ["تسافر للماضي ولا المستقبل؟",["الماضي","المستقبل"]],
+ ["تكون مشهورًا ولا غنيًا؟",["مشهور","غني"]],
+ ["تقرأ الأفكار ولا تتكلم كل اللغات؟",["تقرأ الأفكار","كل اللغات"]],
+ ["تعيش في مدينة هادئة ولا مدينة لا تنام؟",["هادئة","لا تنام"]],
+ ["تختار رحلة بحر ولا رحلة جبل؟",["بحر","جبل"]],
+ ["تكون سريع جدًا ولا ذاكرتك خارقة؟",["سريع","ذاكرة خارقة"]],
+ ["تأكل أكلة واحدة أسبوعًا ولا تجرب أكلة جديدة كل يوم؟",["أكلة واحدة","أكلة جديدة"]],
+ ["تعيش بلا تلفزيون ولا بلا ألعاب؟",["بلا تلفزيون","بلا ألعاب"]],
+ ["تختار الشتاء ولا الصيف؟",["الشتاء","الصيف"]],
+ ["تكون قائد فريق ولا صاحب الأفكار؟",["قائد","صاحب الأفكار"]],
+ ["تفضل فيلم غموض ولا كوميديا؟",["غموض","كوميديا"]],
+ ["تختار يومًا طويلًا ولا عطلة طويلة؟",["يوم طويل","عطلة طويلة"]],
+ ["تكون ممتازًا في الطبخ ولا الرسم؟",["الطبخ","الرسم"]],
+ ["تفضل مفاجأة كبيرة ولا هدايا صغيرة كثيرة؟",["مفاجأة","هدايا صغيرة"]]
+]
+},
+{
+ id:"hints", name:"💡 كلمة من 3 تلميحات",
+ desc:"ثلاث فرص وثلاث تلميحات... مين هيعرف الكلمة؟",
+ how:"اعرضوا التلميحات واحدًا بعد الآخر. كلما عرفتم أسرع حصلتم على نقاط أكثر.",
+ min:2,
+ bank:[
+ ["شيء نستخدمه للكتابة","له سن","يمكن بريه","قلم"],
+ ["مكان فيه كتب كثيرة","نذهب إليه للقراءة","فيه رفوف","مكتبة"],
+ ["يظهر في السماء ليلًا","يتغير شكله","يعكس ضوء الشمس","القمر"],
+ ["حيوان طويل الرقبة","يأكل أوراق الأشجار","يعيش في أفريقيا","زرافة"],
+ ["شيء نستخدمه لمعرفة الوقت","قد يكون في اليد","له عقارب أحيانًا","ساعة"],
+ ["وسيلة مواصلات","تسير على قضبان","لها عربات","قطار"],
+ ["فاكهة صفراء","لها قشرة","يحبها القرود","موز"],
+ ["مكان نشاهد فيه الأفلام","نشتري له تذكرة","فيه شاشة كبيرة","سينما"],
+ ["شيء نستخدمه لفتح الباب","صغير غالبًا","يدخل في القفل","مفتاح"],
+ ["حيوان بحري","ذكي جدًا","يتواصل بالأصوات","دلفين"],
+ ["شيء بارد","يسقط في الشتاء ببعض البلاد","أبيض اللون","ثلج"],
+ ["أداة في المطبخ","نستخدمها للتقطيع","لها نصل","سكين"],
+ ["شيء يطير","له أجنحة","ينقل المسافرين","طائرة"],
+ ["مكان فيه رمال","قد يكون واسعًا جدًا","تعيش فيه الجمال","صحراء"],
+ ["شيء نستخدمه للتصوير","له عدسة","يحفظ اللحظات","كاميرا"]
+]
+},
+{
+ id:"duel", name:"🥊 تحدي المواجهة",
+ desc:"لاعب ضد لاعب! مين أسرع وأذكى؟",
+ how:"اختاروا لاعبين، كل واحد يجاوب السؤال. الإجابة الصحيحة تكسب نقطة.",
+ min:2,
+ bank:[
+ ["ما عاصمة فرنسا؟","باريس"],
+ ["كم عدد الكواكب؟","8"],
+ ["ما ناتج 11 × 11؟","121"],
+ ["ما أكبر حيوان على الأرض؟","الحوت الأزرق"],
+ ["ما عاصمة السعودية؟","الرياض"],
+ ["ما الغاز الذي تحتاجه النار للاشتعال؟","الأكسجين"],
+ ["كم ضلعًا للخماسي؟","5"],
+ ["ما أسرع حيوان بري؟","الفهد"],
+ ["ما عاصمة اليابان؟","طوكيو"],
+ ["ما ناتج 81 ÷ 9؟","9"],
+ ["ما الكوكب المعروف بحلقاته؟","زحل"],
+ ["ما أكبر عضو في جسم الإنسان؟","الجلد"],
+ ["كم ثانية في الدقيقة؟","60"],
+ ["ما عاصمة إسبانيا؟","مدريد"],
+ ["ما الحيوان الذي يغير لونه؟","الحرباء"]
+]
+},
+{
+ id:"treasure", name:"🗝️ الكنز المفقود",
+ desc:"اجمعوا المفاتيح وافتحوا الكنز في نهاية المغامرة!",
+ how:"حلوا أربع مراحل. كل مرحلة تمنحكم مفتاحًا، ثم افتحوا صندوق الكنز.",
+ min:2,
+ bank:[
+ ["لغز المفتاح الأول: شيء له عين واحدة ولا يرى؟","إبرة"],
+ ["لغز المفتاح الثاني: ما العدد التالي 3، 6، 12، 24؟","48"],
+ ["لغز المفتاح الثالث: شيء له أوراق وليس نباتًا؟","كتاب"],
+ ["لغز المفتاح الرابع: ما ناتج 20 + 22؟","42"],
+ ["لغز المفتاح الخامس: شيء يسمع بلا أذن ويتكلم بلا لسان؟","الصدى"],
+ ["لغز المفتاح السادس: ما العدد الذي يأتي بعد 99؟","100"],
+ ["لغز المفتاح السابع: شيء كلما أخذت منه كبر؟","حفرة"],
+ ["لغز المفتاح الثامن: ما نصف 90؟","45"],
+ ["لغز المفتاح التاسع: له أسنان ولا يعض؟","مشط"],
+ ["لغز المفتاح العاشر: ما ناتج 6 × 9؟","54"]
+]
+}
+];
+
+let current=null, players=[], scores={}, turn=0, round=0, used={}, keys=0;
+let timer=null, seconds=0, activePlayer=0, auctionBet=1;
+
+const make=(tag,cls,text)=>{
+ const x=document.createElement(tag);
+ if(cls)x.className=cls;
+ if(text!==undefined)x.textContent=text;
+ return x;
+};
+const button=(text,fn,cls="")=>{
+ const b=make("button",cls,text);
+ b.type="button";b.onclick=fn;return b;
+};
+const card=()=>make("div","mf-card");
+const heading=t=>make("h2","",t);
+const para=t=>make("p","mf-sub",t);
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function pick(){
+ let available=current.bank.map((_,i)=>i).filter(i=>!used[i]);
+ if(!available.length){used={};available=current.bank.map((_,i)=>i);}
+ const i=available[Math.floor(Math.random()*available.length)];
+ used[i]=true;return current.bank[i];
+}
+function show(node){
+ clearInterval(timer);
+ layer.innerHTML="";
+ const wrap=make("div","mf-wrap");
+ wrap.append(node);layer.append(wrap);
+ layer.style.display="block";
+}
+function backButton(){return button("↩ رجوع للتحديات",menu);}
+function menu(){
+ clearInterval(timer);
+ const root=make("div","");
+ root.append(heading("🎃 تحديات الأصدقاء 🎃"));
+ root.append(para("اختاروا لعبتكم... واستعدوا للمنافسة!"));
+ const grid=make("div","mf-grid");
+ games.forEach(g=>{
+  const c=card();
+  c.append(button(g.name,()=>intro(g.id),"mf-game"));
+  c.append(make("p","mf-muted",g.desc));
+  grid.append(c);
+ });
+ root.append(grid,backButton());
+ show(root);
+}
+function intro(id){
+ current=games.find(g=>g.id===id);
+ const c=card();
+ c.append(heading(current.name),para(current.desc));
+ c.append(heading("طريقة اللعب"));
+ c.append(para(current.how));
+ c.append(para("عدد اللاعبين: "+current.min+" لاعبين أو أكثر"));
+ c.append(button("ابدأ 🎃",setup,"mf-main"),backButton());
+ show(c);
+}
+function setup(){
+ const c=card(), list=make("div","");
+ c.append(heading("👥 أسماء اللاعبين"));
+ c.append(para("اكتبوا أسماء المشاركين. كل لاعب له دوره ونقاطه."));
+ function addRow(){
+  const row=make("div","");
+  const inp=make("input","");
+  inp.placeholder="اسم اللاعب";inp.maxLength=20;
+  inp.style.cssText="width:65%;padding:12px;border-radius:10px;margin:5px";
+  row.append(inp,button("حذف",()=>row.remove()));
+  list.append(row);
+ }
+ for(let i=0;i<Math.max(2,current.min);i++)addRow();
+ c.append(list,button("+ إضافة لاعب",addRow));
+ c.append(button("تم وابدأ اللعب",()=>{
+  players=[...list.querySelectorAll("input")].map(x=>x.value.trim()).filter(Boolean);
+  if(players.length<current.min){alert("اللعبة تحتاج "+current.min+" لاعبين على الأقل.");return;}
+  if(new Set(players).size!==players.length){alert("اكتبوا أسماء مختلفة.");return;}
+  scores={};players.forEach(p=>scores[p]=0);
+  turn=0;round=0;used={};keys=0;play();
+ },"mf-main"),backButton());
+ show(c);
+}
+function scoreBox(){
+ const box=make("div","mf-score");
+ players.forEach(p=>box.append(make("span","",p+": "+scores[p]+" نقطة")));
+ return box;
+}
+function addPoint(p,n=1){scores[p]=(scores[p]||0)+n;}
+function next(){
+ turn=(turn+1)%players.length;round++;play();
+}
+function finishRound(message,points=0){
+ if(points)addPoint(players[turn],points);
+ const c=card();
+ c.append(heading(message),scoreBox());
+ c.append(para("دور اللاعب التالي: "+players[(turn+1)%players.length]));
+ c.append(button("الجولة التالية ➜",next,"mf-main"));
+ c.append(button("النتيجة النهائية 🏆",final));
+ c.append(backButton());
+ show(c);
+}
+function final(){
+ const c=card();
+ c.append(heading("🏆 النتيجة النهائية"));
+ [...players].sort((a,b)=>scores[b]-scores[a]).forEach((p,i)=>{
+  c.append(para((i+1)+". "+p+" — "+scores[p]+" نقطة"));
+ });
+ c.append(button("العبوا من جديد",setup,"mf-main"),button("قائمة التحديات",menu));
+ show(c);
+}
+function play(){
+ const c=card();
+ c.append(heading(current.name));
+ c.append(para("دور اللاعب: "+players[turn]+" | الجولة "+(round+1)));
+ c.append(scoreBox());
+ const item=pick();
+ switch(current.id){
+  case "wheel":wheel(c,item);break;
+  case "liar":liar(c,item);break;
+  case "bomb":bomb(c,item);break;
+  case "auction":auction(c,item);break;
+  case "secret":secret(c,item);break;
+  case "code":answer(c,item,"تم فك الشفرة!","الحل: ");break;
+  case "quick":quick(c,item);break;
+  case "hints":hints(c,item);break;
+  case "duel":duel(c,item);break;
+  case "treasure":treasure(c,item);break;
+ }
+ c.append(backButton());
+ show(c);
+}
+function wheel(c,item){
+ c.append(para("العجلة جاهزة..."));
+ const display=heading("🎡 ؟");
+ c.append(display);
+ const spin=button("لف العجلة!",()=>{
+  spin.disabled=true;
+  let count=0;
+  const names=shuffle(players);
+  const t=setInterval(()=>{
+   display.textContent="🎡 "+names[count%names.length];
+   count++;
+   if(count>16){
+    clearInterval(t);
+    const chosen=names[Math.floor(Math.random()*names.length)];
+    display.textContent="🎉 التحدي على: "+chosen;
+    c.append(para(item));
+    c.append(button("تم تنفيذ التحدي + نقطة",()=>{
+     addPoint(chosen,1);finishRound("أحسنتم! نقطة لـ "+chosen);
+    },"mf-main"));
+   }
+  },120);
+ });
+ c.append(spin);
+}
+function liar(c,item){
+ c.append(heading("هل المعلومة حقيقة أم كذب؟"));
+ c.append(para(players[turn]+" يقول: "+item[0]));
+ c.append(button("حقيقة",()=>voteLiar("حقيقة")));
+ c.append(button("كذب",()=>voteLiar("كذب")));
+ function voteLiar(ans){
+  const correct=ans===item[1];
+  finishRound(correct?"إجابة صحيحة!":"الإجابة الصحيحة: "+item[1],correct?1:0);
+ }
+}
+function bomb(c,item){
+ c.append(heading("⏳ "+item));
+ c.append(para("كل لاعب يقول إجابة مختلفة خلال 5 ثوانٍ، ثم يمرر الدور."));
+ const display=heading("5");
+ c.append(display);
+ let left=5;
+ const start=button("ابدأ العد",()=>{
+  start.disabled=true;
+  timer=setInterval(()=>{
+   left--;display.textContent=left;
+   if(left<=0){
+    clearInterval(timer);
+    display.textContent="انتهى الوقت!";
+    c.append(button("نجحت في الإجابة + نقطة",()=>finishRound("أحسنت!",1),"mf-main"));
+    c.append(button("لم ألحق الإجابة",()=>finishRound("الجولة انتهت")));
+   }
+  },1000);
+ });
+ c.append(start);
+}
+function auction(c,item){
+ c.append(heading("سؤال المزاد"));
+ c.append(para(item[0]));
+ c.append(para("رصيدك: "+(scores[players[turn]]||0)+" نقطة"));
+ c.append(para("اختار قيمة الرهان:"));
+ [1,2,3].forEach(n=>c.append(button(n+" نقطة",()=>{auctionBet=n;ask();})));
+ function ask(){
+  const inp=make("input","");
+  inp.placeholder="اكتب الإجابة";
+  c.append(inp,button("تأكيد الإجابة",()=>{
+   const ok=inp.value.trim().toLowerCase()===item[1].toLowerCase();
+   if(ok)addPoint(players[turn],auctionBet);
+   else addPoint(players[turn],-Math.min(auctionBet,scores[players[turn]]));
+   finishRound(ok?"كسبت المزاد! +"+auctionBet:"إجابة غير صحيحة. الحل: "+item[1]);
+  },"mf-main"));
+ }
+}
+function secret(c,item){
+ c.append(heading("🎭 الشخصية السرية"));
+ c.append(para("مرروا الجهاز للاعب "+players[turn]+" وحده ليشوف الشخصية."));
+ const reveal=button("اكشف الشخصية سرًا",()=>{
+  reveal.disabled=true;
+  c.append(heading(item));
+  c.append(para("خبّي الشاشة عن باقي اللاعبين، وبعدها جاوب عن أسئلتهم بنعم أو لا."));
+  c.append(button("خمنوا صح! + نقطة",()=>finishRound("تم اكتشاف الشخصية!",1),"mf-main"));
+  c.append(button("لم يعرفوا الشخصية",()=>finishRound("الشخصية كانت: "+item)));
+ });
+ c.append(reveal);
+}
+function answer(c,item,success,prefix=""){
+ c.append(heading(item[0]));
+ const inp=make("input","");
+ inp.placeholder="اكتب الحل هنا";
+ c.append(inp,button("تحقق من الإجابة",()=>{
+  const ok=inp.value.trim().toLowerCase()===item[1].toLowerCase();
+  finishRound(ok?success:prefix+item[1],ok?1:0);
+ },"mf-main"));
+}
+function quick(c,item){
+ c.append(heading(item[0]));
+ c.append(para("اختار بسرعة، وبعدها اشرح السبب في جملة واحدة."));
+ item[1].forEach(o=>c.append(button(o,()=>finishRound("اختيارك: "+o+" — + نقطة",1),"mf-option")));
+}
+function hints(c,item){
+ c.append(heading("💡 خمن الكلمة"));
+ let stage=0;
+ const display=para("التلميح الأول: "+item[0]);
+ c.append(display);
+ c.append(button("التلميح التالي",()=>{
+  stage++;
+  if(stage===1)display.textContent="التلميح الثاني: "+item[1];
+  if(stage===2)display.textContent="التلميح الثالث: "+item[2];
+  if(stage>=3){
+   display.textContent="الإجابة: "+item[3];
+   c.append(button("عرفتها! + نقطة",()=>finishRound("إجابة صحيحة!",1),"mf-main"));
+  }
+ }));
+ c.append(button("أظهر الإجابة",()=>{
+  display.textContent="الإجابة: "+item[3];
+  c.append(button("الجولة التالية",next,"mf-main"));
+ }));
+}
+function duel(c,item){
+ const opponent=players[(turn+1)%players.length];
+ c.append(heading("المواجهة: "+players[turn]+" ضد "+opponent));
+ c.append(para(item[0]));
+ const inp=make("input","");
+ inp.placeholder="إجابة "+players[turn];
+ c.append(inp,button("تأكيد الإجابة",()=>{
+  const first=inp.value.trim().toLowerCase()===item[1].toLowerCase();
+  if(first)addPoint(players[turn],1);
+  c.append(para(first?"إجابة صحيحة!":"الإجابة الصحيحة: "+item[1]));
+  const inp2=make("input","");
+  inp2.placeholder="إجابة "+opponent;
+  c.append(inp2,button("تأكيد إجابة اللاعب الثاني",()=>{
+   const second=inp2.value.trim().toLowerCase()===item[1].toLowerCase();
+   if(second)addPoint(opponent,1);
+   finishRound("انتهت المواجهة!",0);
+  },"mf-main"));
+ }));
+}
+function treasure(c,item){
+ c.append(heading("🗝️ مرحلة "+(keys+1)+" من 4"));
+ c.append(para(item[0]));
+ const inp=make("input","");
+ inp.placeholder="اكتب الحل";
+ c.append(inp,button("استخدم المفتاح",()=>{
+  const ok=inp.value.trim().toLowerCase()===item[1].toLowerCase();
+  if(!ok){finishRound("حاولوا مرة أخرى! الحل: "+item[1]);return;}
+  keys++;
+  addPoint(players[turn],1);
+  if(keys>=4){
+   c.append(heading("🎉 فتحتم الكنز!"));
+   c.append(para("جمعتم أربعة مفاتيح ونجحتم في المغامرة."));
+   c.append(button("اعرضوا النتيجة",final,"mf-main"));
+  }else{
+   c.append(heading("🔑 حصلتم على مفتاح!"));
+   c.append(button("المرحلة التالية",next,"mf-main"));
+  }
+ },"mf-main"));
+}
+
+// نضيف الألعاب العشرة إلى قائمة التحديات الموجودة
+function inject(){
+ const grid=layer.querySelector(".mf-grid");
+ if(!grid || grid.dataset.extra10==="yes")return;
+ grid.dataset.extra10="yes";
+ games.forEach(g=>{
+  const c=card();
+  c.append(button(g.name,()=>intro(g.id),"mf-game"));
+  c.append(make("p","mf-muted",g.desc));
+  grid.append(c);
+ });
+}
+new MutationObserver(inject).observe(layer,{childList:true,subtree:true});
+inject();
+
+})();
+
+
