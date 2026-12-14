@@ -2397,3 +2397,750 @@ inject();
 })();
 
 
+/* ==================================================
+   MYSTERY FILES — THE WEB + ESCAPE WORLDS
+   إضافة مستقلة — الصقيها في آخر script.js
+================================================== */
+(() => {
+"use strict";
+
+if (window.__MF_WEB_ESCAPE_V1__) return;
+window.__MF_WEB_ESCAPE_V1__ = true;
+
+const $ = id => document.getElementById(id);
+const make = (tag, cls, txt) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+};
+const button = (txt, fn, cls = "") => {
+  const b = make("button", cls, txt);
+  b.type = "button";
+  b.onclick = fn;
+  return b;
+};
+const shuffle = arr => [...arr].sort(() => Math.random() - .5);
+
+const style = make("style");
+style.textContent = `
+#mfNewLayer {
+ position:fixed; inset:0; z-index:100001; overflow:auto;
+ display:none; padding:16px;
+ color:#fff; font-family:inherit;
+ background:
+ radial-gradient(circle at 80% 10%,#63316f 0,transparent 34%),
+ radial-gradient(circle at 10% 90%,#713d20 0,transparent 30%),
+ linear-gradient(145deg,#090817,#17102c 58%,#24132b);
+}
+#mfNewLayer * {box-sizing:border-box}
+#mfNewLayer .nw-wrap {max-width:900px;margin:12px auto}
+#mfNewLayer .nw-card {
+ background:#ffffff12;border:1px solid #ffffff28;
+ border-radius:20px;padding:20px;margin:13px 0;
+ box-shadow:0 12px 35px #0004;
+}
+#mfNewLayer h1,#mfNewLayer h2,#mfNewLayer h3 {
+ color:#ffc36e;text-align:center;
+}
+#mfNewLayer .nw-desc {
+ text-align:center;line-height:1.9;color:#eee0f5;
+}
+#mfNewLayer .nw-grid {
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:12px;
+}
+#mfNewLayer button {
+ font:inherit;cursor:pointer;border:1px solid #ffffff20;
+ border-radius:13px;padding:13px 16px;margin:5px;
+ color:white;font-weight:bold;
+ background:linear-gradient(120deg,#914a91,#d77b3e);
+}
+#mfNewLayer button:disabled {opacity:.45;cursor:not-allowed}
+#mfNewLayer button.nw-dark {background:#342449}
+#mfNewLayer input,#mfNewLayer select {
+ width:100%;padding:13px;border-radius:11px;
+ border:1px solid #b68ac0;background:#fff;color:#21172b;
+ font:inherit;margin:6px 0;
+}
+#mfNewLayer .nw-object {
+ display:block;width:100%;text-align:right;
+ background:#352447;margin:9px 0;
+}
+#mfNewLayer .nw-clue {
+ background:#ffffff16;border:1px solid #ffc36e66;
+ border-radius:12px;padding:12px;margin:8px 0;line-height:1.8;
+}
+#mfNewLayer .nw-muted {color:#d6c7df;font-size:14px}
+#mfNewLayer .nw-top {
+ display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+#mfNewLayer .nw-success {color:#9ff0bc}
+#mfNewLayer .nw-lock {opacity:.55}
+@media(max-width:550px) {
+ #mfNewLayer{padding:9px}
+ #mfNewLayer .nw-card{padding:13px}
+}
+`;
+document.head.appendChild(style);
+
+const layer = make("div");
+layer.id = "mfNewLayer";
+document.body.appendChild(layer);
+
+function show(node) {
+  layer.innerHTML = "";
+  const wrap = make("div","nw-wrap");
+  wrap.append(node);
+  layer.append(wrap);
+  layer.style.display = "block";
+}
+function hide() {
+  layer.style.display = "none";
+}
+function card() { return make("div","nw-card"); }
+function heading(t) { return make("h2","",t); }
+function desc(t) { return make("p","nw-desc",t); }
+function back(fn) { return button("↩ رجوع",fn,"nw-dark"); }
+
+/* =========================================
+   1 — شبكة الأكاذيب THE WEB
+========================================= */
+
+const webRoles = [
+ {
+  name:"🕵️ المحقق",
+  info:"وجدت في سجل المكتب أن ياسر كان آخر شخص دخل غرفة المستندات."
+ },
+ {
+  name:"👁️ الشاهد",
+  info:"سمعت صوت درج يُغلق بعد انتهاء الاجتماع، ولم يكن الجميع قد غادروا."
+ },
+ {
+  name:"🔎 محلل الأدلة",
+  info:"على غلاف المستند أثر حبر أزرق، وياسر كان يستخدم قلمًا أزرق في الاجتماع."
+ },
+ {
+  name:"⏳ حارس الوقت",
+  info:"ساعة القاعة متأخرة 10 دقائق عن ساعة سجل الدخول. لا تعتمدوا على الوقت الظاهر وحده."
+ },
+ {
+  name:"🎭 صاحب الرواية المتغيرة",
+  info:"مهمتك السرية: حاول التشكيك في دليل واحد أثناء النقاش، لكن لا تكشف بطاقتك. أنت لا تعرف الحقيقة كاملة."
+ }
+];
+
+const webClues = [
+ "سجل الدخول يثبت أن ياسر دخل غرفة المستندات.",
+ "غلاف الملف عليه أثر حبر أزرق.",
+ "سلمى قالت إنها غادرت قبل نهاية الاجتماع.",
+ "فادي أكد أن المستند كان موجودًا بعد بداية الاجتماع.",
+ "ساعة القاعة متأخرة 10 دقائق عن سجل الدخول.",
+ "لا يوجد دليل يثبت أن نور دخلت غرفة المستندات."
+];
+
+function openWeb() {
+  hide();
+  const old = $("mfChallengeLayer");
+  if (old) old.style.display = "none";
+
+  const root = card();
+  root.append(
+    heading("🕸️ شبكة الأكاذيب"),
+    desc("اجمعوا أجزاء الحقيقة. كل لاعب يعرف شيئًا مختلفًا، لكن لا أحد يملك القصة كاملة.")
+  );
+  root.append(
+    desc("القضية: اختفى مستند مهم بعد الاجتماع الأخير. أربعة أشخاص لديهم روايات مختلفة.")
+  );
+
+  const mode = make("select");
+  mode.innerHTML = `
+    <option value="group">اللعب الجماعي — نفس الجهاز</option>
+    <option value="solo">اللعب الفردي</option>
+  `;
+  root.append(make("h3","","اختاروا طريقة اللعب"),mode);
+
+  const names = make("div");
+  const nameInputs = [];
+  const count = make("select");
+  [3,4,5].forEach(n => {
+    const op = make("option","",""+n+" لاعبين");
+    op.value = n;
+    count.append(op);
+  });
+  root.append(make("h3","","عدد اللاعبين"),count);
+
+  function drawNames() {
+    names.innerHTML = "";
+    nameInputs.length = 0;
+    if (mode.value === "solo") {
+      names.append(desc("ستكون أنت المحقق، وستظهر لك الأدلة والشخصيات."));
+      return;
+    }
+    for (let i=0;i<Number(count.value);i++) {
+      const input = make("input");
+      input.placeholder = "اسم اللاعب "+(i+1);
+      input.maxLength = 20;
+      names.append(input);
+      nameInputs.push(input);
+    }
+  }
+  mode.onchange = drawNames;
+  count.onchange = drawNames;
+  root.append(names);
+  drawNames();
+
+  root.append(button("ابدأ القضية 🗂️",() => {
+    const players = mode.value === "solo"
+      ? ["المحقق"]
+      : nameInputs.map(x=>x.value.trim()).filter(Boolean);
+
+    if (mode.value === "group" &&
+        (players.length !== Number(count.value) || new Set(players).size !== players.length)) {
+      alert("اكتبوا أسماء مختلفة لكل اللاعبين.");
+      return;
+    }
+    dealWeb(players,mode.value);
+  },""));
+  root.append(back(() => {
+    hide();
+    const old = $("mfChallengeLayer");
+    if (old) {
+      old.style.display = "block";
+      const b = $("mfChallengesHomeBtn");
+      if (b) b.click();
+    }
+  }));
+  show(root);
+}
+
+function dealWeb(players,mode) {
+  const roles = shuffle(webRoles.slice(0,players.length));
+  let index = 0;
+  const root = card();
+  root.append(heading("🎴 توزيع الأدوار السرية"));
+  root.append(desc("كل لاعب يشوف بطاقته وحده، وبعدها يخفيها ويمرر الجهاز للي بعده."));
+  const reveal = button("إظهار البطاقة");
+  root.append(reveal);
+  reveal.onclick = () => {
+    root.innerHTML = "";
+    const role = roles[index];
+    root.append(
+      heading(players[index]),
+      heading(role.name),
+      desc(role.info),
+      desc("احتفظ بمعلومتك لنفسك حتى يبدأ النقاش.")
+    );
+    root.append(button(index === players.length-1 ? "انتهى التوزيع — ابدأ النقاش" : "إخفاء وتمرير الجهاز",() => {
+      index++;
+      if (index >= players.length) discussion();
+      else dealNext();
+    }));
+  };
+
+  function dealNext() {
+    root.innerHTML = "";
+    root.append(
+      heading("🎴 دور اللاعب التالي"),
+      desc("مرروا الجهاز إلى "+players[index]+" فقط."),
+      button("إظهار البطاقة",() => reveal.click())
+    );
+    show(root);
+  }
+  function discussion() {
+    const board = card();
+    board.append(
+      heading("📂 لوحة التحقيق"),
+      desc("ناقشوا المعلومات التي حصلتم عليها، ثم راجعوا الأدلة العامة.")
+    );
+    webClues.forEach((clue,i) => {
+      const line = make("div","nw-clue");
+      line.textContent = "الدليل "+(i+1)+": "+clue;
+      board.append(line);
+    });
+    board.append(
+      make("h3","","الشخصيات محل التحقيق"),
+      desc("ياسر — سلمى — فادي — نور"),
+      desc("خذوا وقتكم في النقاش، ثم صوّتوا على الشخص الذي نقل المستند.")
+    );
+    board.append(button("انتقلوا للتصويت",() => voteWeb(players)));
+    show(board);
+  }
+  show(root);
+}
+
+function voteWeb(players) {
+  const root = card();
+  root.append(
+    heading("🗳️ التصويت النهائي"),
+    desc("كل لاعب يختار اسمًا، ثم اكشفوا النتيجة.")
+  );
+  const votes = [];
+  players.forEach(p => {
+    const row = make("div","nw-clue");
+    row.append(make("strong","",p));
+    const select = make("select");
+    ["ياسر","سلمى","فادي","نور"].forEach(name => {
+      const op = make("option","",name);
+      op.value = name;
+      select.append(op);
+    });
+    row.append(select);
+    votes.push(select);
+    root.append(row);
+  });
+  root.append(button("اكشفوا الحقيقة 🔍",() => {
+    const tally = {};
+    votes.forEach(v => tally[v.value] = (tally[v.value]||0)+1);
+    const max = Math.max(...Object.values(tally));
+    const winners = Object.keys(tally).filter(k=>tally[k]===max);
+    const result = card();
+    result.append(heading("📜 نتيجة التحقيق"));
+    if (winners.length > 1) {
+      result.append(desc("التصويت متعادل بين: "+winners.join(" و ")));
+    } else if (winners[0] === "ياسر") {
+      result.append(desc("🎉 أحسنتم! وصلتم إلى الشخص الصحيح."));
+    } else {
+      result.append(desc("لم تصلوا للحل هذه المرة. راجعوا الأدلة."));
+    }
+    result.append(
+      make("div","nw-clue","الحقيقة: ياسر نقل المستند. سجل الدخول وأثر الحبر الأزرق يربطانه بالمستند."),
+      button("العبوا قضية جديدة",openWeb),
+      back(() => openWeb())
+    );
+    show(result);
+  }));
+  root.append(back(openWeb));
+  show(root);
+}
+
+/* =========================================
+   2 — عالم الهروب
+========================================= */
+
+const worlds = [
+ {
+  name:"🏰 القصر المسكون",
+  desc:"قصر قديم هادئ، وفيه سر مفتاح الغرفة العلوية.",
+  rooms:[
+   {
+    name:"المكتبة القديمة",
+    intro:"باب المكتبة مغلق. افحصوا الأشياء الموجودة حولكم.",
+    spots:[
+     ["🕰️ الساعة","على الساعة رقم 7 مضاء بوضوح."],
+     ["📖 الكتاب","ملاحظة داخل الكتاب تقول: موعد اللقاء كان الساعة السابعة."]
+    ],
+    question:"في أي ساعة كان موعد اللقاء؟",
+    answer:["7","٧","السابعة"],
+    hint:"راجعوا الملاحظة الموجودة داخل الكتاب."
+   },
+   {
+    name:"المطبخ",
+    intro:"وجدتم وصفة صغيرة، لكن عدد الأكواب مفقود.",
+    spots:[
+     ["🥛 الأكواب","ثلاثة أكواب موضوعة على الطاولة."],
+     ["📜 الوصفة","الملاحظة تقول: نحتاج ثلاثة أكواب لإكمال الوصفة."]
+    ],
+    question:"كم كوبًا تحتاج الوصفة؟",
+    answer:["3","٣","ثلاثة"],
+    hint:"عدد الأكواب ظاهر على الطاولة."
+   },
+   {
+    name:"الغرفة العلوية",
+    intro:"الصندوق الأخير يحتاج رقمًا من ثلاثة أرقام.",
+    spots:[
+     ["🗝️ المفتاح","على المفتاح رقم 3."],
+     ["🖼️ اللوحة","خلف اللوحة رقم 1."],
+     ["📦 الصندوق","على الصندوق رقم 4."]
+    ],
+    question:"اكتب الأرقام بالترتيب: المفتاح، اللوحة، الصندوق.",
+    answer:["314"],
+    hint:"اجمع الأرقام التي وجدتموها بالترتيب المطلوب."
+   }
+  ]
+ },
+ {
+  name:"🖼️ سر المتحف",
+  desc:"معروضات غامضة ورموز مخفية في قاعات المتحف.",
+  rooms:[
+   {
+    name:"قاعة التماثيل",
+    intro:"ثلاثة تماثيل تحمل أرقامًا صغيرة.",
+    spots:[
+     ["🗿 التمثال الأول","على القاعدة الرقم 1."],
+     ["🗿 التمثال الثاني","على القاعدة الرقم 2."],
+     ["🗿 التمثال الثالث","على القاعدة الرقم 3."]
+    ],
+    question:"كم عدد التماثيل؟",
+    answer:["3","٣","ثلاثة"],
+    hint:"عدّوا التماثيل الثلاثة."
+   },
+   {
+    name:"غرفة التخزين",
+    intro:"صناديق التخزين ليست متشابهة.",
+    spots:[
+     ["📦 الصندوق الأول","عليه نجمة واحدة."],
+     ["📦 الصندوق الثاني","عليه نجمتان."],
+     ["📦 الصندوق الثالث","عليه نجمة واحدة."]
+    ],
+    question:"كم نجمة توجد على الصناديق كلها؟",
+    answer:["4","٤","أربعة"],
+    hint:"نجمة + نجمتان + نجمة."
+   },
+   {
+    name:"غرفة التحكم",
+    intro:"لوحة التحكم تحتاج الرمز الذي وجدتموه.",
+    spots:[
+     ["🔴 الزر الأحمر","تحته الرقم 2."],
+     ["🟡 الزر الأصفر","تحته الرقم 5."],
+     ["🔵 الزر الأزرق","تحته الرقم 8."]
+    ],
+    question:"اكتبوا الأرقام بالترتيب: الأحمر ثم الأصفر ثم الأزرق.",
+    answer:["258"],
+    hint:"رتّبوا أرقام الأزرار حسب ألوانها."
+   }
+  ]
+ },
+ {
+  name:"🧪 المختبر السري",
+  desc:"تجارب علمية وأوراق ملاحظات تقودكم إلى الرمز.",
+  rooms:[
+   {
+    name:"قاعة التجارب",
+    intro:"راجعوا نتائج التجربة قبل تشغيل الجهاز.",
+    spots:[
+     ["🧫 العينة الأولى","النتيجة رقم 2."],
+     ["🧫 العينة الثانية","النتيجة رقم 4."],
+     ["🧫 العينة الثالثة","النتيجة رقم 6."]
+    ],
+    question:"ما نتيجة العينة الثالثة؟",
+    answer:["6","٦","ستة"],
+    hint:"ابحثوا عن العينة الثالثة."
+   },
+   {
+    name:"مكتب الباحث",
+    intro:"دفتر الباحث يحتوي على رقم مهم.",
+    spots:[
+     ["📓 الدفتر","مجموع 20 و22 مكتوب في الصفحة الأخيرة."],
+     ["🖊️ القلم","على القلم علامة صغيرة على شكل نجمة."]
+    ],
+    question:"ما ناتج 20 + 22؟",
+    answer:["42","٤٢","اثنان وأربعون"],
+    hint:"اجمعوا العددين الموجودين في الدفتر."
+   },
+   {
+    name:"غرفة الأجهزة",
+    intro:"ثلاث شاشات تعرض أرقامًا مختلفة.",
+    spots:[
+     ["🖥️ الشاشة الأولى","الرقم 7."],
+     ["🖥️ الشاشة الثانية","الرقم 3."],
+     ["🖥️ الشاشة الثالثة","الرقم 1."]
+    ],
+    question:"اكتبوا أرقام الشاشات بالترتيب.",
+    answer:["731"],
+    hint:"استخدموا ترتيب الشاشات من الأولى إلى الثالثة."
+   }
+  ]
+ },
+ {
+  name:"🏛️ المعبد المفقود",
+  desc:"معبد قديم مليء بالرموز والأبواب السرية.",
+  rooms:[
+   {
+    name:"قاعة الرموز",
+    intro:"الرموز على الجدار تخفي عددًا.",
+    spots:[
+     ["☀️ رمز الشمس","تحته نقطة واحدة."],
+     ["🌙 رمز القمر","تحته نقطتان."],
+     ["⭐ رمز النجمة","تحته ثلاث نقاط."]
+    ],
+    question:"كم نقطة تحت رمز النجمة؟",
+    answer:["3","٣","ثلاثة"],
+    hint:"انظروا إلى رمز النجمة."
+   },
+   {
+    name:"ممر النقوش",
+    intro:"نقش قديم يطلب ترتيب ثلاثة رموز.",
+    spots:[
+     ["☀️ الشمس","النقش يقول: الشمس أولًا."],
+     ["🌙 القمر","النقش يقول: القمر ثانيًا."],
+     ["⭐ النجمة","النقش يقول: النجمة ثالثًا."]
+    ],
+    question:"ما الرمز الذي يأتي ثانيًا؟",
+    answer:["القمر","🌙"],
+    hint:"اقرؤوا النقوش الثلاثة."
+   },
+   {
+    name:"باب الكنز",
+    intro:"آخر باب يحتاج الرمز النهائي.",
+    spots:[
+     ["🔑 المفتاح","الرقم 4."],
+     ["📜 الورقة","الرقم 1."],
+     ["💎 الحجر","الرقم 9."]
+    ],
+    question:"اكتبوا الأرقام بالترتيب: المفتاح، الورقة، الحجر.",
+    answer:["419"],
+    hint:"رتّبوا الأرقام حسب أسماء الأشياء."
+   }
+  ]
+ }
+];
+
+let unlocked = 2;
+let solved = [];
+let escapePlayers = [];
+let escapeMode = "solo";
+let currentWorld = 0;
+let currentRoom = 0;
+let found = [];
+let turn = 0;
+
+function openEscape() {
+  hide();
+  const old = $("mfChallengeLayer");
+  if (old) old.style.display = "none";
+  const root = card();
+  root.append(
+    heading("🚪 عالم الهروب"),
+    desc("أربع مغامرات، وكل عالم فيه غرف وأدلة وأقفال. افتحوا الأسرار واحدة وراء الأخرى.")
+  );
+  const mode = make("select");
+  mode.innerHTML = `
+    <option value="solo">اللعب الفردي</option>
+    <option value="group">اللعب الجماعي — نفس الجهاز</option>
+  `;
+  root.append(make("h3","","طريقة اللعب"),mode);
+  const names = make("div");
+  root.append(names);
+  function drawInputs() {
+    names.innerHTML = "";
+    if (mode.value === "group") {
+      for (let i=0;i<2;i++) {
+        const inp = make("input");
+        inp.placeholder = "اسم اللاعب "+(i+1);
+        names.append(inp);
+      }
+      names.append(button("+ إضافة لاعب",() => {
+        const inp = make("input");
+        inp.placeholder = "اسم لاعب إضافي";
+        names.insertBefore(inp,names.lastChild);
+      }));
+    }
+  }
+  mode.onchange = drawInputs;
+  root.append(button("ادخلوا المغامرة",() => {
+    escapeMode = mode.value;
+    escapePlayers = escapeMode === "group"
+      ? [...names.querySelectorAll("input")].map(x=>x.value.trim()).filter(Boolean)
+      : ["المحقق"];
+    if (escapeMode === "group" && escapePlayers.length < 2) {
+      alert("اكتبوا اسم لاعبين على الأقل.");
+      return;
+    }
+    turn = 0;
+    worldMenu();
+  }));
+  root.append(back(() => {
+    hide();
+    const home = $("home");
+    if (home) home.hidden = false;
+  }));
+  show(root);
+}
+
+function worldMenu() {
+  const root = card();
+  root.append(
+    heading("🗺️ اختاروا عالم الهروب"),
+    desc("العالمان الأول والثاني مفتوحان. حلّوا العالم الثاني لفتح المختبر، ثم حلّوا المختبر لفتح المعبد.")
+  );
+  const grid = make("div","nw-grid");
+  worlds.forEach((w,i) => {
+    const c = card();
+    const isOpen = i < unlocked || solved.includes(i);
+    c.classList.toggle("nw-lock",!isOpen);
+    c.append(
+      heading(w.name),
+      desc(w.desc),
+      desc(solved.includes(i) ? "✅ تم حل هذا العالم" : isOpen ? "🔓 مفتوح" : "🔒 مغلق")
+    );
+    c.append(button(isOpen ? "ادخل العالم" : "مغلق 🔒",() => {
+      if (!isOpen) return;
+      currentWorld = i;
+      currentRoom = 0;
+      roomScreen();
+    }));
+    grid.append(c);
+  });
+  root.append(grid,back(() => {
+    hide();
+    if ($("home")) $("home").hidden = false;
+  }));
+  show(root);
+}
+
+function roomScreen() {
+  const world = worlds[currentWorld];
+  const room = world.rooms[currentRoom];
+  found = [];
+  const root = card();
+  root.append(
+    heading(world.name),
+    desc("الغرفة "+(currentRoom+1)+" من "+world.rooms.length),
+    heading("🚪 "+room.name),
+    desc(room.intro)
+  );
+  const turnInfo = desc(
+    escapeMode === "group"
+      ? "دور اللاعب: "+escapePlayers[turn]
+      : "أنت المحقق المسؤول عن فتح الغرفة."
+  );
+  root.append(turnInfo);
+
+  const clueBox = make("div");
+  const spotsBox = make("div");
+  room.spots.forEach((spot,i) => {
+    const b = button(spot[0],() => {
+      if (found.includes(i)) return;
+      found.push(i);
+      const clue = make("div","nw-clue","🔎 "+spot[1]);
+      clueBox.append(clue);
+      b.disabled = true;
+      if (escapeMode === "group") {
+        turn = (turn+1) % escapePlayers.length;
+        turnInfo.textContent = "دور اللاعب: "+escapePlayers[turn];
+      }
+      if (found.length === room.spots.length) {
+        solveBox.disabled = false;
+        solveBox.textContent = "كل الأدلة اتجمعت — افتحوا القفل";
+      }
+    },"nw-object");
+    spotsBox.append(b);
+  });
+  root.append(
+    make("h3","","افحصوا الأشياء"),
+    spotsBox,
+    make("h3","","دفتر الأدلة"),
+    clueBox
+  );
+
+  const solveBox = button("اجمعوا الأدلة أولًا",() => {}, "");
+  solveBox.disabled = true;
+  root.append(
+    heading("🔐 القفل"),
+    desc(room.question)
+  );
+  const answer = make("input");
+  answer.placeholder = "اكتبوا الرمز أو الإجابة";
+  root.append(answer,solveBox);
+
+  solveBox.onclick = () => {
+    const value = answer.value.trim().toLowerCase();
+    const ok = room.answer.some(a=>a.toLowerCase()===value);
+    if (!ok) {
+      feedback.textContent = "❌ الرمز غير صحيح. راجعوا الأدلة أو استخدموا التلميح.";
+      return;
+    }
+    feedback.textContent = "🔓 ممتاز! تم فتح الغرفة.";
+    solveBox.disabled = true;
+    answer.disabled = true;
+    const next = button(
+      currentRoom === world.rooms.length-1 ? "إنهاء العالم 🏆" : "الغرفة التالية ➜",
+      () => {
+        if (currentRoom < world.rooms.length-1) {
+          currentRoom++;
+          roomScreen();
+        } else {
+          finishWorld();
+        }
+      }
+    );
+    root.append(next);
+  };
+
+  const feedback = make("p","nw-desc");
+  root.append(feedback);
+  root.append(button("💡 تلميح",() => {
+    feedback.textContent = "تلميح: "+room.hint;
+  },"nw-dark"));
+  root.append(back(worldMenu));
+  show(root);
+}
+
+function finishWorld() {
+  if (!solved.includes(currentWorld)) solved.push(currentWorld);
+  if (currentWorld === 1) unlocked = Math.max(unlocked,3);
+  if (currentWorld === 2) unlocked = Math.max(unlocked,4);
+
+  const root = card();
+  root.append(
+    heading("🎉 تم حل العالم!"),
+    desc("فتحتوا كل غرف "+worlds[currentWorld].name+" وجمعتوا الأدلة المطلوبة.")
+  );
+  if (currentWorld === 1) {
+    root.append(desc("✨ تم فتح المختبر السري!"));
+  }
+  if (currentWorld === 2) {
+    root.append(desc("✨ تم فتح المعبد المفقود!"));
+  }
+  if (currentWorld === 3) {
+    root.append(desc("🏆 أنهيتم عوالم الهروب الأربعة!"));
+  }
+  root.append(
+    button("اختاروا عالمًا آخر",worldMenu),
+    button("العودة للرئيسية",() => {
+      hide();
+      if ($("home")) $("home").hidden = false;
+    })
+  );
+  show(root);
+}
+
+/* =========================================
+   أزرار الدخول والربط بالقائمة الموجودة
+========================================= */
+
+function addEscapeHomeButton() {
+  const home = $("home");
+  if (!home || $("mfEscapeHomeButton")) return;
+
+  const b = button("🚪 عالم الهروب",openEscape);
+  b.id = "mfEscapeHomeButton";
+  b.style.cssText =
+    "display:block;width:100%;max-width:420px;margin:12px auto;padding:16px;font-size:19px";
+
+  const challengeButton = $("mfChallengesHomeBtn");
+  const partyButton = [...home.querySelectorAll("button")]
+    .find(x=>x.textContent.includes("سهرة الأصدقاء"));
+
+  if (challengeButton) challengeButton.insertAdjacentElement("afterend",b);
+  else if (partyButton) partyButton.insertAdjacentElement("afterend",b);
+  else home.append(b);
+}
+
+function addWebChallengeButton() {
+  const old = $("mfChallengeLayer");
+  if (!old) return;
+  const grid = old.querySelector(".mf-grid");
+  if (!grid || grid.querySelector("[data-mf-web]")) return;
+
+  const c = make("div","mf-card");
+  c.append(
+    button("🕸️ شبكة الأكاذيب",openWeb,"mf-game"),
+    make("p","mf-muted","أدوار سرية، أدلة متضاربة، نقاش وتصويت.")
+  );
+  c.querySelector("button").dataset.mfWeb = "yes";
+  grid.append(c);
+}
+
+addEscapeHomeButton();
+addWebChallengeButton();
+
+new MutationObserver(() => {
+  addEscapeHomeButton();
+  addWebChallengeButton();
+}).observe(document.body,{childList:true,subtree:true});
+
+})();
+
+
