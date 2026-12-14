@@ -1378,3 +1378,487 @@ if(oldButton) oldButton.addEventListener("click",()=>setTimeout(renderMenu,0));
 setTimeout(renderMenu,0);
 })();
 
+
+/* ==========================================
+   MYSTERY FILES — تحديات الأصدقاء 🎃
+   إضافة مستقلة — لا تستبدل الأكواد القديمة
+========================================== */
+(() => {
+"use strict";
+
+if (window.__MF_FRIEND_CHALLENGES__) return;
+window.__MF_FRIEND_CHALLENGES__ = true;
+
+const games = [
+ {
+  id:"court", name:"⚖️ محكمة الصحاب", min:3,
+  desc:"مين المتهم؟ ومين المحامي؟ ومين هيحكم؟ دافع عن نفسك قبل صدور الحكم!",
+  how:"اختاروا متهم ومحامي وهيئة محلفين. اسمعوا الاتهام والدفاع وبعدها صوّتوا.",
+  items:[
+   "مين أكتر واحد ممكن ينسى عيد ميلاد صاحبه؟",
+   "مين بيقول أنا جاي وهو لسه في البيت؟",
+   "مين ممكن يضحك في وقت غلط؟",
+   "مين أكتر واحد بيحب يعرف كل الأسرار؟",
+   "مين بيغير رأيه كل خمس دقايق؟",
+   "مين ممكن يضيع في مكان حافظه؟",
+   "مين بيعمل نفسه فاهم وهو مش فاهم؟",
+   "مين أكتر واحد بيحب الدراما؟",
+   "مين ممكن ينسى هو داخل الأوضة ليه؟",
+   "مين بيبدأ الحكاية من النص؟",
+   "مين أكتر واحد بيتأخر؟",
+   "مين صعب يعترف إنه غلطان؟",
+   "مين بيضحك قبل ما يحكي النكتة؟",
+   "مين ممكن يشتري حاجة مش محتاجها؟",
+   "مين بيحب يكسب بأي طريقة؟",
+   "مين بيقاطع الناس في الكلام؟",
+   "مين ممكن ينسى اسمه من التوتر؟",
+   "مين أكتر واحد عنده أعذار؟",
+   "مين بيعمل نفسه مش سامع؟",
+   "مين ممكن يحول أي موضوع لخناقة هزار؟"
+  ]
+ },
+ {
+  id:"defend", name:"🔥 دافع عن المستحيل", min:2,
+  desc:"هتدافع عن رأي غريب جدًا، وممنوع تستسلم بسهولة!",
+  how:"لاعب يسحب رأيًا عجيبًا ويدافع عنه، والباقي يسأل ويصوّت لأقوى دفاع.",
+  items:[
+   "الشاورما أحسن من البيتزا مهما حصل.",
+   "النوم بعد الظهر أهم من الخروج.",
+   "الأناناس لازم يتحط على كل الأكلات.",
+   "المدرسة لازم تبدأ الساعة 12 ظهرًا.",
+   "الشتاء أحسن من الصيف في كل حاجة.",
+   "القطط أذكى من البشر.",
+   "الأكل البارد ألذ من السخن.",
+   "العيش أهم اختراع في التاريخ.",
+   "الفسحة لازم تكون أطول من اليوم الدراسي.",
+   "العيش من غير تليفون يوم كامل متعة.",
+   "الفطار ينفع يكون عشاء.",
+   "الأفلام القديمة أحسن من الجديدة.",
+   "البيتزا بالفطار فكرة عبقرية.",
+   "الواجبات لازم تتحل جماعيًا.",
+   "اللون البنفسجي يصلح لكل حاجة.",
+   "الرحلات أحلى من الأعياد.",
+   "الصمت موهبة مش عيب.",
+   "الكنبة أهم قطعة أثاث في البيت.",
+   "الآيس كريم ينفع في الشتاء.",
+   "الضحك أهم من الفوز."
+  ]
+ },
+ {
+  id:"bell", name:"⏰ جاوب قبل الجرس", min:2,
+  desc:"أسئلة سريعة واختيارات، والوقت بيجري!",
+  how:"كل لاعب يجاوب في دوره. الإجابة الصحيحة تكسب نقطة.",
+  items:[
+   ["ما عاصمة اليابان؟",["طوكيو","سيول","بكين"],0],
+   ["كم ضلعًا للمثلث؟",["3","4","5"],0],
+   ["ما الكوكب الأحمر؟",["المريخ","الزهرة","زحل"],0],
+   ["كم يومًا في الأسبوع؟",["5","7","9"],1],
+   ["ما أكبر محيط؟",["الهادئ","الأطلسي","الهندي"],0],
+   ["ما ناتج 9 × 8؟",["72","81","64"],0],
+   ["ما الحيوان المعروف بسفينة الصحراء؟",["الجمل","الحصان","الفيل"],0],
+   ["كم دقيقة في الساعة؟",["60","100","30"],0],
+   ["ما عاصمة إيطاليا؟",["روما","باريس","مدريد"],0],
+   ["أي عضو نستخدمه للشم؟",["الأنف","الأذن","العين"],0],
+   ["ما أكبر قارة؟",["آسيا","أفريقيا","أوروبا"],0],
+   ["كم لونًا في قوس قزح؟",["7","5","9"],0],
+   ["ما ناتج 12 + 15؟",["27","25","29"],0],
+   ["أي حيوان يلقب بملك الغابة؟",["الأسد","النمر","الدب"],0],
+   ["ما عاصمة مصر؟",["القاهرة","الإسكندرية","أسوان"],0],
+   ["ما الغاز الذي نتنفسه؟",["الأكسجين","الهيليوم","الهيدروجين"],0],
+   ["كم شهرًا في السنة؟",["12","10","11"],0],
+   ["ما أقرب نجم للأرض؟",["الشمس","الشعرى","النسر"],0],
+   ["ما ناتج 7 × 7؟",["49","42","56"],0],
+   ["أي فصل يأتي بعد الشتاء؟",["الربيع","الخريف","الصيف"],0]
+  ]
+ },
+ {
+  id:"act", name:"🎭 التمثيل المستحيل", min:2,
+  desc:"مثّل من غير كلام وخلي أصحابك يخمنوا!",
+  how:"لاعب يشوف الكلمة سرًا ويمثلها، والباقي يحاول يخمن.",
+  items:[
+   "واحد بيحاول يصحى من النوم","مدرس نسي الدرس",
+   "قطة خايفة من الخيار","شخص بيكلم نفسه",
+   "واحد بيحاول يفتح برطمان","مذيع أخبار متوتر",
+   "شخص بيدور على تليفونه وهو في إيده","طباخ نسي الأكل على النار",
+   "واحد شاف فاتورة كبيرة","شخص بيحاول يمشي على الجليد",
+   "حد بيصور فيديو ومش عارف يبدأ","واحد بيحاول يمنع نفسه من الضحك",
+   "شخص بيسمع خبر مفاجئ","لاعب خسر آخر نقطة",
+   "حد بيحاول يقلد روبوت","شخص بيغني من غير صوت",
+   "واحد بيدور على النظارة وهي فوق رأسه","شخص بيحاول ينام وسط دوشة",
+   "حد بيحاول يشرح حاجة بالإشارات","شخص شاف أكلة بيحبها"
+  ]
+ },
+ {
+  id:"war", name:"💥 حرب الأزرار", min:4,
+  desc:"فريقين، سؤال واحد، وأسرع ضغطة تكسب!",
+  how:"انقسموا فريقين. أول فريق يضغط زر الإجابة ياخد فرصته.",
+  items:[
+   ["اذكر 3 فواكه لونها أحمر",["تفاح وفراولة وكرز","موز وعنب وكمثرى"]],
+   ["اذكر 3 دول تبدأ بحرف الميم",["مصر والمغرب وماليزيا","تونس ولبنان وقطر"]],
+   ["اذكر 3 أشياء في المطبخ",["طبق وملعقة وكوب","قلم وحذاء وكتاب"]],
+   ["اذكر 3 حيوانات تعيش في الماء",["دلفين وقرش وأخطبوط","أسد وجمل وحصان"]],
+   ["اذكر 3 ألوان باردة",["أزرق وأخضر وبنفسجي","أحمر وبرتقالي وأصفر"]],
+   ["اذكر 3 أشياء تطير",["طائرة وطائر وطائرة ورقية","سيارة ودراجة وقطار"]],
+   ["اذكر 3 رياضات جماعية",["كرة قدم وسلة وطائرة","شطرنج وسباحة وجري"]],
+   ["اذكر 3 أشياء لها مفاتيح",["باب وبيانو ولوحة مفاتيح","كوب وطبق ووسادة"]],
+   ["اذكر 3 أكلات مصرية",["كشري وملوخية وفول","سوشي وتاكو وبرجر"]],
+   ["اذكر 3 أشياء نستخدمها في المدرسة",["قلم وكتاب ومسطرة","مقلاة ومكنسة ومطرقة"]],
+   ["اذكر 3 أشياء في السماء",["سحاب ونجوم وقمر","سمك وأشجار وسيارات"]],
+   ["اذكر 3 وسائل مواصلات",["قطار وحافلة وطائرة","ثلاجة وغسالة وفرن"]],
+   ["اذكر 3 حروف من غير نقاط",["ح ود ور","ب وت وث"]],
+   ["اذكر 3 أشياء دائرية",["ساعة وطبق وعجلة","كتاب ومسطرة ومربع"]],
+   ["اذكر 3 مهن",["طبيب ومهندس ومعلم","تفاح وموز وعنب"]]
+  ]
+ },
+ {
+  id:"case", name:"🕵️ ملف القضية", min:2,
+  desc:"افتحوا الملف، افحصوا الأدلة، واكتشفوا صاحب اللغز!",
+  how:"اقرأوا الأدلة واحدًا واحدًا، ناقشوا الاحتمالات ثم اختاروا الحل.",
+  items:[
+   {q:"اختفت آخر قطعة كعك من الثلاجة!", clues:["الباب لم يكن مقفولًا.","على الطاولة طبق فارغ.","شخص قال إنه لم يدخل المطبخ."], opts:["صاحب الطبق","عامل التوصيل","الجار"],a:0,why:"الطبق الفارغ هو الدليل الأقرب."},
+   {q:"اختفى قلم المعلمة من المكتب!",clues:["النافذة مغلقة.","الحقيبة مفتوحة.","طالب قال إنه استعار قلمًا."],opts:["الطالب المستعير","المدير","الزائر"],a:0,why:"الطالب قال إنه استعار قلمًا."},
+   {q:"من بدّل أسماء الهدايا؟",clues:["كل الهدايا سليمة.","بطاقة واحدة مكتوبة بخط مختلف.","شخص كان يجهز البطاقات."],opts:["مجهز البطاقات","ساعي البريد","الحارس"],a:0,why:"الخط المختلف يقود لمجهز البطاقات."},
+   {q:"اختفى ريموت التلفزيون!",clues:["التلفزيون يعمل.","الوسادة مقلوبة.","آخر شخص جلس على الأريكة كان يبحث عن القنوات."],opts:["آخر شخص جلس","الطباخ","الضيف"],a:0,why:"آخر شخص استخدم الريموت."},
+   {q:"من نقل الكتاب من الرف؟",clues:["الغبار يوضح مكانه.","سلم صغير بجوار الرف.","شخص كان يرتب الكتب."],opts:["من كان يرتب الكتب","الزائر","عامل النظافة"],a:0,why:"الشخص الذي كان يرتب الكتب."}
+  ]
+ },
+ {
+  id:"box", name:"🎁 الصندوق الغامض", min:2,
+  desc:"اختار صندوقك... ممكن تلاقي لغز أو مفاجأة أو تحدي!",
+  how:"اختار صندوقًا عشوائيًا وافتحه ونفّذ المطلوب أو حل اللغز.",
+  items:[
+   "قل 5 كلمات تبدأ بحرف س خلال 10 ثوانٍ.",
+   "احكِ قصة مضحكة في 20 ثانية.",
+   "اذكر 4 أشياء لونها أزرق.",
+   "قل اسم 5 أفلام أو مسلسلات.",
+   "كوّن جملة من الكلمات: قمر، كرسي، موزة.",
+   "اذكر 5 دول في 10 ثوانٍ.",
+   "قل 3 أشياء لا يمكن الاستغناء عنها في رحلة.",
+   "اختر لاعبًا ليتحداك في سؤال سريع.",
+   "صف أكلة من غير ما تقول اسمها.",
+   "اذكر 4 أشياء تبدأ بحرف ب.",
+   "قل جملة كاملة من غير حرف الميم.",
+   "اختر لاعبًا يقلد صوت حيوان.",
+   "اذكر 5 أشياء موجودة في الشارع.",
+   "اختر لاعبًا وتنافسا في حجر ورقة مقص.",
+   "احكِ موقفًا مضحكًا حصل لك."
+  ]
+ },
+ {
+  id:"escape", name:"🚪 غرفة الهروب", min:2,
+  desc:"حلوا الألغاز بالترتيب عشان تفتحوا باب الهروب!",
+  how:"حلوا كل لغز واكتبوا الإجابة الصحيحة للانتقال للغرفة التالية.",
+  items:[
+   ["شيء له أسنان ولا يعض؟","مشط"],
+   ["ما العدد التالي: 2، 4، 8، 16؟","32"],
+   ["شيء كلما أخذت منه كبر؟","حفرة"],
+   ["له عين ولا يرى؟","إبرة"],
+   ["ما العدد الناقص: 3، 6، 9، ؟","12"],
+   ["شيء يكتب ولا يقرأ؟","قلم"],
+   ["بيت بلا أبواب ولا نوافذ؟","بيضة"],
+   ["ما نصف العدد 100؟","50"],
+   ["شيء يسمع بلا أذن ويتكلم بلا لسان؟","صدى"],
+   ["ما العدد التالي: 1، 1، 2، 3، 5؟","8"]
+  ]
+ },
+ {
+  id:"memory", name:"🧠 الذاكرة الحديدية", min:2,
+  desc:"ركزوا كويس... شوفوا العناصر واحفظوها قبل ما تختفي!",
+  how:"احفظوا العناصر، ثم جاوبوا عن سؤال يختبر ذاكرتكم.",
+  items:[
+   ["تفاحة، مفتاح، قمر، كتاب، ساعة","ما العنصر الثالث؟","قمر"],
+   ["قلم، كرسي، وردة، كوب، هاتف","ما العنصر الأول؟","قلم"],
+   ["سمكة، باب، شمس، حقيبة، كرة","ما العنصر الرابع؟","حقيبة"],
+   ["نجمة، موزة، سيارة، كتاب، نظارة","ما العنصر الثاني؟","موزة"],
+   ["ساعة، طائرة، وردة، مفتاح، طبق","ما العنصر الخامس؟","طبق"],
+   ["قطة، شجرة، كوب، حذاء، قمر","ما العنصر الثالث؟","كوب"],
+   ["مفتاح، كرة، قلم، شمس، كرسي","ما العنصر الرابع؟","شمس"],
+   ["كتاب، تفاحة، باب، نجمة، هاتف","ما العنصر الأول؟","كتاب"],
+   ["حقيبة، وردة، ساعة، سمكة، طائرة","ما العنصر الخامس؟","طائرة"],
+   ["كرسي، قمر، موزة، نظارة، قلم","ما العنصر الثاني؟","قمر"]
+  ]
+ },
+ {
+  id:"forbidden", name:"🤐 الكلمة المحظورة", min:2,
+  desc:"اشرح الكلمة لفريقك من غير ما تقول الكلمات الممنوعة!",
+  how:"لاعب يشرح الكلمة، وفريقه يخمن. لو قال كلمة ممنوعة يخسر النقطة.",
+  items:[
+   ["مدرسة",["طالب","مدرس","فصل"]],
+   ["مطار",["طائرة","سفر","شنطة"]],
+   ["بيتزا",["جبنة","فرن","أكل"]],
+   ["بحر",["مياه","سمك","شاطئ"]],
+   ["موبايل",["اتصال","شاشة","تليفون"]],
+   ["قهوة",["مشروب","بن","كافيين"]],
+   ["كرة قدم",["ملعب","لاعب","جول"]],
+   ["مكتبة",["كتاب","قراءة","رف"]],
+   ["مطر",["مياه","شتاء","سحاب"]],
+   ["سينما",["فيلم","شاشة","تذكرة"]],
+   ["طبيب",["مستشفى","مريض","دواء"]],
+   ["ساعة",["وقت","دقيقة","عقارب"]],
+   ["مفتاح",["باب","قفل","فتح"]],
+   ["ثلج",["بارد","شتاء","ماء"]],
+   ["حديقة",["شجر","ورد","زرع"]]
+  ]
+ }
+];
+
+const style = document.createElement("style");
+style.textContent = `
+#mfChallengeLayer{position:fixed;inset:0;z-index:99999;overflow:auto;
+background:radial-gradient(circle at 80% 10%,#54215f 0,transparent 35%),
+linear-gradient(145deg,#090817,#17102c 55%,#30152f);color:#fff;
+font-family:inherit;padding:18px;display:none}
+#mfChallengeLayer *{box-sizing:border-box}
+#mfChallengeLayer .mf-wrap{max-width:850px;margin:15px auto}
+#mfChallengeLayer .mf-card{background:#ffffff12;border:1px solid #ffffff25;
+border-radius:20px;padding:20px;margin:12px 0;backdrop-filter:blur(8px)}
+#mfChallengeLayer h1,#mfChallengeLayer h2{text-align:center;color:#ffbf65}
+#mfChallengeLayer .mf-sub{text-align:center;color:#eee0f5;line-height:1.9}
+#mfChallengeLayer .mf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#mfChallengeLayer button{font:inherit;cursor:pointer;border:0;border-radius:13px;
+padding:13px 16px;background:linear-gradient(120deg,#9b4b91,#e58a42);color:white;
+font-weight:bold;margin:5px;transition:.2s}
+#mfChallengeLayer button:hover{transform:translateY(-3px);filter:brightness(1.15)}
+#mfChallengeLayer .mf-game{min-height:95px;width:100%;font-size:17px}
+#mfChallengeLayer input{width:100%;padding:13px;border-radius:10px;border:1px solid #aa83b7;
+background:#fff;color:#222;font:inherit;margin:6px 0}
+#mfChallengeLayer .mf-muted{color:#d7c7e0;font-size:14px}
+#mfChallengeLayer .mf-option{display:block;width:100%;background:#342347;text-align:right}
+#mfChallengeLayer .mf-option:focus{outline:2px solid #ffbf65}
+#mfChallengeLayer .mf-main{background:linear-gradient(120deg,#e98b37,#b94f7e)}
+#mfChallengeLayer .mf-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mfChallengeLayer .mf-score{display:flex;gap:8px;flex-wrap:wrap}
+#mfChallengeLayer .mf-score span{background:#ffffff18;padding:8px 12px;border-radius:10px}
+#mfChallengeLayer .mf-pop{animation:mfPop .4s ease}
+@keyframes mfPop{from{transform:scale(.94);opacity:.3}to{transform:scale(1);opacity:1}}
+@media(max-width:550px){#mfChallengeLayer{padding:10px}#mfChallengeLayer .mf-card{padding:14px}}
+`;
+document.head.appendChild(style);
+
+const layer=document.createElement("div");
+layer.id="mfChallengeLayer";
+document.body.appendChild(layer);
+
+let current=null,players=[],scores={},turn=0,round=0,used={},teamScores=[0,0],memoryTimer=null;
+
+const el=(tag,cls,txt)=>{
+ const n=document.createElement(tag);
+ if(cls)n.className=cls;
+ if(txt!==undefined)n.textContent=txt;
+ return n;
+};
+const btn=(txt,fn,cls="")=>{
+ const b=el("button",cls,txt);b.onclick=fn;return b;
+};
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const pick=(key)=>{
+ const arr=current.items;
+ used[key]??=[];
+ let available=arr.map((_,i)=>i).filter(i=>!used[key].includes(i));
+ if(!available.length){used[key]=[];available=arr.map((_,i)=>i);}
+ const i=available[Math.floor(Math.random()*available.length)];
+ used[key].push(i);return arr[i];
+};
+const show=content=>{
+ layer.innerHTML="";
+ const wrap=el("div","mf-wrap");
+ wrap.append(content);layer.append(wrap);
+};
+const title=(txt)=>el("h2","",txt);
+const card=()=>el("div","mf-card");
+const back=()=>btn("↩ رجوع للقائمة",menu,"");
+const scoreLine=()=>{
+ const box=el("div","mf-score");
+ players.forEach(p=>box.append(el("span","",`${p}: ${scores[p]||0} نقطة`)));
+ return box;
+};
+function menu(){
+ clearTimeout(memoryTimer);
+ layer.style.display="block";
+ const root=el("div","");
+ root.append(el("h1","","🎃 تحديات الأصدقاء 🎃"));
+ root.append(el("h2","","استمتعوا!"));
+ root.append(el("p","mf-sub","الليلة مليانة ضحك وتحديات ومنافسة... مين هيكسب؟"));
+ const g=el("div","mf-grid");
+ games.forEach(game=>{
+  const c=card();
+  const b=btn(game.name,()=>intro(game.id),"mf-game");
+  c.append(b,el("p","mf-muted",game.desc));
+  g.append(c);
+ });
+ root.append(g,back());
+ show(root);
+}
+function intro(id){
+ current=games.find(g=>g.id===id);
+ const c=card();
+ c.append(el("h1","",current.name));
+ c.append(el("p","mf-sub",current.desc));
+ c.append(title("طريقة اللعب"));
+ c.append(el("p","mf-sub",current.how));
+ c.append(el("p","mf-sub",`عدد اللاعبين: ${current.min} لاعبين أو أكثر`));
+ c.append(btn("ابدأ 🎃",setup,"mf-main"),back());
+ show(c);
+}
+function setup(){
+ const c=card();
+ c.append(title("👥 اكتبوا أسماء اللاعبين"));
+ c.append(el("p","mf-sub","ضيفوا أسماء المشاركين وبعدها اضغطوا تم."));
+ const list=el("div","");
+ const add=()=>{
+  const row=el("div","");
+  const input=el("input","");
+  input.placeholder="اسم اللاعب";
+  input.maxLength=20;
+  row.append(input,btn("حذف",()=>row.remove()));
+  list.append(row);
+ };
+ for(let i=0;i<Math.max(2,current.min);i++)add();
+ c.append(list,btn("+ إضافة لاعب",add));
+ c.append(btn("تم وابدأ اللعب",()=>{
+  players=[...list.querySelectorAll("input")].map(x=>x.value.trim()).filter(Boolean);
+  if(players.length<current.min){alert(`اللعبة تحتاج ${current.min} لاعبين على الأقل`);return;}
+  if(new Set(players).size!==players.length){alert("اكتبوا أسماء مختلفة لكل لاعب");return;}
+  scores={};players.forEach(p=>scores[p]=0);
+  turn=0;round=0;used={};teamScores=[0,0];
+  play();
+ },"mf-main"),back());
+ show(c);
+}
+function nextPlayer(){turn=(turn+1)%players.length;}
+function nextRound(){round++;nextPlayer();play();}
+function result(text,point=0){
+ const c=card();
+ c.append(title(text));
+ if(point){scores[players[turn]]=(scores[players[turn]]||0)+point;}
+ c.append(scoreLine());
+ c.append(btn("الجولة التالية",nextRound,"mf-main"),back());
+ show(c);
+}
+function play(){
+ clearTimeout(memoryTimer);
+ const c=card();
+ c.append(el("div","mf-top",""));
+ c.append(title(current.name));
+ c.append(el("p","mf-sub",`دور اللاعب: ${players[turn]} | الجولة ${round+1}`));
+ c.append(scoreLine());
+ const item=pick(current.id);
+ if(current.id==="bell")quiz(c,item);
+ else if(current.id==="act")charades(c,item);
+ else if(current.id==="escape")escapeGame(c,item);
+ else if(current.id==="memory")memoryGame(c,item);
+ else if(current.id==="forbidden")forbiddenGame(c,item);
+ else if(current.id==="case")caseGame(c,item);
+ else if(current.id==="war")warGame(c,item);
+ else if(current.id==="court")courtGame(c,item);
+ else if(current.id==="defend")defendGame(c,item);
+ else if(current.id==="box")boxGame(c,item);
+ show(c);
+}
+function quiz(c,item){
+ c.append(title(item[0]));
+ item[1].forEach((o,i)=>c.append(btn(o,()=>result(i===item[2]?"إجابة صحيحة! + نقطة":"إجابة غير صحيحة",i===item[2]?1:0),"mf-option")));
+}
+function charades(c,item){
+ c.append(el("p","mf-sub","مرّروا الهاتف للممثل فقط، واضغطوا لإظهار الكلمة."));
+ const reveal=btn("👀 إظهار كلمة التمثيل",()=>{
+  c.append(title(item));
+  reveal.disabled=true;
+ });
+ c.append(reveal);
+ c.append(btn("خمنوا صح! + نقطة",()=>result("أحسنتم! نقطة للممثل وفريقه",1),"mf-main"));
+ c.append(btn("تخطي الكلمة",nextRound));
+}
+function escapeGame(c,item){
+ c.append(title(item[0]));
+ const inp=el("input","");
+ inp.placeholder="اكتبوا الحل هنا";
+ c.append(inp,btn("افتح الباب",()=>{
+  if(inp.value.trim().toLowerCase()===item[1].toLowerCase())result("🔓 الباب اتفتح! + نقطة",1);
+  else {c.append(el("p","mf-sub","مش ده الحل... حاولوا تاني!"));}
+ },"mf-main"));
+}
+function memoryGame(c,item){
+ const parts=item[0].split("، ");
+ c.append(el("p","mf-sub","احفظوا العناصر دي كويس... هتختفي بعد 6 ثوانٍ."));
+ const display=title(parts.join("  •  "));
+ c.append(display);
+ const hide=btn("إخفاء العناصر",()=>{
+  display.textContent="اختفت العناصر! جاوبوا:";
+  c.append(el("p","mf-sub",item[1]));
+  c.append(btn("إظهار الإجابة",()=>result("الإجابة: "+item[2],1)));
+ });
+ c.append(hide);
+ memoryTimer=setTimeout(()=>{display.textContent="اختفت العناصر! افتكروا اللي شفتوه.";},6000);
+}
+function forbiddenGame(c,item){
+ c.append(title("الكلمة المطلوبة: "+item[0]));
+ c.append(el("p","mf-sub","ممنوع تقولوا الكلمات دي أثناء الشرح:"));
+ c.append(title(item[1].join(" • ")));
+ c.append(el("p","mf-sub","خلوا لاعب يشرح والباقي يخمن."));
+ c.append(btn("الفريق خمن صح! + نقطة",()=>result("نجحتم في التحدي!",1),"mf-main"));
+ c.append(btn("اتقالت كلمة ممنوعة",()=>result("الكلمة اتكشفت! الجولة انتهت")));
+}
+function caseGame(c,item){
+ c.append(title(item.q));
+ item.clues.forEach((cl,i)=>c.append(el("p","mf-sub",`الدليل ${i+1}: ${cl}`)));
+ c.append(title("مين صاحب اللغز؟"));
+ item.opts.forEach((o,i)=>c.append(btn(o,()=>result(i===item.a?"حل القضية صح! + نقطة":item.why,i===item.a?1:0),"mf-option")));
+}
+function warGame(c,item){
+ c.append(title(item[0]));
+ c.append(el("p","mf-sub","الفريق الأول يضغط لما يكون جاهز للإجابة."));
+ c.append(btn("🔴 الفريق الأول",()=>{teamScores[0]++;result("نقطة للفريق الأول!");}));
+ c.append(btn("🔵 الفريق الثاني",()=>{teamScores[1]++;result("نقطة للفريق الثاني!");}));
+ c.append(el("p","mf-sub",`نتيجة الفريقين: ${teamScores[0]} - ${teamScores[1]}`));
+}
+function courtGame(c,item){
+ c.append(title("الاتهام: "+item));
+ c.append(el("p","mf-sub","اختاروا لاعبًا ليكون المتهم، وآخر محاميًا، والباقي هيئة المحلفين."));
+ c.append(el("p","mf-sub","المتهم يدافع عن نفسه، والمحامي يقدم حجته، ثم تصويت."));
+ players.forEach(p=>c.append(el("p","mf-muted",p)));
+ c.append(btn("المتهم بريء! + نقطة",()=>result("صدر الحكم: براءة!",1),"mf-main"));
+ c.append(btn("المتهم مدان",()=>result("صدر الحكم: إدانة!")));
+}
+function defendGame(c,item){
+ c.append(title("الرأي المستحيل"));
+ c.append(el("p","mf-sub",item));
+ c.append(el("p","mf-sub","اللاعب الحالي عنده 30 ثانية يدافع عن الرأي. باقي اللاعبين يصوتوا لأقوى دفاع."));
+ c.append(btn("أقنعنا! + نقطة",()=>result("دفاع مقنع! نقطة للمحامي",1),"mf-main"));
+ c.append(btn("مش مقتنعين",()=>result("الدفاع لم يقنع هيئة التحكيم")));
+}
+function boxGame(c,item){
+ const b=btn("🎁 افتح الصندوق",()=>{
+  b.disabled=true;
+  c.append(title(item));
+  c.append(btn("تم التحدي! + نقطة",()=>result("ممتاز! كسبت نقطة",1),"mf-main"));
+  c.append(btn("تحدي تاني",nextRound));
+ });
+ c.append(el("p","mf-sub","الصندوق مخبي لك مفاجأة... مستعد؟"),b);
+}
+function finish(){
+ const sorted=[...players].sort((a,b)=>scores[b]-scores[a]);
+ const c=card();
+ c.append(title("🏆 النتيجة النهائية"));
+ sorted.forEach((p,i)=>c.append(el("p","mf-sub",`${i+1}. ${p} — ${scores[p]} نقطة`)));
+ c.append(btn("العبوا تاني",setup,"mf-main"),btn("قائمة التحديات",menu));
+ show(c);
+}
+
+// زر مستقل في الصفحة الرئيسية
+function addHomeButton(){
+ const home=document.getElementById("home");
+ if(!home||document.getElementById("mfChallengesHomeBtn"))return;
+ const b=btn("🎃 تحديات الأصدقاء",menu,"mf-main");
+ b.id="mfChallengesHomeBtn";
+ b.style.cssText="display:block;width:100%;max-width:420px;margin:12px auto;padding:16px;font-size:19px;";
+ const partyBtn=[...home.querySelectorAll("button")].find(x=>x.textContent.includes("سهرة الأصدقاء"));
+ if(partyBtn)partyBtn.insertAdjacentElement("afterend",b);
+ else home.appendChild(b);
+}
+addHomeButton();
+new MutationObserver(addHomeButton).observe(document.body,{childList:true,subtree:true});
+
+})();
+
+
