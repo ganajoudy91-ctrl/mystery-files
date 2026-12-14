@@ -121,10 +121,39 @@
   <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("Service Worker error:", error));
+    
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./service-worker.js");
+
+      // فحص وجود تحديث عند فتح اللعبة
+      registration.update();
+
+      // فحص التحديث عند الرجوع للعبة
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          registration.update();
+        }
+      });
+
+      // إعادة تحميل الصفحة مرة واحدة عند تفعيل نسخة جديدة
+      let refreshing = false;
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+
+    } catch (error) {
+      console.error("Service Worker error:", error);
+    }
   });
 }
 </script>
+
 </body>
 </html>
