@@ -3152,26 +3152,21 @@ window.__MF_MINIWORLDS_20__ = true;
 
 const style = document.createElement("style");
 style.textContent = `
-#mfMiniWorlds{position:fixed;inset:0;z-index:99999;display:none;overflow:auto;padding:22px 14px;background:radial-gradient(circle at 15% 10%,#263047 0,transparent 35%),linear-gradient(145deg,#070b14,#101a2b 60%,#080d17);color:#f5efe3;font-family:Arial,sans-serif}
-#mfMiniWorlds *{box-sizing:border-box}
-#mfMiniWorlds .mw-wrap{max-width:1050px;margin:0 auto}
-#mfMiniWorlds .mw-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#mfMiniWorlds h2,#mfMiniWorlds h3{color:#e9c783}
-#mfMiniWorlds .mw-sub{color:#b9c3d2;line-height:1.8}
-#mfMiniWorlds .mw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px;margin-top:20px}
-#mfMiniWorlds .mw-card{border:1px solid #665334;background:linear-gradient(145deg,#182337,#101827);border-radius:17px;padding:16px;min-height:145px;box-shadow:0 8px 25px #0005;transition:.2s}
-#mfMiniWorlds .mw-card:hover{transform:translateY(-3px);border-color:#e4bd76}
-#mfMiniWorlds button{cursor:pointer;border:1px solid #a77b3c;border-radius:11px;padding:11px 15px;background:linear-gradient(135deg,#e4bd76,#a77b3c);color:#17120b;font-weight:700;margin:5px;font-size:15px}
-#mfMiniWorlds button.mw-ghost{background:#172337;color:#f5efe3;border-color:#6c7890}
-#mfMiniWorlds button:disabled{opacity:.45;cursor:not-allowed}
-#mfMiniWorlds .mw-panel{max-width:760px;margin:22px auto;padding:20px;border:1px solid #79613b;border-radius:18px;background:#121d2d;box-shadow:0 15px 45px #0008}
-#mfMiniWorlds .mw-option{display:block;width:100%;text-align:right;background:#1c2a40;color:#fff;border-color:#596b83}
-#mfMiniWorlds input{width:min(100%,360px);padding:12px;border-radius:10px;border:1px solid #8b754e;background:#0a1220;color:#fff;margin:5px}
-#mfMiniWorlds .mw-player{display:inline-block;padding:7px 10px;margin:4px;border-radius:9px;background:#24334a;color:#f8e7c1}
-#mfMiniWorlds .mw-feedback{min-height:35px;color:#e9c783;font-weight:700;line-height:1.7}
-#mfMiniWorlds .mw-progress{height:7px;background:#29364a;border-radius:9px;overflow:hidden;margin:12px 0}
-#mfMiniWorlds .mw-progress span{display:block;height:100%;background:#e4bd76;width:0;transition:.25s}
-@media(max-width:600px){#mfMiniWorlds{padding:14px 9px}#mfMiniWorlds .mw-panel{padding:14px}}
+#mfMiniWorlds{position:fixed;inset:0;z-index:100002;display:none;overflow:auto;padding:24px 15px;color:#f6f0e5;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#28344b 0%,transparent 50%),linear-gradient(135deg,#050912,#101a2a 55%,#080d17)}
+#mfMiniWorlds:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(90deg,transparent 49.8%,#b68b4c 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#b68b4c 50%,transparent 50.2%);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+#mfMiniWorlds *{box-sizing:border-box}#mfMiniWorlds .mw-wrap{max-width:1120px;margin:auto;position:relative}
+#mfMiniWorlds .mw-top{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #a7834c55;padding-bottom:18px;margin-bottom:20px}
+#mfMiniWorlds h2,#mfMiniWorlds h3{color:#f0ce8d;margin:7px 0}#mfMiniWorlds .mw-kicker,#mfMiniWorlds .mw-eyebrow,#mfMiniWorlds .mw-world-no{font-size:10px;letter-spacing:2px;color:#bd9b66;font-weight:800}
+#mfMiniWorlds .mw-sub{color:#b8c3d4;line-height:1.8;margin:6px 0}#mfMiniWorlds button{cursor:pointer;border:1px solid #d4ae70;border-radius:11px;padding:12px 17px;background:linear-gradient(135deg,#f0d39b,#a97c3d);color:#17120b;font-weight:800;margin:5px;font-size:14px;transition:.2s}#mfMiniWorlds button:hover{transform:translateY(-2px);filter:brightness(1.08)}#mfMiniWorlds button.mw-ghost{background:#17243a;color:#f5efe3;border-color:#65748b}#mfMiniWorlds button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#mfMiniWorlds .mw-panel{max-width:790px;margin:20px auto;padding:23px;border:1px solid #806642;border-radius:20px;background:linear-gradient(145deg,#152237ed,#0c1422f2);box-shadow:0 18px 55px #0009;position:relative;overflow:hidden}#mfMiniWorlds .mw-panel:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #c59a5a22;border-radius:50%;right:-120px;top:-130px;box-shadow:0 0 0 18px #c59a5a09,0 0 0 38px #c59a5a06;pointer-events:none}#mfMiniWorlds .mw-panel-head{position:relative;z-index:1}
+#mfMiniWorlds .mw-add-row{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}#mfMiniWorlds input{width:min(100%,350px);padding:13px;border-radius:10px;border:1px solid #8b754e;background:#091321;color:#fff}#mfMiniWorlds .mw-player-list{min-height:30px}#mfMiniWorlds .mw-player{display:inline-flex;align-items:center;gap:9px;padding:8px 10px;margin:4px;border-radius:10px;background:#24344b;color:#f8e7c1;border:1px solid #53627a}#mfMiniWorlds .mw-player b{color:#eacb8e}#mfMiniWorlds .mw-remove{margin:0!important;padding:1px 7px!important;background:#4a2630!important;color:white!important;border:0!important}#mfMiniWorlds .mw-hint{font-size:12px;color:#aebbd0;margin-top:12px}
+#mfMiniWorlds .mw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:20px 0 45px}#mfMiniWorlds .mw-card{position:relative;overflow:hidden;border:1px solid #74603f;border-radius:17px;background:linear-gradient(145deg,#1b2b43,#101827);box-shadow:0 12px 28px #0007;transition:.25s}#mfMiniWorlds .mw-card:hover{transform:translateY(-5px);border-color:#e8c27c;box-shadow:0 17px 35px #0009}#mfMiniWorlds .mw-card-art{height:100px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 60%,#b18a4a55,transparent 45%),linear-gradient(135deg,#111d30,#26344b)}#mfMiniWorlds .mw-card-art span{font-size:43px;filter:drop-shadow(0 5px 12px #0009);z-index:1}#mfMiniWorlds .mw-card-art i{position:absolute;width:140px;height:140px;border:1px solid #d3ae7133;border-radius:50%;animation:mwOrbit 14s linear infinite}#mfMiniWorlds .mw-card-art i:nth-child(2){width:95px;height:95px;animation-direction:reverse}#mfMiniWorlds .mw-card-art i:nth-child(3){width:190px;height:190px}#mfMiniWorlds .mw-card-body{padding:14px}#mfMiniWorlds .mw-card h3{font-size:17px}#mfMiniWorlds .mw-card p{font-size:12px;line-height:1.7;color:#bac5d5;min-height:42px}#mfMiniWorlds .mw-start{width:100%;display:flex;justify-content:space-between;align-items:center;margin:9px 0 0}
+#mfMiniWorlds .mw-brief{display:flex;gap:16px;align-items:center;padding:20px;margin:18px 0;border-radius:15px;background:#0b1422;border:1px solid #52617a}#mfMiniWorlds .mw-brief-icon{font-size:44px;min-width:65px;text-align:center}#mfMiniWorlds .mw-brief p{color:#c4cfdd;line-height:1.8;margin:5px 0}#mfMiniWorlds .mw-rules{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 22px}#mfMiniWorlds .mw-rules span{background:#24344b;border:1px solid #56657b;border-radius:30px;padding:8px 12px;font-size:12px;color:#e9d5b0}
+#mfMiniWorlds .mw-secret-stage{display:grid;place-items:center;padding:18px 0}#mfMiniWorlds .mw-stamp{font-size:10px;letter-spacing:4px;color:#d6a66a;border:1px solid #a87948;padding:6px 14px;transform:rotate(-5deg);margin-bottom:10px}#mfMiniWorlds .mw-secret-card{width:min(100%,430px);min-height:230px;border:1px solid #b18a4e;border-radius:18px;background:radial-gradient(circle at 50% 0%,#35445c,#101a2a 70%);box-shadow:0 15px 40px #0009;text-align:center;padding:25px}#mfMiniWorlds .mw-secret-symbol{font-size:30px;color:#d9b777}#mfMiniWorlds .mw-secret-word{font-size:24px;font-weight:900;color:#f2cf91;margin:18px 0;min-height:32px}
+#mfMiniWorlds .mw-turn-card{padding:20px;border-radius:16px;background:#0a1422;border:1px solid #58677e;margin:18px 0}#mfMiniWorlds .mw-turn-number{font-size:36px;color:#e8c783;font-weight:900}#mfMiniWorlds .mw-clue-log{display:flex;flex-direction:column;gap:6px;margin-top:12px;color:#c6d0df;font-size:13px}#mfMiniWorlds .mw-clue-log span{padding:7px 10px;background:#1b2a40;border-radius:8px}#mfMiniWorlds .mw-vote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+#mfMiniWorlds .mw-mission-strip{display:flex;justify-content:space-between;color:#e5c17e;font-size:12px;font-weight:800;letter-spacing:1px;margin:15px 0}#mfMiniWorlds .mw-progress{height:7px;background:#29364a;border-radius:9px;overflow:hidden;margin:12px 0 20px}#mfMiniWorlds .mw-progress i{display:block;height:100%;background:linear-gradient(90deg,#a77b3c,#f0d39b);transition:width .3s}#mfMiniWorlds .mw-question-scene{display:flex;gap:15px;align-items:center;padding:18px;border-radius:15px;background:linear-gradient(110deg,#1c2b42,#111a29);border:1px solid #6a583e;margin-bottom:15px}#mfMiniWorlds .mw-question-icon{font-size:40px;min-width:55px;text-align:center}#mfMiniWorlds .mw-question-text h3{font-size:19px;line-height:1.7;color:#fff}#mfMiniWorlds .mw-options{display:grid;gap:9px}#mfMiniWorlds .mw-options button{width:100%;text-align:right;margin:0;background:#1a2a40;color:#f6f0e5;border-color:#5b6b82}#mfMiniWorlds .mw-options button.mw-correct{border-color:#77c79c;background:#173c36}#mfMiniWorlds .mw-options button.mw-wrong{border-color:#d77b7b;background:#48252d}#mfMiniWorlds .mw-feedback{min-height:28px;color:#f0ce8d;font-weight:800;margin-top:14px}#mfMiniWorlds .mw-why{color:#b8c5d5;line-height:1.7;font-size:13px}#mfMiniWorlds .mw-turn-label{color:#aebbd0;font-size:12px;margin:12px 0}
+#mfMiniWorlds .mw-reveal{text-align:center;padding:20px;border:1px solid #826741;border-radius:16px;background:radial-gradient(circle,#273850,#0d1727)}#mfMiniWorlds .mw-reveal-icon{font-size:42px}#mfMiniWorlds .mw-reveal h2{font-size:30px}#mfMiniWorlds .mw-word-reveal{margin-top:12px;color:#e9cf9c}#mfMiniWorlds .mw-score-list{display:grid;gap:7px;margin:15px 0}#mfMiniWorlds .mw-score-list div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:9px;background:#1a2a40;color:#e8edf4}#mfMiniWorlds .mw-podium{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0}#mfMiniWorlds .mw-podium-item{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:110px;padding:15px 10px;border:1px solid #7d6744;border-radius:12px;background:#1b2b42}#mfMiniWorlds .mw-podium-item span{font-size:26px}#mfMiniWorlds .mw-podium-item strong{color:#e8c783;font-size:12px}
+@keyframes mwOrbit{to{transform:rotate(360deg)}}@media(max-width:600px){#mfMiniWorlds{padding:13px 9px}#mfMiniWorlds .mw-top{align-items:flex-start}#mfMiniWorlds .mw-panel{padding:15px}#mfMiniWorlds .mw-question-scene{align-items:flex-start;padding:13px}#mfMiniWorlds .mw-question-text h3{font-size:16px}#mfMiniWorlds .mw-brief{padding:13px}}
 `;
 document.head.appendChild(style);
 
@@ -3281,75 +3276,47 @@ const games = [
 const $ = id => document.getElementById(id);
 const layer = document.createElement("div");
 layer.id = "mfMiniWorlds";
-layer.innerHTML = `<div class="mw-wrap"><div class="mw-top"><div><h2>🎃 عالم تحديات الأصدقاء</h2><div class="mw-sub">20 عالمًا صغيرًا — كل عالم له فكرة وتحدياته. العبوا فرديًا أو مرروا الجهاز بينكم.</div></div><button class="mw-ghost" id="mwClose">✕ خروج</button></div><div id="mwContent"></div></div>`;
+layer.innerHTML = `<div class="mw-wrap"><header class="mw-top"><div><div class="mw-kicker">MYSTERY FILES // FRIENDS DIVISION</div><h2>🎃 عالم تحديات الأصدقاء</h2><p class="mw-sub">20 عالمًا مختلفًا — اختاروا عالمكم وابدأوا المغامرة.</p></div><button class="mw-ghost" id="mwClose">✕ خروج</button></header><main id="mwContent"></main></div>`;
 document.body.appendChild(layer);
 
-let players=[], scores={}, active=null, round=0, order=0, answered=false, timer=null;
-const content = $("mwContent");
-const shuffle = a => [...a].sort(()=>Math.random()-.5);
-function show(){layer.style.display="block";if($("home"))$("home").hidden=true;menu();}
-function hide(){clearInterval(timer);layer.style.display="none";if($("home"))$("home").hidden=false;}
-function btn(label,fn,ghost=false){const b=document.createElement("button");b.textContent=label;if(ghost)b.classList.add("mw-ghost");b.onclick=fn;return b;}
-function menu(){
- clearInterval(timer);content.innerHTML="";
- const setup=document.createElement("div");setup.className="mw-panel";
- setup.innerHTML=`<h3>👥 جهزوا اللاعبين</h3><p class="mw-sub">أضيفوا أسماء المشاركين. يمكن اللعب بلا أسماء أيضًا.</p><input id="mwName" placeholder="اسم اللاعب"><button id="mwAdd">إضافة لاعب</button><div id="mwPlayers"></div><p class="mw-sub">الجولة تنتقل تلقائيًا بين اللاعبين المضافين.</p>`;
- content.append(setup);
- const list=setup.querySelector("#mwPlayers");
- function refresh(){list.innerHTML=players.map((p,i)=>`<span class="mw-player">${p} — ⭐ ${scores[p]||0} <button class="mw-ghost" data-del="${i}">×</button></span>`).join("");list.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{players.splice(+b.dataset.del,1);refresh();});}
- setup.querySelector("#mwAdd").onclick=()=>{const n=setup.querySelector("#mwName").value.trim();if(n&&!players.includes(n)){players.push(n);scores[n]=0;setup.querySelector("#mwName").value="";refresh();}};
- refresh();
- const grid=document.createElement("div");grid.className="mw-grid";
- games.forEach((g,i)=>{const c=document.createElement("div");c.className="mw-card";c.innerHTML=`<h3>${i+1}. ${g[0]}</h3><div class="mw-sub">${g[1]}</div>`;c.append(btn("ابدأ العالم",()=>start(i)));grid.append(c);});
- content.append(grid);
+let players=[], scores={}, active=null, round=0, order=0, timer=null, timeLeft=0, secret=null, clues=[], votes={}, phase="menu", roundQuestions=[];
+const content=$("mwContent");
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+function btn(label,fn,ghost=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.className=ghost?'mw-ghost':'';b.onclick=fn;return b;}
+function panel(title,sub=''){const p=document.createElement('section');p.className='mw-panel';p.innerHTML=`<div class="mw-panel-head"><span class="mw-eyebrow">CASE ${String((active??0)+1).padStart(2,'0')} / WORLD</span><h2>${title}</h2>${sub?`<p class="mw-sub">${sub}</p>`:''}</div>`;content.append(p);return p;}
+function scene(i){layer.dataset.world=String(i);}
+function open(){layer.style.display='block';if($("home"))$("home").hidden=true;menu();}
+function close(){stopTimer();layer.style.display='none';if($("home"))$("home").hidden=false;}
+function renderPlayers(target){target.innerHTML=players.map((p,i)=>`<span class="mw-player">${safe(p)} <b>⭐ ${scores[p]||0}</b> <button class="mw-remove" data-del="${i}" aria-label="حذف">×</button></span>`).join('');target.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{players.splice(+b.dataset.del,1);renderPlayers(target);});}
+function menu(){stopTimer();phase='menu';scene(0);content.innerHTML='';
+ const setup=document.createElement('section');setup.className='mw-panel mw-setup';setup.innerHTML=`<div class="mw-panel-head"><span class="mw-eyebrow">BEFORE THE GAME</span><h2>👥 جهزوا فريقكم</h2><p class="mw-sub">أضيفوا أسماء المشاركين. ممكن تلعبوا فردي أو تمرروا الجهاز بينكم.</p></div><div class="mw-add-row"><input id="mwName" maxlength="18" placeholder="اكتب اسم اللاعب"><button id="mwAdd">＋ إضافة لاعب</button></div><div id="mwPlayers" class="mw-player-list"></div><div class="mw-hint">💡 العميل السري يحتاج 3 لاعبين على الأقل. باقي العوالم يمكن لعبها فرديًا.</div>`;
+ content.append(setup);const list=setup.querySelector('#mwPlayers');renderPlayers(list);
+ setup.querySelector('#mwAdd').onclick=()=>{const input=setup.querySelector('#mwName'),n=input.value.trim();if(n&&!players.includes(n)){players.push(n);scores[n]=scores[n]||0;input.value='';renderPlayers(list);}};
+ setup.querySelector('#mwName').addEventListener('keydown',e=>{if(e.key==='Enter')setup.querySelector('#mwAdd').click();});
+ const grid=document.createElement('div');grid.className='mw-grid';games.forEach((g,i)=>{const c=document.createElement('article');c.className='mw-card';c.dataset.world=i;c.innerHTML=`<div class="mw-card-art"><span>${g[0].split(' ')[0]}</span><i></i><i></i><i></i></div><div class="mw-card-body"><span class="mw-world-no">WORLD ${String(i+1).padStart(2,'0')}</span><h3>${safe(g[0])}</h3><p>${safe(g[1])}</p><button class="mw-start">ادخل العالم <span>←</span></button></div>`;c.querySelector('button').onclick=()=>start(i);grid.append(c);});content.append(grid);
 }
-function start(i){
- clearInterval(timer);active=i;round=0;order=0;answered=false;
- const g=games[i];content.innerHTML="";
- const panel=document.createElement("div");panel.className="mw-panel";content.append(panel);
- panel.innerHTML=`<h3>${g[0]}</h3><p class="mw-sub">${g[1]}</p><div class="mw-progress"><span id="mwBar"></span></div><p id="mwTurn" class="mw-sub"></p><h3 id="mwQuestion"></h3><div id="mwOptions"></div><p id="mwFeedback" class="mw-feedback"></p><div id="mwWhy" class="mw-sub"></div>`;
- const opts=panel.querySelector("#mwOptions");
- function render(){
-  answered=false;const item=g[3][round];panel.querySelector("#mwBar").style.width=((round)/g[3].length*100)+"%";
-  panel.querySelector("#mwTurn").textContent=players.length?`دور: ${players[order%players.length]}`:`الجولة ${round+1} من ${g[3].length}`;
-  panel.querySelector("#mwQuestion").textContent=item.q;opts.innerHTML="";
-  item.o.forEach((v,k)=>opts.append(btn(v,()=>choose(k,item),true)));
-  panel.querySelector("#mwFeedback").textContent="";panel.querySelector("#mwWhy").textContent="";
- }
- function choose(k,item){
-  if(answered)return;answered=true;
-  const good=k===item.a;const who=players.length?players[order%players.length]:null;
-  panel.querySelector("#mwFeedback").textContent=good?"✅ إجابة صحيحة! +1 نقطة":`❌ مش دي. الإجابة الصحيحة: ${item.o[item.a]}`;
-  panel.querySelector("#mwWhy").textContent=item.why;
-  if(good&&who)scores[who]=(scores[who]||0)+1;
-  [...opts.querySelectorAll("button")].forEach((b,j)=>{b.disabled=true;if(j===item.a)b.style.borderColor="#e4bd76";});
-  order++;
-  const next=btn(round===g[3].length-1?"إنهاء العالم 🏆":"التحدي التالي ➜",()=>{
-   round++;
-   if(round>=g[3].length)finish();else render();
-  });
-  opts.append(next);
- }
- render();
- content.append(btn("رجوع لقائمة العوالم",menu,true));
-}
-function finish(){
- const g=games[active];content.innerHTML="";
- const panel=document.createElement("div");panel.className="mw-panel";
- const scoreText=players.length?players.map(p=>`${p}: ${scores[p]||0} نقطة`).join(" • "):"أحسنتم! أكملتم التحديات.";
- panel.innerHTML=`<h2>🏆 انتهى ${g[0]}</h2><p class="mw-sub">${scoreText}</p><p class="mw-sub">كل جولة جديدة تبدأ بنفس الأسئلة المتنوعة مع إمكانية تبديل ترتيب اللاعبين.</p>`;
- panel.append(btn("عالم آخر",menu),btn("إعادة اللعب",()=>start(active),true));
- content.append(panel);
-}
-$("mwClose").onclick=hide;
-const home=$("home");
-function addHomeButton(){
- if(!home||$("mfMiniWorldsHomeBtn"))return;
- const b=btn("🎃 تحديات الأصدقاء — 20 عالم",show);
- b.id="mfMiniWorldsHomeBtn";b.style.display="block";b.style.width="100%";b.style.maxWidth="420px";b.style.margin="12px auto";b.style.padding="15px";
- const anchor=home.querySelector("#mfChallengesHomeBtn")||[...home.querySelectorAll("button")].find(x=>x.textContent.includes("تحديات الأصدقاء"));
- if(anchor)anchor.insertAdjacentElement("afterend",b);else home.append(b);
-}
-addHomeButton();
-new MutationObserver(addHomeButton).observe(document.body,{childList:true,subtree:true});
-})()
+function intro(i){active=i;scene(i);content.innerHTML='';const g=games[i];const p=panel(g[0],g[1]);p.classList.add('mw-intro');p.innerHTML+=`<div class="mw-brief"><div class="mw-brief-icon">${g[0].split(' ')[0]}</div><div><b>مهمتكم</b><p>${safe(introText(i))}</p></div></div><div class="mw-rules"><span>🎮 ${i===0?'أدوار سرية وتصويت':i===14?'تحدي سرعة':'جولات وتحديات'}</span><span>⭐ نقاط ومنافسة</span><span>📱 جهاز واحد</span></div>`;
+ p.append(btn('ابدأ المهمة الآن 🚀',()=>i===0?startAgent():beginQuiz(),false));p.append(btn('رجوع للعوالم',menu,true));}
+function introText(i){return ["كل لاعب يأخذ بطاقة سرية. واحد منكم هو العميل، والباقي يحاولون اكتشافه من الكلام والتصويت.","الزر الأحمر مغري… لكن بعض الاختيارات تخسّركم نقاطًا. اختاروا بحذر.","المهمة لها مراحل. رتبوا القرارات صح واجمعوا نقاط الفريق.","القواعد هنا معكوسة؛ ركزوا قبل ما تختاروا.","اسمعوا الأدلة ثم أصدروا الحكم. التخمين وحده لا يكفي.","بوابات متعددة، وكل واحدة لها شرط. اختاروا المفتاح الصحيح.","فندق غريب مليان ألغاز. افتحوا الغرف واحدة وراء الثانية.","اتفقوا بسرعة على قرار واحد قبل انتهاء الوقت.","كل لاعب له هوية ومهمة مختلفة. اكتشفوا مين يناسب كل وصف.","معكم ميزانية محدودة. اختاروا الصفقة الأذكى.","المصعد يتحرك بنمط غامض. توقعوا المحطة التالية.","اعثروا على الطريق الآمن وسط شبكة الأضواء.","اكتشفوا قاعدة المصنع واصنعوا الناتج الصحيح.","إدارة موارد وقرارات جماعية حتى تصل السفينة.","جولات سريعة؛ جاوبوا قبل انتهاء العد التنازلي.","اختاروا المهارة المناسبة لكل موقف واجمعوا نقاط الخبرة.","لا تصدقوا كل خبر. افحصوا المصدر والدليل.","خططوا لعبور الجزيرة وتعاونوا في توزيع الموارد.","كل وصف فيه تفصيلة غير منطقية. التقطوا التناقض.","اختبار الزعيم الأخير يجمع التفكير والسرعة والتعاون."][i]||"أكملوا التحديات واجمعوا أعلى نتيجة.";}
+function start(i){if(i===0&&players.length<3){intro(i);const warn=document.createElement('p');warn.className='mw-feedback';warn.textContent='أضيفوا 3 لاعبين على الأقل لتوزيع الأدوار السرية.';content.querySelector('.mw-panel').append(warn);return;}intro(i);}
+function startAgent(){stopTimer();phase='agent-roles';secret={agent:Math.floor(Math.random()*players.length),word:shuffle(['المنارة','الساعة الرملية','المتحف','المظلة','القطار القديم','الحديقة السرية','المفتاح الذهبي','الكوكب الأحمر','الفندق','آلة التصوير'])[0]};clues=[];votes={};order=0;content.innerHTML='';const p=panel('🕵️ توزيع البطاقات السرية','مرروا الجهاز لكل لاعب بالترتيب. لا تسمحوا لغير صاحب الدور برؤية البطاقة.');p.innerHTML+=`<div class="mw-secret-stage"><div class="mw-stamp">TOP SECRET</div><div class="mw-secret-card"><div class="mw-secret-symbol">▣</div><h3 id="mwRoleTitle">${safe(players[0])}، دورك الآن</h3><p id="mwRoleText">اضغط لعرض بطاقتك السرية.</p><div id="mwSecretWord" class="mw-secret-word"></div></div></div>`;
+ const reveal=btn('اعرض بطاقتي 👁',()=>{const isAgent=order===secret.agent;p.querySelector('#mwRoleText').textContent=isAgent?'أنت العميل السري. حاول تندمج من غير ما تكشف نفسك.':'أنت من فريق المحققين. الكلمة السرية هي:';p.querySelector('#mwSecretWord').textContent=isAgent?'🕶️ العميل السري':`🔐 ${secret.word}`;reveal.disabled=true;next.hidden=false;});p.append(reveal);const next=btn('إخفاء البطاقة وتسليم الجهاز ➜',()=>{order++;if(order>=players.length)agentClues();else{p.querySelector('#mwRoleTitle').textContent=`${safe(players[order])}، دورك الآن`;p.querySelector('#mwRoleText').textContent='تأكد أن الشاشة لا يراها أحد، ثم اعرض بطاقتك.';p.querySelector('#mwSecretWord').textContent='';reveal.disabled=false;next.hidden=true;}});next.hidden=true;p.append(next);}
+function agentClues(){phase='agent-clues';order=0;content.innerHTML='';const p=panel('💬 جولة التلميحات','كل لاعب يقول تلميحًا قصيرًا عن الكلمة دون ذكرها صراحة. العميل يحاول مجاراة الباقين.');p.innerHTML+=`<div class="mw-turn-card"><div class="mw-turn-number" id="mwTurnNum">01</div><h3 id="mwCluePlayer"></h3><p class="mw-sub">اكتبوا التلميح أو قولوه بصوت عالٍ، ثم اضغطوا تسجيل.</p><input id="mwClueInput" maxlength="55" placeholder="اكتب التلميح (اختياري)"><div id="mwClueLog" class="mw-clue-log"></div></div>`;
+ const go=btn('تسجيل التلميح التالي ➜',()=>{const val=p.querySelector('#mwClueInput').value.trim();clues.push({player:players[order],text:val||'قال تلميحه شفهيًا'});order++;p.querySelector('#mwClueInput').value='';if(order>=players.length)agentVote();else update();});p.append(go);function update(){p.querySelector('#mwTurnNum').textContent=String(order+1).padStart(2,'0');p.querySelector('#mwCluePlayer').textContent=`دور ${players[order]}`;p.querySelector('#mwClueLog').innerHTML=clues.map(c=>`<span>${safe(c.player)}: ${safe(c.text)}</span>`).join('');}update();}
+function agentVote(){phase='agent-vote';order=0;votes={};content.innerHTML='';const p=panel('🗳️ التصويت النهائي','ناقشوا التلميحات ثم كل لاعب يختار من يعتقد أنه العميل.');p.innerHTML+=`<div class="mw-turn-card"><h3 id="mwVoter"></h3><div id="mwVoteChoices" class="mw-vote-grid"></div><p id="mwVoteCount" class="mw-sub"></p></div>`;function draw(){p.querySelector('#mwVoter').textContent=`تصويت ${players[order]}`;const box=p.querySelector('#mwVoteChoices');box.innerHTML='';players.filter(x=>x!==players[order]).forEach(n=>box.append(btn(n,()=>{votes[players[order]]=n;order++;if(order>=players.length)agentReveal();else draw();},true)));p.querySelector('#mwVoteCount').textContent=`صوّت ${order} من ${players.length}`;}draw();}
+function agentReveal(){phase='agent-result';const counts={};Object.values(votes).forEach(v=>counts[v]=(counts[v]||0)+1);const max=Math.max(...Object.values(counts));const winners=Object.keys(counts).filter(k=>counts[k]===max);const caught=winners.length===1&&winners[0]===players[secret.agent];if(caught){players.forEach(n=>{if(n!==players[secret.agent])scores[n]=(scores[n]||0)+2;});}else scores[players[secret.agent]]=(scores[players[secret.agent]]||0)+3;content.innerHTML='';const p=panel(caught?'🎉 تم كشف العميل!':'🕶️ العميل أفلت منكم!',caught?'المحققون نجحوا في كشف الهوية.':'العميل خدع الفريق وحصل على الجولة.');p.innerHTML+=`<div class="mw-reveal"><div class="mw-reveal-icon">${caught?'🔎':'🕶️'}</div><h2>${safe(players[secret.agent])}</h2><p>كان هو العميل السري</p><div class="mw-word-reveal">الكلمة السرية: <b>${safe(secret.word)}</b></div></div><h3>نتيجة التصويت</h3><div class="mw-score-list">${players.map(n=>`<div><span>${safe(n)}</span><b>${Object.values(votes).filter(v=>v===n).length} صوت</b><strong>⭐ ${scores[n]||0}</strong></div>`).join('')}</div>`;p.append(btn('العبوا جولة جديدة 🔁',startAgent));p.append(btn('رجوع للعوالم',menu,true));}
+function beginQuiz(){stopTimer();phase='quiz';round=0;order=0;const g=games[active];roundQuestions=shuffle(g[3]);drawQuestion();}
+function drawQuestion(){stopTimer();const g=games[active],q=roundQuestions[round];content.innerHTML='';const p=panel(g[0],g[1]);p.innerHTML+=`<div class="mw-mission-strip"><span>ROUND ${round+1} / ${roundQuestions.length}</span><span id="mwClock">⏱ 15</span></div><div class="mw-progress"><i id="mwBar" style="width:${round/roundQuestions.length*100}%"></i></div><div class="mw-question-scene"><div class="mw-question-icon">${['🔍','🔐','🧩','🪞','⚖️','🌌','🏨','🌪️','🎭','🛒','🛗','🔦','🏭','🚢','⚡','🧬','📡','🏝️','🖼️','👑'][active]}</div><div class="mw-question-text"><span class="mw-eyebrow">التحدي الحالي</span><h3>${safe(q.q)}</h3></div></div><div id="mwOptions" class="mw-options"></div><div id="mwFeedback" class="mw-feedback"></div><div id="mwWhy" class="mw-why"></div><div class="mw-turn-label" id="mwTurn"></div>`;
+ const opts=p.querySelector('#mwOptions');const orderPlayers=players.length?players:["المحقق"];
+ function choose(k){if(phase!=='quiz')return;stopTimer();phase='answered';const good=k===q.a,who=orderPlayers[order%orderPlayers.length];if(good)scores[who]=(scores[who]||0)+1;const fb=p.querySelector('#mwFeedback');fb.textContent=good?`✓ إجابة صحيحة يا ${who}! +1 نقطة`:`ليست الإجابة الصحيحة. الإجابة: ${q.o[q.a]}`;p.querySelector('#mwWhy').textContent=q.why;[...opts.querySelectorAll('button')].forEach((b,j)=>{b.disabled=true;b.classList.toggle('mw-correct',j===q.a);b.classList.toggle('mw-wrong',j===k&&!good);});order++;const next=btn(round===roundQuestions.length-1?'عرض النتيجة 🏆':'التحدي التالي ➜',()=>{round++;if(round>=roundQuestions.length)finish();else drawQuestion();});opts.append(next);}
+ q.o.forEach((v,k)=>opts.append(btn(v,()=>choose(k),true)));const who=orderPlayers[order%orderPlayers.length];p.querySelector('#mwTurn').textContent=`${players.length?`دور اللاعب: ${who}`:'وضع اللعب الفردي'} • ⭐ ${scores[who]||0} نقطة`;
+ timeLeft=active===14?8:15;const clock=p.querySelector('#mwClock');timer=setInterval(()=>{timeLeft--;clock.textContent=`⏱ ${timeLeft}`;if(timeLeft<=0){stopTimer();if(phase==='quiz'){p.querySelector('#mwFeedback').textContent='⏰ انتهى الوقت!';choose(-1);}}},1000);
+ p.append(btn('إنهاء الجولة والعودة',menu,true));}
+function finish(){stopTimer();phase='result';content.innerHTML='';const g=games[active],p=panel('🏆 انتهى العالم',`أكملتم ${g[0]} — شوفوا ترتيب النقاط.`);const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);p.innerHTML+=`<div class="mw-podium">${sorted.slice(0,3).map((x,i)=>`<div class="mw-podium-item rank-${i+1}"><span>${['🥇','🥈','🥉'][i]}</span><b>${safe(x[0])}</b><strong>${x[1]} نقطة</strong></div>`).join('')||'<p>أحسنتم! أكملتم التحديات.</p>'}</div><div class="mw-score-list">${sorted.map(([n,v])=>`<div><span>${safe(n)}</span><strong>⭐ ${v}</strong></div>`).join('')}</div>`;p.append(btn('إعادة العالم 🔁',()=>intro(active)));p.append(btn('عالم آخر',menu,true));}
+$("mwClose").onclick=close;
+function addHomeButton(){const home=$("home");if(!home||$("mfMiniWorldsHomeBtn"))return;const b=btn('🎃 تحديات الأصدقاء — 20 عالم',open);b.id='mfMiniWorldsHomeBtn';b.className='mw-home-entry';const anchor=home.querySelector('#mfChallengesHomeBtn')||[...home.querySelectorAll('button')].find(x=>x.textContent.includes('تحديات الأصدقاء'));if(anchor)anchor.insertAdjacentElement('afterend',b);else home.append(b);}
+addHomeButton();new MutationObserver(addHomeButton).observe(document.body,{childList:true,subtree:true});
+
+})();
