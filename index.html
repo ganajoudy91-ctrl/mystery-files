@@ -1,159 +1,157 @@
-ش
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d17">
+  <meta name="theme-color" content="#090b16">
   <title>MYSTERY FILES | ملفات غامضة</title>
   <link rel="stylesheet" href="styles.css">
-    <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
-<section id="introScreen" style="position:fixed;inset:0;z-index:9999;background:#080d17 url('icon.png') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:20px">
-  <div style="background:#080d17dd;padding:30px;border:2px solid #d6a84b;border-radius:20px">
-    <h1 style="color:#e5b84f">🎃 MYSTERY FILES 🎃</h1>
-    <h2>اللعبة من تصميم Jana</h2>
-    <p>هتستمتعوا بالسهرة جدًا!</p>
-    <button onclick="document.getElementById('introScreen').remove()" style="padding:15px 40px;background:#d6a84b;border:0;border-radius:12px;font-size:20px;cursor:pointer">ابدأ اللعبة ▶</button>
-  </div>
-</section>
 
-<header class="topbar">
+<header class="top">
   <div class="brand">
-    <span class="brand-icon">⌕</span>
+    <span>✦</span>
     <div>
-      <h1>MYSTERY FILES</h1>
-      <p data-i18n="subtitle">ملفات غامضة</p>
+      <b>MYSTERY FILES</b>
+      <small>ملفات غامضة</small>
     </div>
   </div>
-  <button id="languageButton" class="language-button">EN</button>
+  <div class="wallet">
+    🪙 <strong id="coins">0</strong>
+    <button id="lang">EN</button>
+  </div>
 </header>
 
-<main>
-  <section id="home" class="screen hero">
-    <div class="hero-content">
-      <p class="eyebrow" data-i18n="classified">CLASSIFIED INVESTIGATION FILES</p>
-      <h2 data-i18n="welcome">الحقيقة تختبئ بين الأدلة</h2>
-      <p data-i18n="welcomeText">
-        افتح الملفات، افحص الأماكن، استجوب الشخصيات واكتشف الحقيقة.
-      </p>
-      <button id="soloButton" class="primary-button" data-i18n="solo">اللعب الفردي</button>
-      <button id="groupButton" class="secondary-button" data-i18n="group">اللعب الجماعي على نفس الجهاز</button>
-<button class="primary-button">
-🎉 سهرة الأصدقاء
-</button>
-    </div>
-    <div class="hero-decoration">M</div>
-  </section>
-<section id="partyGames" class="screen" hidden>
-  <h2>🎃 سهرة الأصدقاء 🎉</h2>
-  <p>اختاروا لعبتكم واستمتعوا بالسهره!</p>
+<main id="app">
 
-  <button class="primary-button">👀 مين الإمبوستر؟</button>
-  <button class="primary-button">🎭 حقيقة أم تحدي</button>
-  <button class="primary-button">😂 مين الأكثر احتمالًا؟</button>
-  <button class="primary-button">🤔 تختار إيه؟</button>
-  <button class="primary-button">🧠 خمن الكلمة</button>
+  <section id="welcome" class="panel welcome">
+    <div class="eyebrow">CLASSIFIED • MYSTERY • ADVENTURE</div>
+    <h1>كل باب وراه حكاية…<br><em>وكل سر له ثمن</em></h1>
+    <p>اختاري شخصيتك وابدئي رحلة التحقيق والاستكشاف.</p>
 
-  <button class="back-button" onclick="document.getElementById('partyGames').hidden=true;document.getElementById('home').hidden=false">
-    العودة للرئيسية
-  </button>
-</section>
- 
- <section id="cases" class="screen" hidden>
-    <div class="section-heading">
-      <p class="eyebrow">INVESTIGATION DATABASE</p>
-      <h2 data-i18n="chooseCase">اختاري ملف القضية</h2>
-      <p data-i18n="chooseCaseText">خمسة ملفات بانتظار المحقق.</p>
+    <div class="avatars">
+      <button class="avatar" data-gender="girl">
+        <div class="portrait girl">🕵🏻‍♀️</div>
+        <b>المحققة</b>
+      </button>
+      <button class="avatar" data-gender="boy">
+        <div class="portrait boy">🕵🏻‍♂️</div>
+        <b>المحقق</b>
+      </button>
     </div>
-    <div id="caseList" class="case-grid"></div>
-    <button class="back-button" id="homeButton" data-i18n="back">العودة للرئيسية</button>
+
+    <input id="playerName" maxlength="18" placeholder="اسم المحقق / المحققة">
+    <button class="primary" id="enter">دخول المكتب ←</button>
   </section>
 
-  <section id="game" class="screen" hidden>
-    <div class="game-heading">
+  <section id="hub" hidden>
+    <div class="hero panel">
       <div>
-        <p class="eyebrow" data-i18n="activeFile">ACTIVE CASE FILE</p>
-        <h2 id="caseTitle"></h2>
-        <p id="caseDescription"></p>
+        <div class="eyebrow">YOUR INVESTIGATION HQ</div>
+        <h1>أهلاً <span id="playerLabel">أيها المحقق</span></h1>
+        <p>ملفك جاهز. اختار عالمك القادم.</p>
+        <div class="stats">
+          <span>🏅 المستوى <b id="level">1</b></span>
+          <span>🪙 <b id="coins2">0</b> كوينز</span>
+          <span>🔎 <b id="discoveries">0</b> اكتشاف</span>
+        </div>
       </div>
-      <span id="caseNumber" class="case-number"></span>
+      <div class="hero-mark">MF</div>
     </div>
 
-    <div id="storyPanel" class="story-panel"></div>
+    <div class="sections">
+      <button class="section-card" data-section="cases">
+        <span>🗂️</span>
+        <b>القضايا البوليسية</b>
+        <small>ملفات وأدلة واستنتاجات</small>
+        <i>ابدأ التحقيق ←</i>
+      </button>
 
-    <div class="investigation-layout">
-      <div class="investigation-panel">
-        <h3 data-i18n="locations">أماكن التحقيق</h3>
-        <p data-i18n="locationsHint">افحص الأماكن للعثور على الأدلة.</p>
-        <div id="locationsArea"></div>
-      </div>
+      <button class="section-card" data-section="worlds">
+        <span>🏚️</span>
+        <b>عوالم الرعب والمغامرة</b>
+        <small>ممرات وغرف وأسرار مخفية</small>
+        <i>ادخل العوالم ←</i>
+      </button>
 
-      <div class="investigation-panel">
-        <h3 data-i18n="suspects">الشخصيات</h3>
-        <p data-i18n="suspectsHint">استجوب الشخصيات لمعرفة رواياتهم.</p>
-        <div id="suspectsArea"></div>
-      </div>
+      <button class="section-card" data-section="friends">
+        <span>🎃</span>
+        <b>تحديات الأصدقاء</b>
+        <small>ألعاب جماعية ومنافسات</small>
+        <i>ابدأ التحدي ←</i>
+      </button>
     </div>
 
-    <div class="investigation-panel notebook">
-      <h3 data-i18n="notebook">دفتر المحقق</h3>
-      <div id="evidenceArea"></div>
+    <div class="toolbar">
+      <button id="shopBtn">🛒 متجر فتح الألعاب</button>
+      <button id="profileBtn">👤 ملف اللاعب</button>
     </div>
-
-    <div class="investigation-panel accusation-panel">
-      <h3 data-i18n="accusation">الاستنتاج النهائي</h3>
-      <p data-i18n="accusationHint">راجعي الأدلة ثم اختاري الشخصية التي تعتقدين أنها المسؤولة.</p>
-      <div id="accusationArea"></div>
-      <div id="resultArea"></div>
-    </div>
-
-    <button class="back-button" id="casesButton" data-i18n="backCases">العودة للقضايا</button>
   </section>
+
+  <section id="listing" class="panel" hidden>
+    <button class="back" data-back>← الرئيسية</button>
+    <div class="eyebrow" id="listEyebrow">SELECT YOUR MISSION</div>
+    <h2 id="listTitle"></h2>
+    <p id="listDesc"></p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="shop" class="panel" hidden>
+    <button class="back" data-back>← الرئيسية</button>
+    <h2>خزنة الكوينز 🪙</h2>
+    <p>اكسب كوينز من الاكتشافات وافتح مغامرات جديدة.</p>
+    <div class="shopbox">
+      <strong id="shopCoins">0</strong>
+      <span>رصيدك الحالي</span>
+    </div>
+    <p>الكوينز تُكتسب باللعب، ولا يوجد شراء بأموال حقيقية.</p>
+  </section>
+
+  <section id="explore" class="panel" hidden>
+    <div class="explore-head">
+      <button class="back" id="exitExplore">← خروج</button>
+      <div>
+        <b id="worldName">الفندق 404</b>
+        <small id="roomName">الردهة الرئيسية</small>
+      </div>
+      <span>🪙 <b id="runCoins">0</b></span>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="scene-title" id="sceneTitle">الفندق 404</div>
+      <div class="scene-art" id="sceneArt">🏨</div>
+      <div id="hotspots" class="hotspots"></div>
+      <div class="scene-hint" id="sceneHint">استكشف المكان وابحث عن شيء غير طبيعي.</div>
+    </div>
+
+    <div class="movebar">
+      <button id="left">↶ التفات يسار</button>
+      <button id="forward" class="primary">⬆ تقدم</button>
+      <button id="right">التفات يمين ↷</button>
+    </div>
+
+    <div class="movebar">
+      <button id="inspect">🔍 تفتيش المكان</button>
+      <button id="mapBtn">🗺️ خريطة</button>
+      <button id="inventoryBtn">🎒 الحقيبة</button>
+    </div>
+
+    <div id="feedback" class="feedback">تحرك واستكشف الغرفة.</div>
+  </section>
+
+  <section id="party" class="panel" hidden>
+    <button class="back" data-back>← الرئيسية</button>
+    <h2>تحديات الأصدقاء 🎃</h2>
+    <p>اختاروا لعبة وابدأوا التحدي.</p>
+    <div id="partyCards" class="cards"></div>
+  </section>
+
 </main>
 
-<footer>
-  <p>MYSTERY FILES <span>•</span> EVERY CLUE MATTERS</p>
-</footer>
+<footer>MYSTERY FILES <span>•</span> EVERY CLUE MATTERS</footer>
 
 <script src="script.js"></script>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      const registration = await navigator.serviceWorker.register("./service-worker.js");
-
-      // فحص وجود تحديث عند فتح اللعبة
-      registration.update();
-
-      // فحص التحديث عند الرجوع للعبة
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") {
-          registration.update();
-        }
-      });
-
-      // إعادة تحميل الصفحة مرة واحدة عند تفعيل نسخة جديدة
-      let refreshing = false;
-
-      navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (!refreshing) {
-          refreshing = true;
-          window.location.reload();
-        }
-      });
-
-    } catch (error) {
-      console.error("Service Worker error:", error);
-    }
-  });
-}
-</script>
-
 </body>
 </html>
