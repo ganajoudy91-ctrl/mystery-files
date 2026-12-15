@@ -407,15 +407,31 @@
   canvas.addEventListener("pointercancel",()=>dragging=false);
 
   // Launch button is injected into the existing home screen without replacing its content.
-  function addLaunchButton(){
-    const host=document.querySelector(".hero-content")||document.querySelector("#home");
-    if(!host||$("mfHotelWalkLaunch"))return;
-    const b=document.createElement("button");
-    b.id="mfHotelWalkLaunch";b.type="button";b.textContent="🏨 ادخلي الفندق 404 — استكشاف حر";
-    b.style.cssText="display:block;margin:14px auto;padding:14px 20px;border:1px solid #d2a25e;border-radius:12px;background:linear-gradient(135deg,#49331f,#17131a);color:#ffe2ad;font-weight:800;cursor:pointer";
-    b.addEventListener("click",start);
-    host.appendChild(b);
-  }
+function addLaunchButton(){
+  const host = document.querySelector("#hub .hero > div");
+  if (!host || document.getElementById("mfHotelWalkLaunch")) return;
+
+  const b = document.createElement("button");
+  b.id = "mfHotelWalkLaunch";
+  b.type = "button";
+  b.textContent = "🏨 ادخلي الفندق 404 — استكشاف حر";
+
+  b.style.cssText = `
+    display:block;
+    margin:18px 0;
+    padding:14px 20px;
+    width:100%;
+    border:1px solid #d2a25e;
+    border-radius:12px;
+    background:linear-gradient(135deg,#49331f,#17131a);
+    color:#ffe2ad;
+    font-weight:800;
+    cursor:pointer;
+  `;
+
+  b.addEventListener("click", start);
+  host.appendChild(b);
+}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLaunchButton);else addLaunchButton();
   setTimeout(addLaunchButton,500);
 })();
