@@ -867,6 +867,7 @@ const friendsData=[
 ];
 
 function listing(type){
+   show("listing");
   const arr=type==="cases"?casesData:type==="worlds"?worlds:friendsData;
   const titles={
     cases:"القضايا البوليسية",
