@@ -1183,3 +1183,147 @@ $("lang").onclick = () => {
 persist();
 
 })();
+
+
+/* ===== HOTEL 404 VISUAL UPGRADE ===== */
+const hotelVisualStyle = document.createElement("style");
+hotelVisualStyle.textContent = `
+#scene{
+  position:relative;min-height:430px;overflow:hidden;
+  border:1px solid #a98759;border-radius:18px;
+  background:linear-gradient(180deg,#17172a 0%,#29243a 65%,#100f1b 100%);
+  perspective:900px;
+}
+#scene::before{
+  content:"";position:absolute;inset:0 8% 20%;
+  background:
+   linear-gradient(90deg,#090a16,#29243b 48%,#090a16);
+  clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);
+  border:2px solid #65513d;
+}
+#scene::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:23%;
+  background:repeating-linear-gradient(90deg,#292233 0 90px,#171522 92px 94px);
+  border-top:4px solid #6f5945;
+}
+.mf-room-light{
+  position:absolute;top:8%;left:35%;width:30%;height:45%;
+  background:radial-gradient(ellipse,#b49a6540,transparent 70%);
+  pointer-events:none;
+}
+.mf-door{
+  position:absolute;bottom:20%;width:18%;height:48%;
+  background:linear-gradient(90deg,#211622,#68432e,#241827);
+  border:4px solid #9b774d;border-radius:7px 7px 0 0;
+  box-shadow:inset 0 0 15px #000,0 0 20px #000;
+  cursor:pointer;z-index:2;
+}
+.mf-door::after{
+  content:"";position:absolute;right:15%;top:50%;
+  width:8px;height:8px;border-radius:50%;background:#e9bd6e;
+}
+.mf-window{
+  position:absolute;top:19%;left:12%;width:19%;height:30%;
+  background:linear-gradient(135deg,#172b40,#52647a,#101827);
+  border:7px solid #49352e;box-shadow:0 0 20px #6b9ac533;
+}
+.mf-window::after{
+  content:"";position:absolute;left:48%;top:0;bottom:0;width:4px;background:#8c7357;
+}
+.mf-furniture{
+  position:absolute;bottom:20%;z-index:3;
+  border:2px solid #a98759;border-radius:8px;
+  background:linear-gradient(135deg,#57402f,#211a20);
+  box-shadow:0 12px 18px #0009;cursor:pointer;
+}
+.mf-furniture:hover,.mf-door:hover{
+  filter:brightness(1.4);
+  box-shadow:0 0 22px #d6ae6b77;
+}
+.mf-bed{right:12%;width:34%;height:20%}
+.mf-table{left:13%;width:22%;height:15%}
+.mf-picture{
+  position:absolute;top:22%;right:38%;width:16%;height:19%;
+  border:6px solid #9b774d;background:#292b37;
+  color:#e8c98d;display:grid;place-items:center;
+  font-size:28px;z-index:2;cursor:pointer;
+}
+.mf-scene-label{
+  position:absolute;z-index:4;bottom:4%;left:0;right:0;
+  text-align:center;color:#e7c58c;font-size:13px;
+}
+#hotspots{position:relative;z-index:8}
+#hotspots button{
+  background:#171a2b;color:#f2d5a0;border:1px solid #b18a58;
+  border-radius:10px;padding:11px;margin:5px;
+  cursor:pointer;
+}
+#hotspots button:active{transform:scale(.96)}
+`;
+document.head.appendChild(hotelVisualStyle);
+
+function drawRoom(){
+  const rooms=getCurrentRooms();
+  const room=rooms[roomIndex];
+  $("roomName").textContent=room.name;
+  $("sceneTitle").textContent=worlds[currentWorld][0]+" — "+room.name;
+  $("sceneHint").textContent=room.hint;
+  $("hotspots").innerHTML="";
+
+  const scene=$("scene");
+  let visual=scene.querySelector(".mf-visual");
+  if(visual) visual.remove();
+
+  visual=document.createElement("div");
+  visual.className="mf-visual";
+  visual.style.cssText="position:absolute;inset:0;z-index:1;";
+
+  const doorPositions=[
+    {left:"41%"},
+    {left:"72%"},
+    {left:"10%"}
+  ];
+  const door=doorPositions[roomIndex%3];
+
+  visual.innerHTML=`
+    <div class="mf-room-light"></div>
+    <div class="mf-window"></div>
+    <div class="mf-door" style="${Object.entries(door).map(([k,v])=>k+":"+v).join(";")}"></div>
+    <div class="mf-furniture mf-bed"></div>
+    <div class="mf-furniture mf-table"></div>
+    <div class="mf-picture">✦</div>
+    <div class="mf-scene-label">${room.name}</div>
+  `;
+  scene.insertBefore(visual,$("hotspots"));
+
+  const picture=visual.querySelector(".mf-picture");
+  picture.onclick=()=>{
+    const spot=room.spots.find(s=>s.key==="painting"||s.key==="mirror");
+    if(spot) interact(spot);
+    else feedback("إطار قديم عليه علامة غريبة. ابحثي عن شيء آخر.");
+  };
+
+  const furniture=visual.querySelectorAll(".mf-furniture");
+  furniture[0].onclick=()=>{
+    const spot=room.spots.find(s=>s.key==="bed"||s.key==="suitcase");
+    if(spot) interact(spot);
+    else feedback("فتشتِ قطعة الأثاث، لكن لم تجدي شيئًا واضحًا.");
+  };
+  furniture[1].onclick=()=>{
+    const spot=room.spots.find(s=>s.key==="cabinet"||s.key==="clock");
+    if(spot) interact(spot);
+    else feedback("لا يوجد شيء ظاهر على الطاولة.");
+  };
+
+  room.spots.forEach(spot=>{
+    const button=document.createElement("button");
+    button.textContent=spot.label;
+    button.onclick=()=>interact(spot);
+    $("hotspots").appendChild(button);
+  });
+
+  if(!visited.includes(roomIndex))visited.push(roomIndex);
+  $("runCoins").textContent=coins;
+  feedback("استكشفي الأثاث والأبواب، واضغطي على الأشياء للبحث عن الأدلة.");
+}
+
