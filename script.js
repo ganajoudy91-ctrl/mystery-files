@@ -1356,12 +1356,7 @@ area.appendChild(submit);
 $("bigSubmit").onclick=()=>{
 const value=$("bigAnswer").value.trim();
 if(!value){$("bigFeedback").textContent="اكتب إجابتك أولًا.";return;}
-$("bigFeedback").textContent="تم تسجيل إجابتك! ناقشوا الإجابة مع المجموعة.";
-if(players.length){
-const who=players[0];
-scores[who]=(scores[who]||0)+1;
-refreshPlayers();
-}
+$("bigFeedback").textContent="تم تسجيل الإجابة. اضغط «إظهار الحل» للمراجعة؛ لا تُضاف نقطة إلا بعد التأكد من صحة الإجابة.";
 $("bigAnswer").value="";
 };
 }
@@ -3144,3 +3139,217 @@ new MutationObserver(() => {
 })();
 
 
+
+
+/* =========================================================
+   MYSTERY FILES — MINI WORLDS / 20 FRIEND CHALLENGES
+   Independent add-on. Preserves the existing game systems.
+========================================================= */
+(() => {
+"use strict";
+if (window.__MF_MINIWORLDS_20__) return;
+window.__MF_MINIWORLDS_20__ = true;
+
+const style = document.createElement("style");
+style.textContent = `
+#mfMiniWorlds{position:fixed;inset:0;z-index:99999;display:none;overflow:auto;padding:22px 14px;background:radial-gradient(circle at 15% 10%,#263047 0,transparent 35%),linear-gradient(145deg,#070b14,#101a2b 60%,#080d17);color:#f5efe3;font-family:Arial,sans-serif}
+#mfMiniWorlds *{box-sizing:border-box}
+#mfMiniWorlds .mw-wrap{max-width:1050px;margin:0 auto}
+#mfMiniWorlds .mw-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#mfMiniWorlds h2,#mfMiniWorlds h3{color:#e9c783}
+#mfMiniWorlds .mw-sub{color:#b9c3d2;line-height:1.8}
+#mfMiniWorlds .mw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px;margin-top:20px}
+#mfMiniWorlds .mw-card{border:1px solid #665334;background:linear-gradient(145deg,#182337,#101827);border-radius:17px;padding:16px;min-height:145px;box-shadow:0 8px 25px #0005;transition:.2s}
+#mfMiniWorlds .mw-card:hover{transform:translateY(-3px);border-color:#e4bd76}
+#mfMiniWorlds button{cursor:pointer;border:1px solid #a77b3c;border-radius:11px;padding:11px 15px;background:linear-gradient(135deg,#e4bd76,#a77b3c);color:#17120b;font-weight:700;margin:5px;font-size:15px}
+#mfMiniWorlds button.mw-ghost{background:#172337;color:#f5efe3;border-color:#6c7890}
+#mfMiniWorlds button:disabled{opacity:.45;cursor:not-allowed}
+#mfMiniWorlds .mw-panel{max-width:760px;margin:22px auto;padding:20px;border:1px solid #79613b;border-radius:18px;background:#121d2d;box-shadow:0 15px 45px #0008}
+#mfMiniWorlds .mw-option{display:block;width:100%;text-align:right;background:#1c2a40;color:#fff;border-color:#596b83}
+#mfMiniWorlds input{width:min(100%,360px);padding:12px;border-radius:10px;border:1px solid #8b754e;background:#0a1220;color:#fff;margin:5px}
+#mfMiniWorlds .mw-player{display:inline-block;padding:7px 10px;margin:4px;border-radius:9px;background:#24334a;color:#f8e7c1}
+#mfMiniWorlds .mw-feedback{min-height:35px;color:#e9c783;font-weight:700;line-height:1.7}
+#mfMiniWorlds .mw-progress{height:7px;background:#29364a;border-radius:9px;overflow:hidden;margin:12px 0}
+#mfMiniWorlds .mw-progress span{display:block;height:100%;background:#e4bd76;width:0;transition:.25s}
+@media(max-width:600px){#mfMiniWorlds{padding:14px 9px}#mfMiniWorlds .mw-panel{padding:14px}}
+`;
+document.head.appendChild(style);
+
+const games = [
+["🕵️ العميل السري","اكتشفوا مين العميل من تناقض إجاباته","logic",[
+{q:"كل الموجودين قالوا إنهم كانوا في المكتبة. مين إجابته تثير الشك؟",o:["قال إنه قرأ كتابًا","قال إنه سمع جرس المدرسة داخل المكتبة","قال إنه رأى رفوف الكتب"],a:1,why:"جرس المدرسة لا يُسمع عادة داخل المكتبة في هذا الموقف."},
+{q:"العميل يعرف معلومة لم تُعلن. ما أقوى استنتاج؟",o:["كان قريبًا من مصدر المعلومة","هو أذكى لاعب","لا يمكن أن يكون عميلًا"],a:0,why:"امتلاك معلومة سرية قد يدل على وصوله لمصدرها."},
+{q:"شخص غيّر روايته مرتين. ما التصرف الأذكى؟",o:["اتهامه فورًا","سؤاله عن سبب التغيير ومقارنة التفاصيل","تجاهل كلامه"],a:1,why:"نقارن التفاصيل قبل إصدار الحكم."}
+]],
+["🔴 الزر الممنوع","اختاروا القرار الصح وسط إغراءات","choice",[
+{q:"ظهر زر أحمر مكتوب عليه «لا تضغط». ما القرار الذي يمنحكم معلومة؟",o:["الضغط فورًا","قراءة التعليمات حوله أولًا","إغلاق اللعبة"],a:1,why:"التفاصيل المحيطة قد تكشف القاعدة."},
+{q:"الزر يضيء كلما اقتربتم من الإجابة. ماذا تفعلون؟",o:["تضغطون عشوائيًا","تسجلون متى يضيء وتبحثون عن النمط","تضغطون عشر مرات"],a:1,why:"ملاحظة النمط أفضل من العشوائية."},
+{q:"ظهر تحذير جديد بعد اختياركم. ما الخطوة التالية؟",o:["تراجعوا القرار السابق","تجاهلوا التحذير","ابدأوا من الصفر فورًا"],a:0,why:"راجعوا أثر الاختيار قبل الاستمرار."}
+]],
+["🚀 عملية مستحيلة","حلوا خطة المهمة بالترتيب","sequence",[
+{q:"رتبوا المهمة: جمع المعلومات، وضع الخطة، التنفيذ، مراجعة النتيجة.",o:["معلومات ← خطة ← تنفيذ ← مراجعة","تنفيذ ← معلومات ← مراجعة ← خطة","خطة ← مراجعة ← معلومات ← تنفيذ"],a:0,why:"ابدأوا بالمعلومات ثم خططوا ونفذوا وراجعوا."},
+{q:"قبل بدء أي مهمة جماعية، ما أول شيء؟",o:["توزيع الأدوار","اختيار الفائز","إعلان النهاية"],a:0,why:"توزيع الأدوار يوضح مسؤولية كل شخص."},
+{q:"اكتشفتم أن الخطة لا تعمل. ماذا تفعلون؟",o:["تكررونها كما هي","توقفون وتراجعون السبب","تخفون النتيجة"],a:1,why:"التعديل بناءً على المعلومة هو الحل."}
+]],
+["🪞 العالم المقلوب","اكتشفوا الشيء المختلف","odd",[
+{q:"أي كلمة لا تنتمي للمجموعة؟",o:["مرآة","نافذة","موزة"],a:2,why:"الأوليان أشياء قد تعكس أو تمرر الرؤية."},
+{q:"أي عنصر يكسر النمط: شمال، شرق، جنوب، كرسي؟",o:["شمال","شرق","كرسي"],a:2,why:"كرسي ليس اتجاهًا."},
+{q:"اختاروا المختلف: دقيقة، ساعة، يوم، متر.",o:["دقيقة","يوم","متر"],a:2,why:"متر وحدة طول وليس زمن."}
+]],
+["⚖️ محكمة الأصدقاء","احكموا بناءً على الأدلة لا التخمين","verdict",[
+{q:"وجدنا كتابًا مفتوحًا على مكتب، ولا يوجد دليل آخر. هل يكفي لاتهام صاحبه؟",o:["نعم بالتأكيد","لا، نحتاج أدلة إضافية","نعم إذا كان الكتاب قديمًا"],a:1,why:"وجود الكتاب وحده لا يثبت شيئًا."},
+{q:"شاهدان يختلفان في لون الحقيبة. ما الأفضل؟",o:["اختيار الشاهد الأعلى صوتًا","البحث عن دليل مستقل","اتهام الاثنين"],a:1,why:"الدليل المستقل يساعد على التحقق."},
+{q:"دليل واحد يدعم احتمالين. ما الحكم؟",o:["نختار الأسرع","نطلب معلومات أخرى","نعلن أن الجميع مذنب"],a:1,why:"الدليل غير الحاسم يحتاج استكمالًا."}
+]],
+["🌌 بوابة العوالم","اختاروا البوابة التي تطابق اللغز","logic",[
+{q:"بوابة تفتح فقط مع رقم زوجي. أي رقم تختارون؟",o:["13","24","31"],a:1,why:"24 عدد زوجي."},
+{q:"بوابة تفتح بكلمة من 4 حروف وتعني عكس ليل.",o:["نهار","قمر","نجمة"],a:0,why:"نهار هو عكس ليل."},
+{q:"البوابة تتبع النمط 2، 4، 8، 16... التالي؟",o:["18","24","32"],a:2,why:"كل رقم يساوي ضعف السابق."}
+]],
+["🏨 الفندق 404","حلوا ألغاز الفندق الغريب","riddle",[
+{q:"غرفة رقمها 404، وكل الأرقام حولها تزيد 2. ما الرقم التالي؟",o:["405","406","408"],a:1,why:"النمط يزيد بمقدار 2."},
+{q:"رسالة تقول: «أنا أفتح الأبواب ولا أملك يدًا». ما أنا؟",o:["المفتاح","النافذة","الساعة"],a:0,why:"المفتاح يفتح الباب."},
+{q:"المصعد توقف عند 3 ثم 6 ثم 9. أين يتوقف بعد ذلك؟",o:["10","11","12"],a:2,why:"النمط يزيد 3 كل مرة."}
+]],
+["🌪️ الفوضى الجماعية","اتفقوا على قرار واحد في وقت محدود","team",[
+{q:"لديكم 3 أدلة ووقت قصير. ما الأفضل؟",o:["كل شخص يراجع دليلًا ثم تتناقشون","شخص واحد يقرر دون سماعكم","تتجاهلون الأدلة"],a:0,why:"تقسيم المراجعة ثم جمع النتائج أسرع وأدق."},
+{q:"فريقكم منقسم بالتساوي. كيف تحسمون؟",o:["نسمع أقوى حجة ثم نصوت","نختار عشوائيًا دائمًا","نوقف اللعبة"],a:0,why:"الحجة ثم التصويت قرار منظم."},
+{q:"لاعب لم يتكلم طوال الجولة. ماذا تفعلون؟",o:["تستبعدونه","تطلبون رأيه قبل القرار","تقررون عنه"],a:1,why:"كل لاعب قد يلاحظ تفصيلة مختلفة."}
+]],
+["🎭 تبديل الهويات","طابقوا الوصف مع الشخصية","match",[
+{q:"الشخصية التي تجمع الأدلة وتدوّنها هي...",o:["المحقق","الممثل","المذيع"],a:0,why:"المحقق يجمع الأدلة."},
+{q:"الشخص الذي يراجع التوقيتات هو...",o:["مراقب الوقت","مصمم الأزياء","الضيف"],a:0,why:"مراقب الوقت يتابع التسلسل الزمني."},
+{q:"الشخص الذي يعرض خلاصة الفريق هو...",o:["المتحدث","الحارس","الرسام"],a:0,why:"المتحدث يقدم الخلاصة."}
+]],
+["🛒 سوق المجانين","اختاروا الصفقة الأذكى","choice",[
+{q:"معكم 10 عملات. أي عرض يعطيكم أكبر قيمة؟",o:["قطعة بـ8","قطعتان بـ9","قطعة بـ10"],a:1,why:"قطعتان مقابل 9 أفضل من قطعة واحدة."},
+{q:"ثلاثة عروض: 5 نقاط مقابل 5، 8 مقابل 8، 6 مقابل 3. الأفضل؟",o:["الأول","الثاني","الثالث"],a:2,why:"العرض الثالث يعطي نقطتين لكل عملة."},
+{q:"السعر انخفض لكن الجودة غير معروفة. ما القرار؟",o:["الشراء فورًا","مقارنة المواصفات أولًا","شراء كل شيء"],a:1,why:"السعر وحده لا يكفي."}
+]],
+["🛗 المصعد الغامض","استنتجوا الطابق التالي","sequence",[
+{q:"المصعد: 1، 3، 5، 7... التالي؟",o:["8","9","10"],a:1,why:"الأعداد الفردية تزيد 2."},
+{q:"بدأتم في الطابق 12 ونزلتم 4 طوابق. أين أنتم؟",o:["6","8","9"],a:1,why:"12 ناقص 4 يساوي 8."},
+{q:"يصعد المصعد طابقين كل مرة من 2. بعد 3 مرات؟",o:["6","8","10"],a:1,why:"2 ثم 4 ثم 6 ثم 8."}
+]],
+["🔦 شبكة الليزر","اعثروا على المسار المنطقي","logic",[
+{q:"الممر الآمن هو الذي لا يمر عبر المربع الأحمر. أي مسار تختارون؟",o:["أحمر ثم أزرق","أزرق ثم أخضر","أحمر ثم أخضر"],a:1,why:"المسار الأزرق ثم الأخضر يتجنب الأحمر."},
+{q:"إشارة الضوء: أخضر، أخضر، أحمر، أخضر، أخضر... ما التالي؟",o:["أخضر","أحمر","أصفر"],a:1,why:"يتكرر نمط أخضر، أخضر، أحمر."},
+{q:"ثلاثة أبواب: الأول عليه نجمة، الثاني قمر، الثالث شمس. الرسالة تقول افتح رمز الليل. أي باب؟",o:["النجمة","القمر","الشمس"],a:1,why:"القمر رمز الليل."}
+]],
+["🏭 مصنع العجائب","اكتشفوا قاعدة التصنيع","pattern",[
+{q:"الآلة تحول 2 إلى 4 و3 إلى 6. ماذا تحول 5؟",o:["7","10","15"],a:1,why:"الآلة تضاعف الرقم."},
+{q:"كل شكل يضيف ضلعين: مثلث، خماسي، سباعي... التالي؟",o:["ثماني","تساعي","عشاري"],a:1,why:"يزيد عدد الأضلاع 2."},
+{q:"الآلة تحول أحمر إلى أزرق، وأزرق إلى أخضر. ماذا يصبح الأخضر؟",o:["أحمر","أصفر","أزرق"],a:0,why:"النمط دوري: أحمر، أزرق، أخضر."}
+]],
+["🚢 آخر سفينة","اختاروا القرار الذي ينقذ المهمة","verdict",[
+{q:"السفينة تحمل مؤنًا تكفي 4 أيام والرحلة 3 أيام. هل تكفي؟",o:["نعم مع هامش يوم","لا أبدًا","تكفي أسبوعًا"],a:0,why:"هناك يوم إضافي من المؤن."},
+{q:"الخريطة والبوصلـة تختلفان. ما أول خطوة؟",o:["التحقق من الاتجاهات والمعالم","رمي الخريطة","اختيار اتجاه عشوائي"],a:0,why:"قارنوا المعالم قبل القرار."},
+{q:"وصلت رسالة استغاثة غير واضحة. ماذا تفعلون؟",o:["تطلبون توضيح الموقع","تتجاهلونها","تخمنون المكان"],a:0,why:"الموقع الواضح ضروري للمساعدة."}
+]],
+["⚡ اضغط بسرعة","جاوبوا قبل انتهاء العد","quick",[
+{q:"اختاروا الحيوان الذي يطير:",o:["نسر","حصان","سمكة"],a:0,why:"النسر طائر."},
+{q:"أيها أكبر؟",o:["كيلومتر","متر","سنتيمتر"],a:0,why:"الكيلومتر أكبر من المتر والسنتيمتر."},
+{q:"أي شهر يأتي بعد مارس؟",o:["فبراير","أبريل","مايو"],a:1,why:"أبريل يأتي بعد مارس."}
+]],
+["🧬 تطور الشخصية","اختاروا المهارة المناسبة للموقف","scenario",[
+{q:"الفريق لا يتفق. أي مهارة تحتاجون؟",o:["الاستماع والتفاوض","الصراخ","تجاهل الجميع"],a:0,why:"الاستماع والتفاوض يساعدان على الاتفاق."},
+{q:"لغز صعب ولا تعرفون بدايته. ما المهارة المفيدة؟",o:["تقسيم المشكلة","الاستسلام","تغيير الموضوع"],a:0,why:"تقسيم المشكلة يجعلها أسهل."},
+{q:"اكتشفتم خطأ في إجابتكم. ما التصرف الأفضل؟",o:["تصحيحه والتعلم منه","إخفاؤه","لوم الفريق"],a:0,why:"تصحيح الخطأ جزء من التقدم."}
+]],
+["📡 البث المباشر","حللوا الخبر قبل نشره","media",[
+{q:"خبر بلا مصدر أو تاريخ. ما التصرف؟",o:["نشره فورًا","التحقق من مصدر موثوق","إضافة تفاصيل من الخيال"],a:1,why:"يجب التحقق قبل مشاركة الخبر."},
+{q:"صورتان متشابهتان لكن تاريخاهما مختلفان. ماذا تراجعون؟",o:["تاريخ ومصدر كل صورة","عدد التعليقات","لون الإطار"],a:0,why:"التاريخ والمصدر يساعدان على معرفة السياق."},
+{q:"عنوان مثير ومحتوى لا يدعمه. ما الوصف الأدق؟",o:["عنوان مضلل","حقيقة مؤكدة","إعلان رسمي"],a:0,why:"العنوان لا يعكس ما يثبته المحتوى."}
+]],
+["🏝️ جزيرة الأصدقاء","خططوا لعبور الجزيرة","team",[
+{q:"معكم خريطة وبوصلة ومصباح. ما الذي تستخدمونه أولًا لتحديد الاتجاه؟",o:["البوصلة","المصباح","الحقيبة"],a:0,why:"البوصلة تحدد الاتجاه."},
+{q:"وجدتم جدولًا للمياه. ما القرار الأذكى؟",o:["توزيعها بعدل وفق الحاجة","استخدامها كلها الآن","إخفاؤها"],a:0,why:"التوزيع المنظم يحافظ على الموارد."},
+{q:"الفريق وصل إلى مفترق طرق. ماذا تفعلون؟",o:["تقارنون العلامات بالخريطة","تتفرقون دون اتفاق","تختارون عشوائيًا"],a:0,why:"مقارنة العلامات تقلل التخمين."}
+]],
+["🖼️ الصورة المستحيلة","لاحظوا التناقض في الوصف","odd",[
+{q:"غرفة فيها شمس ساطعة، ومصباح مضاء، وستائر مغلقة. ما التفصيلة التي تحتاج تفسيرًا؟",o:["وجود المصباح رغم الشمس","وجود ستائر","وجود غرفة"],a:0,why:"قد يكون المصباح مضاء بلا حاجة واضحة، ويحتاج سياقًا."},
+{q:"رجل يقول إنه لم يخرج، لكن حذاءه مبلل بعد يوم جاف. ما السؤال؟",o:["من أين جاء الماء؟","ما لون الحذاء؟","كم عمره؟"],a:0,why:"مصدر الماء هو التناقض المهم."},
+{q:"ساعة حائط تشير إلى 8، وكل الساعات الأخرى تشير إلى 10. ما أول احتمال تفحصونه؟",o:["الساعة متوقفة أو غير مضبوطة","الوقت تغير","الحائط مائل"],a:0,why:"تحققوا من ضبط الساعة."}
+]],
+["👑 الزعيم الأخير","اختبار نهائي يجمع التفكير والتعاون","final",[
+{q:"لغز: شيء له مفاتيح كثيرة ولا يفتح بابًا. ما هو؟",o:["البيانو","الخريطة","الكتاب"],a:0,why:"البيانو له مفاتيح موسيقية."},
+{q:"إذا كان اليوم الثلاثاء، فما اليوم بعد 10 أيام؟",o:["الجمعة","السبت","الأحد"],a:1,why:"بعد 7 أيام الثلاثاء، وبعد 3 أيام السبت."},
+{q:"لديك 3 صناديق وعليها ملصقات خاطئة كلها. ما أفضل بداية؟",o:["فحص صندوق واحد وفق قاعدة الملصقات","فتحها كلها عشوائيًا","تبديل الملصقات"],a:0,why:"ابدأوا باختبار منظم ثم استنتجوا الباقي."}
+]]
+];
+
+const $ = id => document.getElementById(id);
+const layer = document.createElement("div");
+layer.id = "mfMiniWorlds";
+layer.innerHTML = `<div class="mw-wrap"><div class="mw-top"><div><h2>🎃 عالم تحديات الأصدقاء</h2><div class="mw-sub">20 عالمًا صغيرًا — كل عالم له فكرة وتحدياته. العبوا فرديًا أو مرروا الجهاز بينكم.</div></div><button class="mw-ghost" id="mwClose">✕ خروج</button></div><div id="mwContent"></div></div>`;
+document.body.appendChild(layer);
+
+let players=[], scores={}, active=null, round=0, order=0, answered=false, timer=null;
+const content = $("mwContent");
+const shuffle = a => [...a].sort(()=>Math.random()-.5);
+function show(){layer.style.display="block";if($("home"))$("home").hidden=true;menu();}
+function hide(){clearInterval(timer);layer.style.display="none";if($("home"))$("home").hidden=false;}
+function btn(label,fn,ghost=false){const b=document.createElement("button");b.textContent=label;if(ghost)b.classList.add("mw-ghost");b.onclick=fn;return b;}
+function menu(){
+ clearInterval(timer);content.innerHTML="";
+ const setup=document.createElement("div");setup.className="mw-panel";
+ setup.innerHTML=`<h3>👥 جهزوا اللاعبين</h3><p class="mw-sub">أضيفوا أسماء المشاركين. يمكن اللعب بلا أسماء أيضًا.</p><input id="mwName" placeholder="اسم اللاعب"><button id="mwAdd">إضافة لاعب</button><div id="mwPlayers"></div><p class="mw-sub">الجولة تنتقل تلقائيًا بين اللاعبين المضافين.</p>`;
+ content.append(setup);
+ const list=setup.querySelector("#mwPlayers");
+ function refresh(){list.innerHTML=players.map((p,i)=>`<span class="mw-player">${p} — ⭐ ${scores[p]||0} <button class="mw-ghost" data-del="${i}">×</button></span>`).join("");list.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{players.splice(+b.dataset.del,1);refresh();});}
+ setup.querySelector("#mwAdd").onclick=()=>{const n=setup.querySelector("#mwName").value.trim();if(n&&!players.includes(n)){players.push(n);scores[n]=0;setup.querySelector("#mwName").value="";refresh();}};
+ refresh();
+ const grid=document.createElement("div");grid.className="mw-grid";
+ games.forEach((g,i)=>{const c=document.createElement("div");c.className="mw-card";c.innerHTML=`<h3>${i+1}. ${g[0]}</h3><div class="mw-sub">${g[1]}</div>`;c.append(btn("ابدأ العالم",()=>start(i)));grid.append(c);});
+ content.append(grid);
+}
+function start(i){
+ clearInterval(timer);active=i;round=0;order=0;answered=false;
+ const g=games[i];content.innerHTML="";
+ const panel=document.createElement("div");panel.className="mw-panel";content.append(panel);
+ panel.innerHTML=`<h3>${g[0]}</h3><p class="mw-sub">${g[1]}</p><div class="mw-progress"><span id="mwBar"></span></div><p id="mwTurn" class="mw-sub"></p><h3 id="mwQuestion"></h3><div id="mwOptions"></div><p id="mwFeedback" class="mw-feedback"></p><div id="mwWhy" class="mw-sub"></div>`;
+ const opts=panel.querySelector("#mwOptions");
+ function render(){
+  answered=false;const item=g[3][round];panel.querySelector("#mwBar").style.width=((round)/g[3].length*100)+"%";
+  panel.querySelector("#mwTurn").textContent=players.length?`دور: ${players[order%players.length]}`:`الجولة ${round+1} من ${g[3].length}`;
+  panel.querySelector("#mwQuestion").textContent=item.q;opts.innerHTML="";
+  item.o.forEach((v,k)=>opts.append(btn(v,()=>choose(k,item),true)));
+  panel.querySelector("#mwFeedback").textContent="";panel.querySelector("#mwWhy").textContent="";
+ }
+ function choose(k,item){
+  if(answered)return;answered=true;
+  const good=k===item.a;const who=players.length?players[order%players.length]:null;
+  panel.querySelector("#mwFeedback").textContent=good?"✅ إجابة صحيحة! +1 نقطة":`❌ مش دي. الإجابة الصحيحة: ${item.o[item.a]}`;
+  panel.querySelector("#mwWhy").textContent=item.why;
+  if(good&&who)scores[who]=(scores[who]||0)+1;
+  [...opts.querySelectorAll("button")].forEach((b,j)=>{b.disabled=true;if(j===item.a)b.style.borderColor="#e4bd76";});
+  order++;
+  const next=btn(round===g[3].length-1?"إنهاء العالم 🏆":"التحدي التالي ➜",()=>{
+   round++;
+   if(round>=g[3].length)finish();else render();
+  });
+  opts.append(next);
+ }
+ render();
+ content.append(btn("رجوع لقائمة العوالم",menu,true));
+}
+function finish(){
+ const g=games[active];content.innerHTML="";
+ const panel=document.createElement("div");panel.className="mw-panel";
+ const scoreText=players.length?players.map(p=>`${p}: ${scores[p]||0} نقطة`).join(" • "):"أحسنتم! أكملتم التحديات.";
+ panel.innerHTML=`<h2>🏆 انتهى ${g[0]}</h2><p class="mw-sub">${scoreText}</p><p class="mw-sub">كل جولة جديدة تبدأ بنفس الأسئلة المتنوعة مع إمكانية تبديل ترتيب اللاعبين.</p>`;
+ panel.append(btn("عالم آخر",menu),btn("إعادة اللعب",()=>start(active),true));
+ content.append(panel);
+}
+$("mwClose").onclick=hide;
+const home=$("home");
+function addHomeButton(){
+ if(!home||$("mfMiniWorldsHomeBtn"))return;
+ const b=btn("🎃 تحديات الأصدقاء — 20 عالم",show);
+ b.id="mfMiniWorldsHomeBtn";b.style.display="block";b.style.width="100%";b.style.maxWidth="420px";b.style.margin="12px auto";b.style.padding="15px";
+ const anchor=home.querySelector("#mfChallengesHomeBtn")||[...home.querySelectorAll("button")].find(x=>x.textContent.includes("تحديات الأصدقاء"));
+ if(anchor)anchor.insertAdjacentElement("afterend",b);else home.append(b);
+}
+addHomeButton();
+new MutationObserver(addHomeButton).observe(document.body,{childList:true,subtree:true});
+})()
