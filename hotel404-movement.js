@@ -428,6 +428,7 @@ function addLaunchButton(){
     font-weight:800;
     cursor:pointer;
   `;
+   document.head.appendChild(style);
 
   b.addEventListener("click", start);
   host.appendChild(b);
@@ -435,4 +436,4 @@ function addLaunchButton(){
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLaunchButton);else addLaunchButton();
   setTimeout(addLaunchButton,500);
 })();
-  document.head.appendChild(style);
+  
