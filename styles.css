@@ -824,3 +824,13 @@ footer span {
 #welcome p {
   text-shadow: 0 3px 10px #000;
 }
+
+#welcome {
+  background-image:
+    linear-gradient(rgba(5, 5, 15, 0.15), rgba(5, 5, 15, 0.65)),
+    url("https://ganajoudy91-ctrl.github.io/mystery-files/halloween-home.png") !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  min-height: 650px;
+}
