@@ -27,7 +27,7 @@ const save = (key, value) => {
   }
 };
 
-let profile = read("profile", null);
+let profile = read("profile", {name:"المحقق", gender:"girl"});
 let coins = read("coins", 0);
 let discoveries = read("found", []);
 let completedCases = read("completedCases", []);
