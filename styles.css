@@ -834,3 +834,13 @@ footer span {
   background-repeat: no-repeat !important;
   min-height: 650px;
 }
+
+
+#hub {
+  background:
+    linear-gradient(rgba(5, 5, 15, .35), rgba(5, 5, 15, .75)),
+    url("https://ganajoudy91-ctrl.github.io/mystery-files/halloween-home.png")
+    center center / cover no-repeat !important;
+  min-height: 100vh;
+  border-radius: 18px;
+}
