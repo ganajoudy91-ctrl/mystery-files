@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -69,18 +70,18 @@
         <i>ابدأ التحقيق ←</i>
       </button>
 
-      <button class="section-card" data-section="worlds">
-        <span>🏚️</span>
-        <b>عوالم الرعب والمغامرة</b>
-        <small>ممرات وغرف وأسرار مخفية</small>
-        <i>ادخل العوالم ←</i>
-      </button>
-
       <button class="section-card" data-section="friends">
         <span>🎃</span>
-        <b>تحديات الأصدقاء</b>
+        <b>سهرة الألعاب</b>
         <small>ألعاب جماعية ومنافسات</small>
-        <i>ابدأ التحدي ←</i>
+        <i>ابدأ السهرة ←</i>
+      </button>
+
+      <button class="section-card" data-section="challenges">
+        <span>🏆</span>
+        <b>تحديات الألعاب</b>
+        <small>ذكاء وتفكير ومنافسات</small>
+        <i>اكتشف التحديات ←</i>
       </button>
     </div>
 
@@ -109,21 +110,38 @@
     <p>الكوينز تُكتسب باللعب، ولا يوجد شراء بأموال حقيقية.</p>
   </section>
 
+  <section id="party" class="panel" hidden>
+    <button class="back" data-back>← الرئيسية</button>
+    <h2>سهرة الألعاب 🎃</h2>
+    <p>اختاروا لعبة وابدأوا التحدي.</p>
+    <div id="partyCards" class="cards"></div>
+  </section>
+
+  <!-- شاشة تحديات الألعاب الجديدة -->
+  <section id="challenges" class="panel" hidden>
+    <button class="back" data-back>← الرئيسية</button>
+    <div class="eyebrow">THE ULTIMATE CHALLENGE</div>
+    <h2>تحديات الألعاب 🏆</h2>
+    <p>اختبر ذكاءك وسرعة تفكيرك. هل أنت مستعد للتحدي؟</p>
+    <div id="challengeCards" class="cards"></div>
+  </section>
+
+  <!-- عناصر محفوظة للتوافق مع السكريبت القديم -->
   <section id="explore" class="panel" hidden>
     <div class="explore-head">
       <button class="back" id="exitExplore">← خروج</button>
       <div>
-        <b id="worldName">الفندق 404</b>
-        <small id="roomName">الردهة الرئيسية</small>
+        <b id="worldName">المكان</b>
+        <small id="roomName">الغرفة</small>
       </div>
       <span>🪙 <b id="runCoins">0</b></span>
     </div>
 
     <div class="scene" id="scene">
-      <div class="scene-title" id="sceneTitle">الفندق 404</div>
-      <div class="scene-art" id="sceneArt">🏨</div>
+      <div class="scene-title" id="sceneTitle"></div>
+      <div class="scene-art" id="sceneArt"></div>
       <div id="hotspots" class="hotspots"></div>
-      <div class="scene-hint" id="sceneHint">استكشف المكان وابحث عن شيء غير طبيعي.</div>
+      <div class="scene-hint" id="sceneHint"></div>
     </div>
 
     <div class="movebar">
@@ -138,14 +156,7 @@
       <button id="inventoryBtn">🎒 الحقيبة</button>
     </div>
 
-    <div id="feedback" class="feedback">تحرك واستكشف الغرفة.</div>
-  </section>
-
-  <section id="party" class="panel" hidden>
-    <button class="back" data-back>← الرئيسية</button>
-    <h2>تحديات الأصدقاء 🎃</h2>
-    <p>اختاروا لعبة وابدأوا التحدي.</p>
-    <div id="partyCards" class="cards"></div>
+    <div id="feedback" class="feedback"></div>
   </section>
 
 </main>
@@ -153,7 +164,5 @@
 <footer>MYSTERY FILES <span>•</span> EVERY CLUE MATTERS</footer>
 
 <script src="script.js"></script>
-  <script src="hotel404.js"></script>
-  <script src="hotel404-movement.js"></script>
 </body>
 </html>
