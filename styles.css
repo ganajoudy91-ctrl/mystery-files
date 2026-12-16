@@ -809,3 +809,18 @@ footer span {
     transition-duration: .01ms !important;
   }
 }
+
+
+#welcome {
+  background:
+    linear-gradient(180deg, #08071122, #080711dd),
+    url("halloween-home.png") center center / cover no-repeat;
+  min-height: 650px;
+  border: 1px solid #d18b41;
+  box-shadow: 0 0 35px #ff762844;
+}
+
+#welcome h1,
+#welcome p {
+  text-shadow: 0 3px 10px #000;
+}
