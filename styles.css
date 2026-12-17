@@ -813,63 +813,48 @@ footer span {
 }
 
 
+
+/* ===== MYSTERY FILES - NEW HALLOWEEN HOME ===== */
+
+body {
+  background:
+    radial-gradient(ellipse at 78% 18%, #642b55 0%, transparent 28%),
+    radial-gradient(ellipse at 15% 75%, #351b50 0%, transparent 38%),
+    radial-gradient(ellipse at 85% 90%, #73351d55 0%, transparent 30%),
+    linear-gradient(140deg, #080711, #171025 55%, #090711) !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+
+/* Welcome screen */
 #welcome {
   background:
-    linear-gradient(180deg, #08071122, #080711dd),
-    url("halloween-home.png") center center / cover no-repeat;
+    radial-gradient(circle at 78% 20%, #ff9b3833 0%, transparent 18%),
+    radial-gradient(ellipse at 50% 100%, #6c285b88, transparent 55%),
+    linear-gradient(145deg, #100b20, #26122e 55%, #090711) !important;
   min-height: 650px;
   border: 1px solid #d18b41;
-  box-shadow: 0 0 35px #ff762844;
+  box-shadow: 0 0 40px #8d3c7a44;
+  position: relative;
+  overflow: hidden;
+}
+
+#welcome:after {
+  content: "🎃  👻  🦇";
+  position: absolute;
+  bottom: 12px;
+  left: 18px;
+  font-size: clamp(30px, 6vw, 65px);
+  opacity: .45;
+  pointer-events: none;
 }
 
 #welcome h1,
 #welcome p {
-  text-shadow: 0 3px 10px #000;
+  text-shadow: 0 3px 12px #000;
 }
 
-#welcome {
-  background-image:
-    linear-gradient(rgba(5, 5, 15, 0.15), rgba(5, 5, 15, 0.65)),
-    url("https://ganajoudy91-ctrl.github.io/mystery-files/halloween-home.png") !important;
-  background-position: center !important;
-  background-size: cover !important;
-  background-repeat: no-repeat !important;
-  min-height: 650px;
-}
-
-
-#hub {
-  background:
-    linear-gradient(rgba(5, 5, 15, .35), rgba(5, 5, 15, .75)),
-    url("https://ganajoudy91-ctrl.github.io/mystery-files/halloween-home.png")
-    center center / cover no-repeat !important;
-  min-height: 100vh;
-  border-radius: 18px;
-}
-
-
-/* ===== MYSTERY FILES HALLOWEEN HOME ===== */
-
-body {
-  background:
-    linear-gradient(rgba(5, 5, 12, .12), rgba(5, 5, 12, .28)),
-    url("https://raw.githubusercontent.com/ganajoudy91-ctrl/mystery-files/refs/heads/main/halloween-home.png")
-    center center / cover no-repeat fixed !important;
-  min-height: 100vh;
-}
-
-.top {
-  background: linear-gradient(90deg, #080711cc, #21132999, #080711cc) !important;
-  backdrop-filter: blur(5px);
-}
-
-#app {
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
+/* Main home */
 #hub {
   position: relative;
   width: 100%;
@@ -877,14 +862,20 @@ body {
   padding: 0 !important;
   margin: 0 !important;
   overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 76% 24%, #ff9b3833 0%, transparent 13%),
+    radial-gradient(ellipse at 80% 70%, #63284e88 0%, transparent 38%),
+    radial-gradient(ellipse at 15% 90%, #b14b2522 0%, transparent 35%),
+    linear-gradient(145deg, #090713, #21132e 52%, #0a0812) !important;
 }
 
-/* إخفاء لوحة الترحيب القديمة من الرئيسية */
+/* Hide old hero */
 #hub > .hero {
   display: none !important;
 }
 
-/* أزرار الأقسام على جانب الشاشة */
+/* Side section buttons */
 #hub .sections {
   position: absolute;
   top: 16%;
@@ -902,9 +893,15 @@ body {
   padding: 13px 17px;
   border: 1px solid #d6a45d;
   border-radius: 15px;
-  background: rgba(15, 10, 19, .78);
-  backdrop-filter: blur(5px);
-  box-shadow: 0 5px 22px #0009;
+  background:
+    linear-gradient(145deg, #34203fe8, #110d1dec) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 5px 22px #0009, 0 0 12px #a34a5533;
+}
+
+#hub .section-card:hover {
+  border-color: #ffb45e;
+  box-shadow: 0 0 25px #ff8a3266;
 }
 
 #hub .section-card span {
@@ -913,6 +910,7 @@ body {
 
 #hub .section-card b {
   font-size: 16px;
+  color: #ffd28c;
 }
 
 #hub .section-card small {
@@ -923,7 +921,7 @@ body {
   font-size: 12px;
 }
 
-/* المتجر وملف اللاعب أسفل اليسار */
+/* Shop and player buttons */
 #hub .toolbar {
   position: absolute;
   left: 25px;
@@ -934,7 +932,7 @@ body {
 }
 
 #hub .toolbar button {
-  background: rgba(12, 8, 15, .88);
+  background: linear-gradient(145deg, #302039, #100b19) !important;
   border: 1px solid #e2b56c;
   color: #ffda9b;
   padding: 12px 17px;
@@ -942,12 +940,12 @@ body {
   backdrop-filter: blur(5px);
 }
 
-/* إخفاء زر التحديات الإضافي المكرر */
+/* Hide duplicated challenge button */
 #mfChallengeButton {
   display: none !important;
 }
 
-/* ضبط الهاتف */
+/* Mobile */
 @media (max-width: 760px) {
   #hub {
     min-height: calc(100vh - 68px);
@@ -980,6 +978,11 @@ body {
   }
 
   #hub .toolbar button {
+    padding: 9px;
+    font-size: 11px;
+  }
+}
+
     padding: 9px;
     font-size: 11px;
   }
