@@ -14,6 +14,71 @@
   --glow: #ff8b32;
 }
 
+
+/* ===== HORIZONTAL MOVING SECTIONS ===== */
+
+#hub .sections {
+  position: absolute !important;
+  top: 22px !important;
+  right: 3% !important;
+  left: 3% !important;
+  width: 94% !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+
+  gap: 14px !important;
+  margin: 0 !important;
+  padding: 10px 5px 18px !important;
+
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+#hub .section-card {
+  flex: 0 0 230px !important;
+  width: 230px !important;
+  min-height: 165px !important;
+  scroll-snap-align: start;
+}
+
+/* شكل شريط التحريك */
+#hub .sections::-webkit-scrollbar {
+  height: 7px;
+}
+
+#hub .sections::-webkit-scrollbar-track {
+  background: #171020;
+  border-radius: 10px;
+}
+
+#hub .sections::-webkit-scrollbar-thumb {
+  background: #b77a43;
+  border-radius: 10px;
+}
+
+@media (max-width: 760px) {
+  #hub .sections {
+    top: 15px !important;
+    right: 3% !important;
+    left: 3% !important;
+    width: 94% !important;
+    gap: 10px !important;
+  }
+
+  #hub .section-card {
+    flex: 0 0 190px !important;
+    width: 190px !important;
+    min-height: 145px !important;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
