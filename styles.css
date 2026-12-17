@@ -1118,3 +1118,87 @@ body {
     animation: none !important;
   }
 }
+
+/* ===== HOME EXTRAS HALLOWEEN ===== */
+
+#homeExtras {
+  width: 94%;
+  margin: 220px auto 35px;
+  padding: 20px;
+  border: 1px solid #75418c;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #21102d, #0d0a17);
+  box-shadow: 0 0 22px #8b35a544;
+  position: relative;
+  z-index: 2;
+}
+
+.extras-title {
+  text-align: center;
+  color: #ffd18a;
+  font-size: 25px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px #a34bdb;
+}
+
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.extra-card {
+  min-height: 145px;
+  padding: 18px 10px;
+  border: 1px solid #9b5ac0;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #351641, #151020);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.extra-card:hover {
+  transform: translateY(-7px);
+  border-color: #ffb45d;
+  box-shadow: 0 0 20px #a84be988;
+}
+
+.extra-card span {
+  font-size: 35px;
+}
+
+.extra-card b {
+  color: #ffd18a;
+  font-size: 16px;
+}
+
+.extra-card small {
+  color: #d7c1e5;
+  font-size: 12px;
+}
+
+#extrasResult {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 14px;
+  background: #351641;
+  color: #ffe0a8;
+  text-align: center;
+}
+
+@media(max-width:760px) {
+  #homeExtras {
+    margin-top: 220px;
+  }
+
+  .extras-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
